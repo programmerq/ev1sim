@@ -55,9 +55,12 @@ namespace electricsim::io {
 // add a MINOR-lag drift budget) is planned follow-up work, not done here.
 // @design 2026-06-03 — see docs/chassis_contract_versioning.md
 #define EV1_CHASSIS_CONTRACT_VERSION_MAJOR 1
-#define EV1_CHASSIS_CONTRACT_VERSION_MINOR 9
+#define EV1_CHASSIS_CONTRACT_VERSION_MINOR 10
 #define EV1_CHASSIS_CONTRACT_VERSION_PATCH 0
-#define EV1_CHASSIS_CONTRACT_VERSION "1.9.0"
+#define EV1_CHASSIS_CONTRACT_VERSION "1.10.0"
+// @design MINOR 9 -> 10: additive pair kSigChassisPscmRackAssistForceN (4206)
+//   and kSigChassisPscmSteeringLinkageIntact (4207), the steering gear's state
+//   for ev1sim's rack. Backward-compatible — old consumers ignore both.
 // @design 2026-06-14 — MINOR 8 -> 9: additive pair kSigChassisRhjbPmmModuleBPlus
 //   (4196) — the RHJB Power-Moding Module's 840-family switched module-B+ feed,
 //   the faithful run-mode-module boot supply (distinct from the RUN-1/RUN-2 load
@@ -601,7 +604,7 @@ inline constexpr std::uint32_t kSigChassisHvBusCurrentMa          = 4157U;
 // chassis-bus producers by the IPC controller:
 //   4158 IPC_LCD_SYM_LEFT_TURN  — C6 1334C  <- kSigBulbFeedLine_LRTS (4012)
 //   4159 IPC_LCD_SYM_RIGHT_TURN — C8 1335C  <- kSigBulbFeedLine_RRTS (4013)
-//   4160 IPC_LCD_SYM_HIGH_BEAM  — D14 1192  <- kSigBulbFeedLine_LHBH (4002)
+//   4160 IPC_LCD_SYM_HIGH_BEAM  — D14 1192E <- kSigBulbFeedLine_LHBH (4002)
 //   4161 IPC_LCD_SYM_PARK_LAMP  — C4 301C   <- kSigChassisLhjbParkLampsOn (4190) faithful net
 //   4162 IPC_LCD_SYM_DOOR_AJAR  — C16 1495F <- kSigPanelAjar_DoorLeft|Right (4032/4033)
 //   4163 dim_pwm_duty_pct (0..100) — C12 230E <- kSigChassisRsaDimLevelStep (4189) RSA host-bridge
@@ -991,5 +994,16 @@ inline constexpr std::uint32_t kSigChassisTjbRrStopLamp   = 4204U;
 // 4205 is retired: the retard achieved report is circuit 2038, a PWM line the
 // solver carries from the PIM's stage (PIM_ES_RETARD_ACHIEVED_DUTY) to the BTCM
 // (BTCM_RETARD_ACHIEVED_IN), config/nets/pim.yaml and config/nets/btcm.yaml.
+
+// ---------------------------------------------------------------------------
+// The steering gear, PSCM host -> ev1sim's rack (CHASSIS_PSCM_RACK_ASSIST_FORCE_N,
+// CHASSIS_PSCM_STEERING_LINKAGE_INTACT in config/topology.yaml). The PSCM host
+// solves the gear and its hydraulic circuit (ev1/pscm/pscm_steering_gear.hpp)
+// each pass and publishes the rack's hydraulic force (float32 N, positive
+// steers left like DriverCommand.steering) and whether the wheel still reaches
+// the pinion (bit). Unwritten, ev1sim's rack stays a fixed ratio.
+// ---------------------------------------------------------------------------
+inline constexpr std::uint32_t kSigChassisPscmRackAssistForceN       = 4206U;
+inline constexpr std::uint32_t kSigChassisPscmSteeringLinkageIntact  = 4207U;
 
 }  // namespace electricsim::io

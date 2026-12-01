@@ -20,6 +20,7 @@
 #include "SdlContext.h"
 #include "Scenario.h"
 #include "ScriptedDriver.h"
+#include "SteeringRack.h"
 #include "Telemetry.h"
 #include "VehicleLights.h"
 #include "VehiclePanels.h"
@@ -132,6 +133,10 @@ private:
     // the bus value is fresh; fall back to the local input otherwise.  No
     // external sim producer today — for closed-loop / physical-rig steering.
     void ApplyElectronicsSteering(DriverCommand& cmd);
+    /// The command the plant gets: `cmd` with its steering passed through the
+    /// rack and electricsim's PSCM steering gear (SteeringRack.h). `cmd` stays
+    /// the driver's own, for the handwheel sensor and the stats.
+    DriverCommand RackCommand(const DriverCommand& cmd, double dt_s);
 
     // Step the body peripherals that sit on the external electrical sim, both
     // directions, each tick:
@@ -327,6 +332,7 @@ private:
     bool        m_coast_drag_from_pim    = false; ///< PIM owned zero-pedal torque last tick?
     std::chrono::milliseconds m_throttle_freshness_window{200};
     bool        m_steering_bus_was_fresh = false; ///< steering bus fresh last tick?
+    ev1sim::SteeringRack m_steering_rack;          ///< road wheels vs handwheel
     std::chrono::milliseconds m_steering_freshness_window{200};
 
     // Help overlay — show keyboard controls in a translucent box.

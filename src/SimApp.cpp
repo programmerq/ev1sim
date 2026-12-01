@@ -1339,6 +1339,18 @@ void SimApp::ApplyElectronicsSteering(DriverCommand& cmd) {
     cmd.steering = v;
 }
 
+DriverCommand SimApp::RackCommand(const DriverCommand& cmd, double dt_s) {
+    DriverCommand plant = cmd;
+    std::optional<double> force;
+    std::optional<bool> linkage;
+    if (m_external_sim) {
+        force   = m_external_sim->GetPscmRackAssistForceN();
+        linkage = m_external_sim->GetPscmSteeringLinkageIntact();
+    }
+    plant.steering = m_steering_rack.Update(cmd.steering, force, linkage, dt_s);
+    return plant;
+}
+
 // ---------------------------------------------------------------------------
 // The selector lever is the one input the motor's torque direction follows:
 // R turns it backward, every other position leaves it forward (in P and N the
@@ -1644,7 +1656,7 @@ int SimApp::RunWithVisualization() {
         // Snapshot the final post-override command for the floating-UI display rows.
         m_last_cmd = cmd;
 
-        m_world->GetDriver().SetCommand(cmd);
+        m_world->GetDriver().SetCommand(RackCommand(cmd, render_dt));
 
         // Handle one-shot actions.
         if (cmd.reset_vehicle)
@@ -2418,7 +2430,7 @@ int SimApp::RunHeadless() {
             }
         }
 
-        m_world->GetDriver().SetCommand(cmd);
+        m_world->GetDriver().SetCommand(RackCommand(cmd, tick_dt));
 
         // Auto-cancel turn signal from steering travel (headless: scripted driver
         // may supply non-zero steering; keyboard path is absent).

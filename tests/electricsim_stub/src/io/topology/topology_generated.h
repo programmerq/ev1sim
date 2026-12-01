@@ -27,16 +27,16 @@
 namespace electricsim::topology {
 
 inline constexpr std::uint32_t kFormatVersion = 2U;
-inline constexpr std::uint32_t kTopologyHash = 0x84FA453FU;
-inline constexpr std::size_t kWireCount = 650;
+inline constexpr std::uint32_t kTopologyHash = 0xAAE4BCB2U;
+inline constexpr std::size_t kWireCount = 728;
 
 // Per-class cell counts. Emitted so a
 // receipt can print the classification without re-parsing YAML,
 // and so a test can assert against them. The legacy count is held
 // by a DECREASING ratchet in the generator that fails on !=.
-inline constexpr std::size_t kConductorCellCount = 255;
-inline constexpr std::size_t kElementStateCellCount = 189;
-inline constexpr std::size_t kSemanticCellCount = 187;
+inline constexpr std::size_t kConductorCellCount = 306;
+inline constexpr std::size_t kElementStateCellCount = 215;
+inline constexpr std::size_t kSemanticCellCount = 188;
 inline constexpr std::size_t kUnclassifiedLegacyCellCount = 9;
 inline constexpr std::size_t kEffectCellCount = 10;
 
@@ -65,7 +65,7 @@ inline constexpr ::electricsim::io::ConductorId kWireAD_HVIL_CONTINUITY{8U};
 inline constexpr ::electricsim::io::ElementStateId kWireIPC_ES_STEER_PUMP_SPEED_DUTY{9U};
 inline constexpr ::electricsim::io::ConductorId kWireBTCM_BRAKE_SWITCH_OUT{10U};
 inline constexpr ::electricsim::io::ConductorId kWireLHJB_CHARGE_WAKE_PASSTHRU{16U};
-inline constexpr ::electricsim::io::WireId kWirePSCM_CASE_TEMP_Q8 = 17U;
+inline constexpr ::electricsim::io::WireId kWirePSCM_MOTOR_CASE_SENSE_MV = 17U;
 inline constexpr ::electricsim::io::WireId kWireAPM_AUX_BATTERY_RAIL_MV = 18U;
 inline constexpr ::electricsim::io::WireId kWireBPM_MODULE_V_01 = 19U;
 inline constexpr ::electricsim::io::WireId kWireBPM_MODULE_V_02 = 20U;
@@ -206,7 +206,58 @@ inline constexpr ::electricsim::io::ConductorId kWireCHASSIS_RSA_KEYPAD_BACKLIGH
 inline constexpr ::electricsim::io::ConductorId kWireCHASSIS_TJB_RR_LICENSE_LAMP_LIT{1831U};
 inline constexpr ::electricsim::io::ConductorId kWireCHASSIS_PIM_DC_LINK_MV{1832U};
 inline constexpr ::electricsim::io::ConductorId kWireCHASSIS_HV_PACK_CHARGE_MA{1834U};
-inline constexpr ::electricsim::io::ConductorId kWireCHASSIS_HV_PACK_STORED_SOC_X1000{1835U};
+inline constexpr ::electricsim::io::ConductorId kWireBPM_MODULE_01_SENSE_IN{1952U};
+inline constexpr ::electricsim::io::ConductorId kWireBPM_MODULE_02_SENSE_IN{1953U};
+inline constexpr ::electricsim::io::ConductorId kWireBPM_MODULE_03_SENSE_IN{1954U};
+inline constexpr ::electricsim::io::ConductorId kWireBPM_MODULE_04_SENSE_IN{1955U};
+inline constexpr ::electricsim::io::ConductorId kWireBPM_MODULE_05_SENSE_IN{1956U};
+inline constexpr ::electricsim::io::ConductorId kWireBPM_MODULE_06_SENSE_IN{1957U};
+inline constexpr ::electricsim::io::ConductorId kWireBPM_MODULE_07_SENSE_IN{1958U};
+inline constexpr ::electricsim::io::ConductorId kWireBPM_MODULE_08_SENSE_IN{1959U};
+inline constexpr ::electricsim::io::ConductorId kWireBPM_MODULE_09_SENSE_IN{1960U};
+inline constexpr ::electricsim::io::ConductorId kWireBPM_MODULE_10_SENSE_IN{1961U};
+inline constexpr ::electricsim::io::ConductorId kWireBPM_MODULE_11_SENSE_IN{1962U};
+inline constexpr ::electricsim::io::ConductorId kWireBPM_MODULE_12_SENSE_IN{1963U};
+inline constexpr ::electricsim::io::ConductorId kWireBPM_MODULE_13_SENSE_IN{1964U};
+inline constexpr ::electricsim::io::ConductorId kWireBPM_MODULE_14_SENSE_IN{1965U};
+inline constexpr ::electricsim::io::ConductorId kWireBPM_MODULE_15_SENSE_IN{1966U};
+inline constexpr ::electricsim::io::ConductorId kWireBPM_MODULE_16_SENSE_IN{1967U};
+inline constexpr ::electricsim::io::ConductorId kWireBPM_MODULE_17_SENSE_IN{1968U};
+inline constexpr ::electricsim::io::ConductorId kWireBPM_MODULE_18_SENSE_IN{1969U};
+inline constexpr ::electricsim::io::ConductorId kWireBPM_MODULE_19_SENSE_IN{1970U};
+inline constexpr ::electricsim::io::ConductorId kWireBPM_MODULE_20_SENSE_IN{1971U};
+inline constexpr ::electricsim::io::ConductorId kWireBPM_MODULE_21_SENSE_IN{1972U};
+inline constexpr ::electricsim::io::ConductorId kWireBPM_MODULE_22_SENSE_IN{1973U};
+inline constexpr ::electricsim::io::ConductorId kWireBPM_MODULE_23_SENSE_IN{1974U};
+inline constexpr ::electricsim::io::ConductorId kWireBPM_MODULE_24_SENSE_IN{1975U};
+inline constexpr ::electricsim::io::ConductorId kWireBPM_MODULE_25_SENSE_IN{1976U};
+inline constexpr ::electricsim::io::ConductorId kWireBPM_MODULE_26_SENSE_IN{1977U};
+inline constexpr ::electricsim::io::ConductorId kWireCHASSIS_HV_PACK_M01_STORED_SOC_X1000{1900U};
+inline constexpr ::electricsim::io::ConductorId kWireCHASSIS_HV_PACK_M02_STORED_SOC_X1000{1901U};
+inline constexpr ::electricsim::io::ConductorId kWireCHASSIS_HV_PACK_M03_STORED_SOC_X1000{1902U};
+inline constexpr ::electricsim::io::ConductorId kWireCHASSIS_HV_PACK_M04_STORED_SOC_X1000{1903U};
+inline constexpr ::electricsim::io::ConductorId kWireCHASSIS_HV_PACK_M05_STORED_SOC_X1000{1904U};
+inline constexpr ::electricsim::io::ConductorId kWireCHASSIS_HV_PACK_M06_STORED_SOC_X1000{1905U};
+inline constexpr ::electricsim::io::ConductorId kWireCHASSIS_HV_PACK_M07_STORED_SOC_X1000{1906U};
+inline constexpr ::electricsim::io::ConductorId kWireCHASSIS_HV_PACK_M08_STORED_SOC_X1000{1907U};
+inline constexpr ::electricsim::io::ConductorId kWireCHASSIS_HV_PACK_M09_STORED_SOC_X1000{1908U};
+inline constexpr ::electricsim::io::ConductorId kWireCHASSIS_HV_PACK_M10_STORED_SOC_X1000{1909U};
+inline constexpr ::electricsim::io::ConductorId kWireCHASSIS_HV_PACK_M11_STORED_SOC_X1000{1910U};
+inline constexpr ::electricsim::io::ConductorId kWireCHASSIS_HV_PACK_M12_STORED_SOC_X1000{1911U};
+inline constexpr ::electricsim::io::ConductorId kWireCHASSIS_HV_PACK_M13_STORED_SOC_X1000{1912U};
+inline constexpr ::electricsim::io::ConductorId kWireCHASSIS_HV_PACK_M14_STORED_SOC_X1000{1913U};
+inline constexpr ::electricsim::io::ConductorId kWireCHASSIS_HV_PACK_M15_STORED_SOC_X1000{1914U};
+inline constexpr ::electricsim::io::ConductorId kWireCHASSIS_HV_PACK_M16_STORED_SOC_X1000{1915U};
+inline constexpr ::electricsim::io::ConductorId kWireCHASSIS_HV_PACK_M17_STORED_SOC_X1000{1916U};
+inline constexpr ::electricsim::io::ConductorId kWireCHASSIS_HV_PACK_M18_STORED_SOC_X1000{1917U};
+inline constexpr ::electricsim::io::ConductorId kWireCHASSIS_HV_PACK_M19_STORED_SOC_X1000{1918U};
+inline constexpr ::electricsim::io::ConductorId kWireCHASSIS_HV_PACK_M20_STORED_SOC_X1000{1919U};
+inline constexpr ::electricsim::io::ConductorId kWireCHASSIS_HV_PACK_M21_STORED_SOC_X1000{1920U};
+inline constexpr ::electricsim::io::ConductorId kWireCHASSIS_HV_PACK_M22_STORED_SOC_X1000{1921U};
+inline constexpr ::electricsim::io::ConductorId kWireCHASSIS_HV_PACK_M23_STORED_SOC_X1000{1922U};
+inline constexpr ::electricsim::io::ConductorId kWireCHASSIS_HV_PACK_M24_STORED_SOC_X1000{1923U};
+inline constexpr ::electricsim::io::ConductorId kWireCHASSIS_HV_PACK_M25_STORED_SOC_X1000{1924U};
+inline constexpr ::electricsim::io::ConductorId kWireCHASSIS_HV_PACK_M26_STORED_SOC_X1000{1925U};
 inline constexpr ::electricsim::io::ConductorId kWireCHASSIS_RSA_LOGIC_POWERED{1822U};
 inline constexpr ::electricsim::io::ElementStateId kWireHTCM_ES_BLOWER_COMMAND_DUTY{1821U};
 inline constexpr ::electricsim::io::WireId kWireCHASSIS_RSA_SHIFT_BLOCKED = 133U;
@@ -353,8 +404,6 @@ inline constexpr ::electricsim::io::ElementStateId kWireRSA_ES_RADIO_WAKEUP_OUT{
 inline constexpr ::electricsim::io::WireId kWirePIM_CRUISE_ACTIVE = 244U;
 inline constexpr ::electricsim::io::WireId kWirePIM_CRUISE_SETPOINT_MPS = 245U;
 inline constexpr ::electricsim::io::WireId kWireAD_ISOLATION_KOHM = 249U;
-inline constexpr ::electricsim::io::WireId kWireAD_MAIN_CONTACTOR_FB = 250U;
-inline constexpr ::electricsim::io::WireId kWireAD_PRECHARGE_CONTACTOR_FB = 251U;
 inline constexpr ::electricsim::io::WireId kWireCHASSIS_HTCM_PACK_TEMP_Q8 = 252U;
 inline constexpr ::electricsim::io::WireId kWireCHASSIS_HTCM_INLET_TEMP_Q8 = 253U;
 inline constexpr ::electricsim::io::WireId kWireCHASSIS_HTCM_COOLANT_TEMP_Q8 = 254U;
@@ -614,10 +663,36 @@ inline constexpr ::electricsim::io::ElementStateId kWirePIM_ES_VSS_OUT_FREQ{1325
 inline constexpr ::electricsim::io::ConductorId kWireIPC_VSS_INPUT_389{1326U};
 inline constexpr ::electricsim::io::ElementStateId kWireBTCM_ES_BRAKE_SW_OUT{414U};
 inline constexpr ::electricsim::io::ElementStateId kWireCHASSIS_ES_AUX_BATTERY_TERMINAL_MV{415U};
-inline constexpr ::electricsim::io::ElementStateId kWireCHASSIS_ES_HV_PACK_SEED_SOC_X1000{1836U};
+inline constexpr ::electricsim::io::ElementStateId kWireCHASSIS_ES_HV_PACK_M01_SEED_SOC_X1000{1926U};
+inline constexpr ::electricsim::io::ElementStateId kWireCHASSIS_ES_HV_PACK_M02_SEED_SOC_X1000{1927U};
+inline constexpr ::electricsim::io::ElementStateId kWireCHASSIS_ES_HV_PACK_M03_SEED_SOC_X1000{1928U};
+inline constexpr ::electricsim::io::ElementStateId kWireCHASSIS_ES_HV_PACK_M04_SEED_SOC_X1000{1929U};
+inline constexpr ::electricsim::io::ElementStateId kWireCHASSIS_ES_HV_PACK_M05_SEED_SOC_X1000{1930U};
+inline constexpr ::electricsim::io::ElementStateId kWireCHASSIS_ES_HV_PACK_M06_SEED_SOC_X1000{1931U};
+inline constexpr ::electricsim::io::ElementStateId kWireCHASSIS_ES_HV_PACK_M07_SEED_SOC_X1000{1932U};
+inline constexpr ::electricsim::io::ElementStateId kWireCHASSIS_ES_HV_PACK_M08_SEED_SOC_X1000{1933U};
+inline constexpr ::electricsim::io::ElementStateId kWireCHASSIS_ES_HV_PACK_M09_SEED_SOC_X1000{1934U};
+inline constexpr ::electricsim::io::ElementStateId kWireCHASSIS_ES_HV_PACK_M10_SEED_SOC_X1000{1935U};
+inline constexpr ::electricsim::io::ElementStateId kWireCHASSIS_ES_HV_PACK_M11_SEED_SOC_X1000{1936U};
+inline constexpr ::electricsim::io::ElementStateId kWireCHASSIS_ES_HV_PACK_M12_SEED_SOC_X1000{1937U};
+inline constexpr ::electricsim::io::ElementStateId kWireCHASSIS_ES_HV_PACK_M13_SEED_SOC_X1000{1938U};
+inline constexpr ::electricsim::io::ElementStateId kWireCHASSIS_ES_HV_PACK_M14_SEED_SOC_X1000{1939U};
+inline constexpr ::electricsim::io::ElementStateId kWireCHASSIS_ES_HV_PACK_M15_SEED_SOC_X1000{1940U};
+inline constexpr ::electricsim::io::ElementStateId kWireCHASSIS_ES_HV_PACK_M16_SEED_SOC_X1000{1941U};
+inline constexpr ::electricsim::io::ElementStateId kWireCHASSIS_ES_HV_PACK_M17_SEED_SOC_X1000{1942U};
+inline constexpr ::electricsim::io::ElementStateId kWireCHASSIS_ES_HV_PACK_M18_SEED_SOC_X1000{1943U};
+inline constexpr ::electricsim::io::ElementStateId kWireCHASSIS_ES_HV_PACK_M19_SEED_SOC_X1000{1944U};
+inline constexpr ::electricsim::io::ElementStateId kWireCHASSIS_ES_HV_PACK_M20_SEED_SOC_X1000{1945U};
+inline constexpr ::electricsim::io::ElementStateId kWireCHASSIS_ES_HV_PACK_M21_SEED_SOC_X1000{1946U};
+inline constexpr ::electricsim::io::ElementStateId kWireCHASSIS_ES_HV_PACK_M22_SEED_SOC_X1000{1947U};
+inline constexpr ::electricsim::io::ElementStateId kWireCHASSIS_ES_HV_PACK_M23_SEED_SOC_X1000{1948U};
+inline constexpr ::electricsim::io::ElementStateId kWireCHASSIS_ES_HV_PACK_M24_SEED_SOC_X1000{1949U};
+inline constexpr ::electricsim::io::ElementStateId kWireCHASSIS_ES_HV_PACK_M25_SEED_SOC_X1000{1950U};
+inline constexpr ::electricsim::io::ElementStateId kWireCHASSIS_ES_HV_PACK_M26_SEED_SOC_X1000{1951U};
 inline constexpr ::electricsim::io::ElementStateId kWireCHASSIS_ES_AUX_BATTERY_SEED_SOC_X1000{1808U};
 inline constexpr ::electricsim::io::ElementStateId kWireCHASSIS_ES_AUX_BATTERY_CAPACITY_PERMILLE{1809U};
 inline constexpr ::electricsim::io::ElementStateId kWireCHASSIS_ES_AUX_BATTERY_SELF_DISCHARGE_UA{1810U};
+inline constexpr ::electricsim::io::ElementStateId kWireCHASSIS_ES_AUX_BATTERY_INTERNAL_MOHM{1978U};
 inline constexpr ::electricsim::io::WireId kWireAD_CHASSIS_GROUND_REF_MV = 417U;
 inline constexpr ::electricsim::io::WireId kWireAD_CHASSIS_GROUND_REF_CONTINUITY = 418U;
 inline constexpr ::electricsim::io::WireId kWireAD_GROUND_SENSE_REF_MV = 419U;
@@ -684,6 +759,7 @@ inline constexpr ::electricsim::io::ElementStateId kWirePIM_ES_SERVICE_SOON_TT_D
 inline constexpr ::electricsim::io::ConductorId kWireCHASSIS_IPC_SERVICE_SOON_TELLTALE{452U};
 inline constexpr ::electricsim::io::ElementStateId kWireIPC_ES_WAIT_TT_DRV{453U};
 inline constexpr ::electricsim::io::ConductorId kWireCHASSIS_IPC_WAIT_TELLTALE{454U};
+inline constexpr ::electricsim::io::WireId kWireBPM_PACK_FAN_PWM = 1850U;
 inline constexpr ::electricsim::io::WireId kWireHV_BUS_PACK_CURRENT_MA = 455U;
 inline constexpr ::electricsim::io::WireId kWireCHASSIS_PIM_ACTIVE_DTC_BITMAP_LO = 456U;
 inline constexpr ::electricsim::io::WireId kWireCHASSIS_PIM_ACTIVE_DTC_BITMAP_HI = 457U;
@@ -702,6 +778,8 @@ inline constexpr ::electricsim::io::WireId kWireBPM_INTERNAL_MEMORY_FAULT = 1533
 inline constexpr ::electricsim::io::ElementStateId kWireCHARGER_ES_PADDLE_DRIVE{1815U};
 inline constexpr ::electricsim::io::ElementStateId kWireCHARGER_ES_CHARGE_MA{1833U};
 inline constexpr ::electricsim::io::ElementStateId kWireCHARGER_ES_MAINS_MV{1816U};
+inline constexpr ::electricsim::io::WireId kWireCHASSIS_PSCM_RACK_ASSIST_FORCE_N = 1979U;
+inline constexpr ::electricsim::io::WireId kWireCHASSIS_PSCM_STEERING_LINKAGE_INTACT = 1980U;
 
 // Each effect's granting conductor: the energised state of the load
 // the outcome happens in. A PowerGrant for the effect is live only
@@ -770,8 +848,8 @@ inline constexpr auto kWireBTCM_BRAKE_SWITCH_OUT_Default = false;
 inline constexpr InitPolicy kWireBTCM_BRAKE_SWITCH_OUT_InitPolicy = InitPolicy::kHold;
 inline constexpr auto kWireLHJB_CHARGE_WAKE_PASSTHRU_Default = false;
 inline constexpr InitPolicy kWireLHJB_CHARGE_WAKE_PASSTHRU_InitPolicy = InitPolicy::kHold;
-inline constexpr auto kWirePSCM_CASE_TEMP_Q8_Default = static_cast<std::uint16_t>(0x0U);
-inline constexpr InitPolicy kWirePSCM_CASE_TEMP_Q8_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWirePSCM_MOTOR_CASE_SENSE_MV_Default = static_cast<std::uint16_t>(0x0U);
+inline constexpr InitPolicy kWirePSCM_MOTOR_CASE_SENSE_MV_InitPolicy = InitPolicy::kHold;
 inline constexpr auto kWireAPM_AUX_BATTERY_RAIL_MV_Default = 0x0U;
 inline constexpr InitPolicy kWireAPM_AUX_BATTERY_RAIL_MV_InitPolicy = InitPolicy::kHold;
 inline constexpr auto kWireBPM_MODULE_V_01_Default = 0x0U;
@@ -1052,8 +1130,110 @@ inline constexpr auto kWireCHASSIS_PIM_DC_LINK_MV_Default = 0x0U;
 inline constexpr InitPolicy kWireCHASSIS_PIM_DC_LINK_MV_InitPolicy = InitPolicy::kHold;
 inline constexpr auto kWireCHASSIS_HV_PACK_CHARGE_MA_Default = 0x0U;
 inline constexpr InitPolicy kWireCHASSIS_HV_PACK_CHARGE_MA_InitPolicy = InitPolicy::kHold;
-inline constexpr auto kWireCHASSIS_HV_PACK_STORED_SOC_X1000_Default = static_cast<std::uint16_t>(0x0U);
-inline constexpr InitPolicy kWireCHASSIS_HV_PACK_STORED_SOC_X1000_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireBPM_MODULE_01_SENSE_IN_Default = false;
+inline constexpr InitPolicy kWireBPM_MODULE_01_SENSE_IN_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireBPM_MODULE_02_SENSE_IN_Default = false;
+inline constexpr InitPolicy kWireBPM_MODULE_02_SENSE_IN_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireBPM_MODULE_03_SENSE_IN_Default = false;
+inline constexpr InitPolicy kWireBPM_MODULE_03_SENSE_IN_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireBPM_MODULE_04_SENSE_IN_Default = false;
+inline constexpr InitPolicy kWireBPM_MODULE_04_SENSE_IN_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireBPM_MODULE_05_SENSE_IN_Default = false;
+inline constexpr InitPolicy kWireBPM_MODULE_05_SENSE_IN_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireBPM_MODULE_06_SENSE_IN_Default = false;
+inline constexpr InitPolicy kWireBPM_MODULE_06_SENSE_IN_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireBPM_MODULE_07_SENSE_IN_Default = false;
+inline constexpr InitPolicy kWireBPM_MODULE_07_SENSE_IN_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireBPM_MODULE_08_SENSE_IN_Default = false;
+inline constexpr InitPolicy kWireBPM_MODULE_08_SENSE_IN_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireBPM_MODULE_09_SENSE_IN_Default = false;
+inline constexpr InitPolicy kWireBPM_MODULE_09_SENSE_IN_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireBPM_MODULE_10_SENSE_IN_Default = false;
+inline constexpr InitPolicy kWireBPM_MODULE_10_SENSE_IN_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireBPM_MODULE_11_SENSE_IN_Default = false;
+inline constexpr InitPolicy kWireBPM_MODULE_11_SENSE_IN_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireBPM_MODULE_12_SENSE_IN_Default = false;
+inline constexpr InitPolicy kWireBPM_MODULE_12_SENSE_IN_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireBPM_MODULE_13_SENSE_IN_Default = false;
+inline constexpr InitPolicy kWireBPM_MODULE_13_SENSE_IN_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireBPM_MODULE_14_SENSE_IN_Default = false;
+inline constexpr InitPolicy kWireBPM_MODULE_14_SENSE_IN_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireBPM_MODULE_15_SENSE_IN_Default = false;
+inline constexpr InitPolicy kWireBPM_MODULE_15_SENSE_IN_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireBPM_MODULE_16_SENSE_IN_Default = false;
+inline constexpr InitPolicy kWireBPM_MODULE_16_SENSE_IN_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireBPM_MODULE_17_SENSE_IN_Default = false;
+inline constexpr InitPolicy kWireBPM_MODULE_17_SENSE_IN_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireBPM_MODULE_18_SENSE_IN_Default = false;
+inline constexpr InitPolicy kWireBPM_MODULE_18_SENSE_IN_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireBPM_MODULE_19_SENSE_IN_Default = false;
+inline constexpr InitPolicy kWireBPM_MODULE_19_SENSE_IN_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireBPM_MODULE_20_SENSE_IN_Default = false;
+inline constexpr InitPolicy kWireBPM_MODULE_20_SENSE_IN_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireBPM_MODULE_21_SENSE_IN_Default = false;
+inline constexpr InitPolicy kWireBPM_MODULE_21_SENSE_IN_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireBPM_MODULE_22_SENSE_IN_Default = false;
+inline constexpr InitPolicy kWireBPM_MODULE_22_SENSE_IN_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireBPM_MODULE_23_SENSE_IN_Default = false;
+inline constexpr InitPolicy kWireBPM_MODULE_23_SENSE_IN_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireBPM_MODULE_24_SENSE_IN_Default = false;
+inline constexpr InitPolicy kWireBPM_MODULE_24_SENSE_IN_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireBPM_MODULE_25_SENSE_IN_Default = false;
+inline constexpr InitPolicy kWireBPM_MODULE_25_SENSE_IN_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireBPM_MODULE_26_SENSE_IN_Default = false;
+inline constexpr InitPolicy kWireBPM_MODULE_26_SENSE_IN_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireCHASSIS_HV_PACK_M01_STORED_SOC_X1000_Default = static_cast<std::uint16_t>(0x0U);
+inline constexpr InitPolicy kWireCHASSIS_HV_PACK_M01_STORED_SOC_X1000_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireCHASSIS_HV_PACK_M02_STORED_SOC_X1000_Default = static_cast<std::uint16_t>(0x0U);
+inline constexpr InitPolicy kWireCHASSIS_HV_PACK_M02_STORED_SOC_X1000_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireCHASSIS_HV_PACK_M03_STORED_SOC_X1000_Default = static_cast<std::uint16_t>(0x0U);
+inline constexpr InitPolicy kWireCHASSIS_HV_PACK_M03_STORED_SOC_X1000_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireCHASSIS_HV_PACK_M04_STORED_SOC_X1000_Default = static_cast<std::uint16_t>(0x0U);
+inline constexpr InitPolicy kWireCHASSIS_HV_PACK_M04_STORED_SOC_X1000_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireCHASSIS_HV_PACK_M05_STORED_SOC_X1000_Default = static_cast<std::uint16_t>(0x0U);
+inline constexpr InitPolicy kWireCHASSIS_HV_PACK_M05_STORED_SOC_X1000_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireCHASSIS_HV_PACK_M06_STORED_SOC_X1000_Default = static_cast<std::uint16_t>(0x0U);
+inline constexpr InitPolicy kWireCHASSIS_HV_PACK_M06_STORED_SOC_X1000_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireCHASSIS_HV_PACK_M07_STORED_SOC_X1000_Default = static_cast<std::uint16_t>(0x0U);
+inline constexpr InitPolicy kWireCHASSIS_HV_PACK_M07_STORED_SOC_X1000_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireCHASSIS_HV_PACK_M08_STORED_SOC_X1000_Default = static_cast<std::uint16_t>(0x0U);
+inline constexpr InitPolicy kWireCHASSIS_HV_PACK_M08_STORED_SOC_X1000_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireCHASSIS_HV_PACK_M09_STORED_SOC_X1000_Default = static_cast<std::uint16_t>(0x0U);
+inline constexpr InitPolicy kWireCHASSIS_HV_PACK_M09_STORED_SOC_X1000_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireCHASSIS_HV_PACK_M10_STORED_SOC_X1000_Default = static_cast<std::uint16_t>(0x0U);
+inline constexpr InitPolicy kWireCHASSIS_HV_PACK_M10_STORED_SOC_X1000_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireCHASSIS_HV_PACK_M11_STORED_SOC_X1000_Default = static_cast<std::uint16_t>(0x0U);
+inline constexpr InitPolicy kWireCHASSIS_HV_PACK_M11_STORED_SOC_X1000_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireCHASSIS_HV_PACK_M12_STORED_SOC_X1000_Default = static_cast<std::uint16_t>(0x0U);
+inline constexpr InitPolicy kWireCHASSIS_HV_PACK_M12_STORED_SOC_X1000_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireCHASSIS_HV_PACK_M13_STORED_SOC_X1000_Default = static_cast<std::uint16_t>(0x0U);
+inline constexpr InitPolicy kWireCHASSIS_HV_PACK_M13_STORED_SOC_X1000_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireCHASSIS_HV_PACK_M14_STORED_SOC_X1000_Default = static_cast<std::uint16_t>(0x0U);
+inline constexpr InitPolicy kWireCHASSIS_HV_PACK_M14_STORED_SOC_X1000_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireCHASSIS_HV_PACK_M15_STORED_SOC_X1000_Default = static_cast<std::uint16_t>(0x0U);
+inline constexpr InitPolicy kWireCHASSIS_HV_PACK_M15_STORED_SOC_X1000_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireCHASSIS_HV_PACK_M16_STORED_SOC_X1000_Default = static_cast<std::uint16_t>(0x0U);
+inline constexpr InitPolicy kWireCHASSIS_HV_PACK_M16_STORED_SOC_X1000_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireCHASSIS_HV_PACK_M17_STORED_SOC_X1000_Default = static_cast<std::uint16_t>(0x0U);
+inline constexpr InitPolicy kWireCHASSIS_HV_PACK_M17_STORED_SOC_X1000_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireCHASSIS_HV_PACK_M18_STORED_SOC_X1000_Default = static_cast<std::uint16_t>(0x0U);
+inline constexpr InitPolicy kWireCHASSIS_HV_PACK_M18_STORED_SOC_X1000_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireCHASSIS_HV_PACK_M19_STORED_SOC_X1000_Default = static_cast<std::uint16_t>(0x0U);
+inline constexpr InitPolicy kWireCHASSIS_HV_PACK_M19_STORED_SOC_X1000_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireCHASSIS_HV_PACK_M20_STORED_SOC_X1000_Default = static_cast<std::uint16_t>(0x0U);
+inline constexpr InitPolicy kWireCHASSIS_HV_PACK_M20_STORED_SOC_X1000_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireCHASSIS_HV_PACK_M21_STORED_SOC_X1000_Default = static_cast<std::uint16_t>(0x0U);
+inline constexpr InitPolicy kWireCHASSIS_HV_PACK_M21_STORED_SOC_X1000_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireCHASSIS_HV_PACK_M22_STORED_SOC_X1000_Default = static_cast<std::uint16_t>(0x0U);
+inline constexpr InitPolicy kWireCHASSIS_HV_PACK_M22_STORED_SOC_X1000_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireCHASSIS_HV_PACK_M23_STORED_SOC_X1000_Default = static_cast<std::uint16_t>(0x0U);
+inline constexpr InitPolicy kWireCHASSIS_HV_PACK_M23_STORED_SOC_X1000_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireCHASSIS_HV_PACK_M24_STORED_SOC_X1000_Default = static_cast<std::uint16_t>(0x0U);
+inline constexpr InitPolicy kWireCHASSIS_HV_PACK_M24_STORED_SOC_X1000_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireCHASSIS_HV_PACK_M25_STORED_SOC_X1000_Default = static_cast<std::uint16_t>(0x0U);
+inline constexpr InitPolicy kWireCHASSIS_HV_PACK_M25_STORED_SOC_X1000_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireCHASSIS_HV_PACK_M26_STORED_SOC_X1000_Default = static_cast<std::uint16_t>(0x0U);
+inline constexpr InitPolicy kWireCHASSIS_HV_PACK_M26_STORED_SOC_X1000_InitPolicy = InitPolicy::kHold;
 inline constexpr auto kWireCHASSIS_RSA_LOGIC_POWERED_Default = false;
 inline constexpr InitPolicy kWireCHASSIS_RSA_LOGIC_POWERED_InitPolicy = InitPolicy::kHold;
 inline constexpr auto kWireHTCM_ES_BLOWER_COMMAND_DUTY_Default = static_cast<std::uint16_t>(0x0U);
@@ -1346,10 +1526,6 @@ inline constexpr auto kWirePIM_CRUISE_SETPOINT_MPS_Default = 0.0f;
 inline constexpr InitPolicy kWirePIM_CRUISE_SETPOINT_MPS_InitPolicy = InitPolicy::kHold;
 inline constexpr auto kWireAD_ISOLATION_KOHM_Default = 0x0U;
 inline constexpr InitPolicy kWireAD_ISOLATION_KOHM_InitPolicy = InitPolicy::kHold;
-inline constexpr auto kWireAD_MAIN_CONTACTOR_FB_Default = false;
-inline constexpr InitPolicy kWireAD_MAIN_CONTACTOR_FB_InitPolicy = InitPolicy::kHold;
-inline constexpr auto kWireAD_PRECHARGE_CONTACTOR_FB_Default = false;
-inline constexpr InitPolicy kWireAD_PRECHARGE_CONTACTOR_FB_InitPolicy = InitPolicy::kHold;
 inline constexpr auto kWireCHASSIS_HTCM_PACK_TEMP_Q8_Default = static_cast<std::uint16_t>(0x0U);
 inline constexpr InitPolicy kWireCHASSIS_HTCM_PACK_TEMP_Q8_InitPolicy = InitPolicy::kHold;
 inline constexpr auto kWireCHASSIS_HTCM_INLET_TEMP_Q8_Default = static_cast<std::uint16_t>(0x0U);
@@ -1868,14 +2044,66 @@ inline constexpr auto kWireBTCM_ES_BRAKE_SW_OUT_Default = false;
 inline constexpr InitPolicy kWireBTCM_ES_BRAKE_SW_OUT_InitPolicy = InitPolicy::kHold;
 inline constexpr auto kWireCHASSIS_ES_AUX_BATTERY_TERMINAL_MV_Default = 0x0U;
 inline constexpr InitPolicy kWireCHASSIS_ES_AUX_BATTERY_TERMINAL_MV_InitPolicy = InitPolicy::kHold;
-inline constexpr auto kWireCHASSIS_ES_HV_PACK_SEED_SOC_X1000_Default = static_cast<std::uint16_t>(0x0U);
-inline constexpr InitPolicy kWireCHASSIS_ES_HV_PACK_SEED_SOC_X1000_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireCHASSIS_ES_HV_PACK_M01_SEED_SOC_X1000_Default = static_cast<std::uint16_t>(0x0U);
+inline constexpr InitPolicy kWireCHASSIS_ES_HV_PACK_M01_SEED_SOC_X1000_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireCHASSIS_ES_HV_PACK_M02_SEED_SOC_X1000_Default = static_cast<std::uint16_t>(0x0U);
+inline constexpr InitPolicy kWireCHASSIS_ES_HV_PACK_M02_SEED_SOC_X1000_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireCHASSIS_ES_HV_PACK_M03_SEED_SOC_X1000_Default = static_cast<std::uint16_t>(0x0U);
+inline constexpr InitPolicy kWireCHASSIS_ES_HV_PACK_M03_SEED_SOC_X1000_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireCHASSIS_ES_HV_PACK_M04_SEED_SOC_X1000_Default = static_cast<std::uint16_t>(0x0U);
+inline constexpr InitPolicy kWireCHASSIS_ES_HV_PACK_M04_SEED_SOC_X1000_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireCHASSIS_ES_HV_PACK_M05_SEED_SOC_X1000_Default = static_cast<std::uint16_t>(0x0U);
+inline constexpr InitPolicy kWireCHASSIS_ES_HV_PACK_M05_SEED_SOC_X1000_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireCHASSIS_ES_HV_PACK_M06_SEED_SOC_X1000_Default = static_cast<std::uint16_t>(0x0U);
+inline constexpr InitPolicy kWireCHASSIS_ES_HV_PACK_M06_SEED_SOC_X1000_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireCHASSIS_ES_HV_PACK_M07_SEED_SOC_X1000_Default = static_cast<std::uint16_t>(0x0U);
+inline constexpr InitPolicy kWireCHASSIS_ES_HV_PACK_M07_SEED_SOC_X1000_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireCHASSIS_ES_HV_PACK_M08_SEED_SOC_X1000_Default = static_cast<std::uint16_t>(0x0U);
+inline constexpr InitPolicy kWireCHASSIS_ES_HV_PACK_M08_SEED_SOC_X1000_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireCHASSIS_ES_HV_PACK_M09_SEED_SOC_X1000_Default = static_cast<std::uint16_t>(0x0U);
+inline constexpr InitPolicy kWireCHASSIS_ES_HV_PACK_M09_SEED_SOC_X1000_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireCHASSIS_ES_HV_PACK_M10_SEED_SOC_X1000_Default = static_cast<std::uint16_t>(0x0U);
+inline constexpr InitPolicy kWireCHASSIS_ES_HV_PACK_M10_SEED_SOC_X1000_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireCHASSIS_ES_HV_PACK_M11_SEED_SOC_X1000_Default = static_cast<std::uint16_t>(0x0U);
+inline constexpr InitPolicy kWireCHASSIS_ES_HV_PACK_M11_SEED_SOC_X1000_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireCHASSIS_ES_HV_PACK_M12_SEED_SOC_X1000_Default = static_cast<std::uint16_t>(0x0U);
+inline constexpr InitPolicy kWireCHASSIS_ES_HV_PACK_M12_SEED_SOC_X1000_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireCHASSIS_ES_HV_PACK_M13_SEED_SOC_X1000_Default = static_cast<std::uint16_t>(0x0U);
+inline constexpr InitPolicy kWireCHASSIS_ES_HV_PACK_M13_SEED_SOC_X1000_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireCHASSIS_ES_HV_PACK_M14_SEED_SOC_X1000_Default = static_cast<std::uint16_t>(0x0U);
+inline constexpr InitPolicy kWireCHASSIS_ES_HV_PACK_M14_SEED_SOC_X1000_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireCHASSIS_ES_HV_PACK_M15_SEED_SOC_X1000_Default = static_cast<std::uint16_t>(0x0U);
+inline constexpr InitPolicy kWireCHASSIS_ES_HV_PACK_M15_SEED_SOC_X1000_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireCHASSIS_ES_HV_PACK_M16_SEED_SOC_X1000_Default = static_cast<std::uint16_t>(0x0U);
+inline constexpr InitPolicy kWireCHASSIS_ES_HV_PACK_M16_SEED_SOC_X1000_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireCHASSIS_ES_HV_PACK_M17_SEED_SOC_X1000_Default = static_cast<std::uint16_t>(0x0U);
+inline constexpr InitPolicy kWireCHASSIS_ES_HV_PACK_M17_SEED_SOC_X1000_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireCHASSIS_ES_HV_PACK_M18_SEED_SOC_X1000_Default = static_cast<std::uint16_t>(0x0U);
+inline constexpr InitPolicy kWireCHASSIS_ES_HV_PACK_M18_SEED_SOC_X1000_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireCHASSIS_ES_HV_PACK_M19_SEED_SOC_X1000_Default = static_cast<std::uint16_t>(0x0U);
+inline constexpr InitPolicy kWireCHASSIS_ES_HV_PACK_M19_SEED_SOC_X1000_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireCHASSIS_ES_HV_PACK_M20_SEED_SOC_X1000_Default = static_cast<std::uint16_t>(0x0U);
+inline constexpr InitPolicy kWireCHASSIS_ES_HV_PACK_M20_SEED_SOC_X1000_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireCHASSIS_ES_HV_PACK_M21_SEED_SOC_X1000_Default = static_cast<std::uint16_t>(0x0U);
+inline constexpr InitPolicy kWireCHASSIS_ES_HV_PACK_M21_SEED_SOC_X1000_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireCHASSIS_ES_HV_PACK_M22_SEED_SOC_X1000_Default = static_cast<std::uint16_t>(0x0U);
+inline constexpr InitPolicy kWireCHASSIS_ES_HV_PACK_M22_SEED_SOC_X1000_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireCHASSIS_ES_HV_PACK_M23_SEED_SOC_X1000_Default = static_cast<std::uint16_t>(0x0U);
+inline constexpr InitPolicy kWireCHASSIS_ES_HV_PACK_M23_SEED_SOC_X1000_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireCHASSIS_ES_HV_PACK_M24_SEED_SOC_X1000_Default = static_cast<std::uint16_t>(0x0U);
+inline constexpr InitPolicy kWireCHASSIS_ES_HV_PACK_M24_SEED_SOC_X1000_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireCHASSIS_ES_HV_PACK_M25_SEED_SOC_X1000_Default = static_cast<std::uint16_t>(0x0U);
+inline constexpr InitPolicy kWireCHASSIS_ES_HV_PACK_M25_SEED_SOC_X1000_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireCHASSIS_ES_HV_PACK_M26_SEED_SOC_X1000_Default = static_cast<std::uint16_t>(0x0U);
+inline constexpr InitPolicy kWireCHASSIS_ES_HV_PACK_M26_SEED_SOC_X1000_InitPolicy = InitPolicy::kHold;
 inline constexpr auto kWireCHASSIS_ES_AUX_BATTERY_SEED_SOC_X1000_Default = static_cast<std::uint16_t>(0x0U);
 inline constexpr InitPolicy kWireCHASSIS_ES_AUX_BATTERY_SEED_SOC_X1000_InitPolicy = InitPolicy::kHold;
 inline constexpr auto kWireCHASSIS_ES_AUX_BATTERY_CAPACITY_PERMILLE_Default = static_cast<std::uint16_t>(0x0U);
 inline constexpr InitPolicy kWireCHASSIS_ES_AUX_BATTERY_CAPACITY_PERMILLE_InitPolicy = InitPolicy::kHold;
 inline constexpr auto kWireCHASSIS_ES_AUX_BATTERY_SELF_DISCHARGE_UA_Default = 0x0U;
 inline constexpr InitPolicy kWireCHASSIS_ES_AUX_BATTERY_SELF_DISCHARGE_UA_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireCHASSIS_ES_AUX_BATTERY_INTERNAL_MOHM_Default = 0x0U;
+inline constexpr InitPolicy kWireCHASSIS_ES_AUX_BATTERY_INTERNAL_MOHM_InitPolicy = InitPolicy::kHold;
 inline constexpr auto kWireAD_CHASSIS_GROUND_REF_MV_Default = 0x0U;
 inline constexpr InitPolicy kWireAD_CHASSIS_GROUND_REF_MV_InitPolicy = InitPolicy::kHold;
 inline constexpr auto kWireAD_CHASSIS_GROUND_REF_CONTINUITY_Default = false;
@@ -2008,6 +2236,8 @@ inline constexpr auto kWireIPC_ES_WAIT_TT_DRV_Default = false;
 inline constexpr InitPolicy kWireIPC_ES_WAIT_TT_DRV_InitPolicy = InitPolicy::kHold;
 inline constexpr auto kWireCHASSIS_IPC_WAIT_TELLTALE_Default = false;
 inline constexpr InitPolicy kWireCHASSIS_IPC_WAIT_TELLTALE_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireBPM_PACK_FAN_PWM_Default = static_cast<std::uint8_t>(0x0U);
+inline constexpr InitPolicy kWireBPM_PACK_FAN_PWM_InitPolicy = InitPolicy::kHold;
 inline constexpr auto kWireHV_BUS_PACK_CURRENT_MA_Default = 0x0U;
 inline constexpr InitPolicy kWireHV_BUS_PACK_CURRENT_MA_InitPolicy = InitPolicy::kHold;
 inline constexpr auto kWireCHASSIS_PIM_ACTIVE_DTC_BITMAP_LO_Default = 0x0ULL;
@@ -2044,6 +2274,10 @@ inline constexpr auto kWireCHARGER_ES_CHARGE_MA_Default = static_cast<std::uint1
 inline constexpr InitPolicy kWireCHARGER_ES_CHARGE_MA_InitPolicy = InitPolicy::kHold;
 inline constexpr auto kWireCHARGER_ES_MAINS_MV_Default = 0x0U;
 inline constexpr InitPolicy kWireCHARGER_ES_MAINS_MV_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireCHASSIS_PSCM_RACK_ASSIST_FORCE_N_Default = 0.0f;
+inline constexpr InitPolicy kWireCHASSIS_PSCM_RACK_ASSIST_FORCE_N_InitPolicy = InitPolicy::kHold;
+inline constexpr auto kWireCHASSIS_PSCM_STEERING_LINKAGE_INTACT_Default = false;
+inline constexpr InitPolicy kWireCHASSIS_PSCM_STEERING_LINKAGE_INTACT_InitPolicy = InitPolicy::kHold;
 
 // Declare every wire in this topology on the given (creator)
 // table. Returns true iff all declarations succeed.
@@ -2062,7 +2296,7 @@ inline bool declare_all(::electricsim::io::WireTable& table) {
   ok = table.declare(static_cast<::electricsim::io::WireId>(kWireIPC_ES_STEER_PUMP_SPEED_DUTY), ::electricsim::io::WireType::kUint16) && ok;
   ok = table.declare(static_cast<::electricsim::io::WireId>(kWireBTCM_BRAKE_SWITCH_OUT), ::electricsim::io::WireType::kBit) && ok;
   ok = table.declare(static_cast<::electricsim::io::WireId>(kWireLHJB_CHARGE_WAKE_PASSTHRU), ::electricsim::io::WireType::kBit) && ok;
-  ok = table.declare(kWirePSCM_CASE_TEMP_Q8, ::electricsim::io::WireType::kUint16) && ok;
+  ok = table.declare(kWirePSCM_MOTOR_CASE_SENSE_MV, ::electricsim::io::WireType::kUint16) && ok;
   ok = table.declare(kWireAPM_AUX_BATTERY_RAIL_MV, ::electricsim::io::WireType::kUint32) && ok;
   ok = table.declare(kWireBPM_MODULE_V_01, ::electricsim::io::WireType::kUint32) && ok;
   ok = table.declare(kWireBPM_MODULE_V_02, ::electricsim::io::WireType::kUint32) && ok;
@@ -2203,7 +2437,58 @@ inline bool declare_all(::electricsim::io::WireTable& table) {
   ok = table.declare(static_cast<::electricsim::io::WireId>(kWireCHASSIS_TJB_RR_LICENSE_LAMP_LIT), ::electricsim::io::WireType::kBit) && ok;
   ok = table.declare(static_cast<::electricsim::io::WireId>(kWireCHASSIS_PIM_DC_LINK_MV), ::electricsim::io::WireType::kUint32) && ok;
   ok = table.declare(static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_CHARGE_MA), ::electricsim::io::WireType::kUint32) && ok;
-  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_STORED_SOC_X1000), ::electricsim::io::WireType::kUint16) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_01_SENSE_IN), ::electricsim::io::WireType::kBit) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_02_SENSE_IN), ::electricsim::io::WireType::kBit) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_03_SENSE_IN), ::electricsim::io::WireType::kBit) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_04_SENSE_IN), ::electricsim::io::WireType::kBit) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_05_SENSE_IN), ::electricsim::io::WireType::kBit) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_06_SENSE_IN), ::electricsim::io::WireType::kBit) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_07_SENSE_IN), ::electricsim::io::WireType::kBit) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_08_SENSE_IN), ::electricsim::io::WireType::kBit) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_09_SENSE_IN), ::electricsim::io::WireType::kBit) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_10_SENSE_IN), ::electricsim::io::WireType::kBit) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_11_SENSE_IN), ::electricsim::io::WireType::kBit) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_12_SENSE_IN), ::electricsim::io::WireType::kBit) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_13_SENSE_IN), ::electricsim::io::WireType::kBit) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_14_SENSE_IN), ::electricsim::io::WireType::kBit) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_15_SENSE_IN), ::electricsim::io::WireType::kBit) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_16_SENSE_IN), ::electricsim::io::WireType::kBit) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_17_SENSE_IN), ::electricsim::io::WireType::kBit) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_18_SENSE_IN), ::electricsim::io::WireType::kBit) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_19_SENSE_IN), ::electricsim::io::WireType::kBit) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_20_SENSE_IN), ::electricsim::io::WireType::kBit) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_21_SENSE_IN), ::electricsim::io::WireType::kBit) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_22_SENSE_IN), ::electricsim::io::WireType::kBit) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_23_SENSE_IN), ::electricsim::io::WireType::kBit) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_24_SENSE_IN), ::electricsim::io::WireType::kBit) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_25_SENSE_IN), ::electricsim::io::WireType::kBit) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_26_SENSE_IN), ::electricsim::io::WireType::kBit) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M01_STORED_SOC_X1000), ::electricsim::io::WireType::kUint16) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M02_STORED_SOC_X1000), ::electricsim::io::WireType::kUint16) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M03_STORED_SOC_X1000), ::electricsim::io::WireType::kUint16) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M04_STORED_SOC_X1000), ::electricsim::io::WireType::kUint16) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M05_STORED_SOC_X1000), ::electricsim::io::WireType::kUint16) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M06_STORED_SOC_X1000), ::electricsim::io::WireType::kUint16) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M07_STORED_SOC_X1000), ::electricsim::io::WireType::kUint16) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M08_STORED_SOC_X1000), ::electricsim::io::WireType::kUint16) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M09_STORED_SOC_X1000), ::electricsim::io::WireType::kUint16) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M10_STORED_SOC_X1000), ::electricsim::io::WireType::kUint16) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M11_STORED_SOC_X1000), ::electricsim::io::WireType::kUint16) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M12_STORED_SOC_X1000), ::electricsim::io::WireType::kUint16) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M13_STORED_SOC_X1000), ::electricsim::io::WireType::kUint16) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M14_STORED_SOC_X1000), ::electricsim::io::WireType::kUint16) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M15_STORED_SOC_X1000), ::electricsim::io::WireType::kUint16) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M16_STORED_SOC_X1000), ::electricsim::io::WireType::kUint16) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M17_STORED_SOC_X1000), ::electricsim::io::WireType::kUint16) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M18_STORED_SOC_X1000), ::electricsim::io::WireType::kUint16) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M19_STORED_SOC_X1000), ::electricsim::io::WireType::kUint16) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M20_STORED_SOC_X1000), ::electricsim::io::WireType::kUint16) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M21_STORED_SOC_X1000), ::electricsim::io::WireType::kUint16) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M22_STORED_SOC_X1000), ::electricsim::io::WireType::kUint16) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M23_STORED_SOC_X1000), ::electricsim::io::WireType::kUint16) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M24_STORED_SOC_X1000), ::electricsim::io::WireType::kUint16) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M25_STORED_SOC_X1000), ::electricsim::io::WireType::kUint16) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M26_STORED_SOC_X1000), ::electricsim::io::WireType::kUint16) && ok;
   ok = table.declare(static_cast<::electricsim::io::WireId>(kWireCHASSIS_RSA_LOGIC_POWERED), ::electricsim::io::WireType::kBit) && ok;
   ok = table.declare(static_cast<::electricsim::io::WireId>(kWireHTCM_ES_BLOWER_COMMAND_DUTY), ::electricsim::io::WireType::kUint16) && ok;
   ok = table.declare(kWireCHASSIS_RSA_SHIFT_BLOCKED, ::electricsim::io::WireType::kBit) && ok;
@@ -2350,8 +2635,6 @@ inline bool declare_all(::electricsim::io::WireTable& table) {
   ok = table.declare(kWirePIM_CRUISE_ACTIVE, ::electricsim::io::WireType::kBit) && ok;
   ok = table.declare(kWirePIM_CRUISE_SETPOINT_MPS, ::electricsim::io::WireType::kFloat32) && ok;
   ok = table.declare(kWireAD_ISOLATION_KOHM, ::electricsim::io::WireType::kUint32) && ok;
-  ok = table.declare(kWireAD_MAIN_CONTACTOR_FB, ::electricsim::io::WireType::kBit) && ok;
-  ok = table.declare(kWireAD_PRECHARGE_CONTACTOR_FB, ::electricsim::io::WireType::kBit) && ok;
   ok = table.declare(kWireCHASSIS_HTCM_PACK_TEMP_Q8, ::electricsim::io::WireType::kUint16) && ok;
   ok = table.declare(kWireCHASSIS_HTCM_INLET_TEMP_Q8, ::electricsim::io::WireType::kUint16) && ok;
   ok = table.declare(kWireCHASSIS_HTCM_COOLANT_TEMP_Q8, ::electricsim::io::WireType::kUint16) && ok;
@@ -2611,10 +2894,36 @@ inline bool declare_all(::electricsim::io::WireTable& table) {
   ok = table.declare(static_cast<::electricsim::io::WireId>(kWireIPC_VSS_INPUT_389), ::electricsim::io::WireType::kUint16) && ok;
   ok = table.declare(static_cast<::electricsim::io::WireId>(kWireBTCM_ES_BRAKE_SW_OUT), ::electricsim::io::WireType::kBit) && ok;
   ok = table.declare(static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_AUX_BATTERY_TERMINAL_MV), ::electricsim::io::WireType::kUint32) && ok;
-  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_SEED_SOC_X1000), ::electricsim::io::WireType::kUint16) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M01_SEED_SOC_X1000), ::electricsim::io::WireType::kUint16) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M02_SEED_SOC_X1000), ::electricsim::io::WireType::kUint16) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M03_SEED_SOC_X1000), ::electricsim::io::WireType::kUint16) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M04_SEED_SOC_X1000), ::electricsim::io::WireType::kUint16) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M05_SEED_SOC_X1000), ::electricsim::io::WireType::kUint16) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M06_SEED_SOC_X1000), ::electricsim::io::WireType::kUint16) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M07_SEED_SOC_X1000), ::electricsim::io::WireType::kUint16) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M08_SEED_SOC_X1000), ::electricsim::io::WireType::kUint16) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M09_SEED_SOC_X1000), ::electricsim::io::WireType::kUint16) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M10_SEED_SOC_X1000), ::electricsim::io::WireType::kUint16) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M11_SEED_SOC_X1000), ::electricsim::io::WireType::kUint16) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M12_SEED_SOC_X1000), ::electricsim::io::WireType::kUint16) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M13_SEED_SOC_X1000), ::electricsim::io::WireType::kUint16) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M14_SEED_SOC_X1000), ::electricsim::io::WireType::kUint16) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M15_SEED_SOC_X1000), ::electricsim::io::WireType::kUint16) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M16_SEED_SOC_X1000), ::electricsim::io::WireType::kUint16) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M17_SEED_SOC_X1000), ::electricsim::io::WireType::kUint16) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M18_SEED_SOC_X1000), ::electricsim::io::WireType::kUint16) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M19_SEED_SOC_X1000), ::electricsim::io::WireType::kUint16) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M20_SEED_SOC_X1000), ::electricsim::io::WireType::kUint16) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M21_SEED_SOC_X1000), ::electricsim::io::WireType::kUint16) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M22_SEED_SOC_X1000), ::electricsim::io::WireType::kUint16) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M23_SEED_SOC_X1000), ::electricsim::io::WireType::kUint16) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M24_SEED_SOC_X1000), ::electricsim::io::WireType::kUint16) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M25_SEED_SOC_X1000), ::electricsim::io::WireType::kUint16) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M26_SEED_SOC_X1000), ::electricsim::io::WireType::kUint16) && ok;
   ok = table.declare(static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_AUX_BATTERY_SEED_SOC_X1000), ::electricsim::io::WireType::kUint16) && ok;
   ok = table.declare(static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_AUX_BATTERY_CAPACITY_PERMILLE), ::electricsim::io::WireType::kUint16) && ok;
   ok = table.declare(static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_AUX_BATTERY_SELF_DISCHARGE_UA), ::electricsim::io::WireType::kUint32) && ok;
+  ok = table.declare(static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_AUX_BATTERY_INTERNAL_MOHM), ::electricsim::io::WireType::kUint32) && ok;
   ok = table.declare(kWireAD_CHASSIS_GROUND_REF_MV, ::electricsim::io::WireType::kUint32) && ok;
   ok = table.declare(kWireAD_CHASSIS_GROUND_REF_CONTINUITY, ::electricsim::io::WireType::kBit) && ok;
   ok = table.declare(kWireAD_GROUND_SENSE_REF_MV, ::electricsim::io::WireType::kUint32) && ok;
@@ -2681,6 +2990,7 @@ inline bool declare_all(::electricsim::io::WireTable& table) {
   ok = table.declare(static_cast<::electricsim::io::WireId>(kWireCHASSIS_IPC_SERVICE_SOON_TELLTALE), ::electricsim::io::WireType::kBit) && ok;
   ok = table.declare(static_cast<::electricsim::io::WireId>(kWireIPC_ES_WAIT_TT_DRV), ::electricsim::io::WireType::kBit) && ok;
   ok = table.declare(static_cast<::electricsim::io::WireId>(kWireCHASSIS_IPC_WAIT_TELLTALE), ::electricsim::io::WireType::kBit) && ok;
+  ok = table.declare(kWireBPM_PACK_FAN_PWM, ::electricsim::io::WireType::kByte) && ok;
   ok = table.declare(kWireHV_BUS_PACK_CURRENT_MA, ::electricsim::io::WireType::kUint32) && ok;
   ok = table.declare(kWireCHASSIS_PIM_ACTIVE_DTC_BITMAP_LO, ::electricsim::io::WireType::kUint64) && ok;
   ok = table.declare(kWireCHASSIS_PIM_ACTIVE_DTC_BITMAP_HI, ::electricsim::io::WireType::kUint64) && ok;
@@ -2699,6 +3009,8 @@ inline bool declare_all(::electricsim::io::WireTable& table) {
   ok = table.declare(static_cast<::electricsim::io::WireId>(kWireCHARGER_ES_PADDLE_DRIVE), ::electricsim::io::WireType::kBit) && ok;
   ok = table.declare(static_cast<::electricsim::io::WireId>(kWireCHARGER_ES_CHARGE_MA), ::electricsim::io::WireType::kUint16) && ok;
   ok = table.declare(static_cast<::electricsim::io::WireId>(kWireCHARGER_ES_MAINS_MV), ::electricsim::io::WireType::kUint32) && ok;
+  ok = table.declare(kWireCHASSIS_PSCM_RACK_ASSIST_FORCE_N, ::electricsim::io::WireType::kFloat32) && ok;
+  ok = table.declare(kWireCHASSIS_PSCM_STEERING_LINKAGE_INTACT, ::electricsim::io::WireType::kBit) && ok;
   return ok;
 }
 
@@ -2720,7 +3032,7 @@ inline ::std::string_view wire_name_for(::electricsim::io::WireId id) noexcept {
     case static_cast<::electricsim::io::WireId>(kWireIPC_ES_STEER_PUMP_SPEED_DUTY): return "IPC_ES_STEER_PUMP_SPEED_DUTY";
     case static_cast<::electricsim::io::WireId>(kWireBTCM_BRAKE_SWITCH_OUT): return "BTCM_BRAKE_SWITCH_OUT";
     case static_cast<::electricsim::io::WireId>(kWireLHJB_CHARGE_WAKE_PASSTHRU): return "LHJB_CHARGE_WAKE_PASSTHRU";
-    case kWirePSCM_CASE_TEMP_Q8: return "PSCM_CASE_TEMP_Q8";
+    case kWirePSCM_MOTOR_CASE_SENSE_MV: return "PSCM_MOTOR_CASE_SENSE_MV";
     case kWireAPM_AUX_BATTERY_RAIL_MV: return "APM_AUX_BATTERY_RAIL_MV";
     case kWireBPM_MODULE_V_01: return "BPM_MODULE_V_01";
     case kWireBPM_MODULE_V_02: return "BPM_MODULE_V_02";
@@ -2861,7 +3173,58 @@ inline ::std::string_view wire_name_for(::electricsim::io::WireId id) noexcept {
     case static_cast<::electricsim::io::WireId>(kWireCHASSIS_TJB_RR_LICENSE_LAMP_LIT): return "CHASSIS_TJB_RR_LICENSE_LAMP_LIT";
     case static_cast<::electricsim::io::WireId>(kWireCHASSIS_PIM_DC_LINK_MV): return "CHASSIS_PIM_DC_LINK_MV";
     case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_CHARGE_MA): return "CHASSIS_HV_PACK_CHARGE_MA";
-    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_STORED_SOC_X1000): return "CHASSIS_HV_PACK_STORED_SOC_X1000";
+    case static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_01_SENSE_IN): return "BPM_MODULE_01_SENSE_IN";
+    case static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_02_SENSE_IN): return "BPM_MODULE_02_SENSE_IN";
+    case static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_03_SENSE_IN): return "BPM_MODULE_03_SENSE_IN";
+    case static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_04_SENSE_IN): return "BPM_MODULE_04_SENSE_IN";
+    case static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_05_SENSE_IN): return "BPM_MODULE_05_SENSE_IN";
+    case static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_06_SENSE_IN): return "BPM_MODULE_06_SENSE_IN";
+    case static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_07_SENSE_IN): return "BPM_MODULE_07_SENSE_IN";
+    case static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_08_SENSE_IN): return "BPM_MODULE_08_SENSE_IN";
+    case static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_09_SENSE_IN): return "BPM_MODULE_09_SENSE_IN";
+    case static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_10_SENSE_IN): return "BPM_MODULE_10_SENSE_IN";
+    case static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_11_SENSE_IN): return "BPM_MODULE_11_SENSE_IN";
+    case static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_12_SENSE_IN): return "BPM_MODULE_12_SENSE_IN";
+    case static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_13_SENSE_IN): return "BPM_MODULE_13_SENSE_IN";
+    case static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_14_SENSE_IN): return "BPM_MODULE_14_SENSE_IN";
+    case static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_15_SENSE_IN): return "BPM_MODULE_15_SENSE_IN";
+    case static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_16_SENSE_IN): return "BPM_MODULE_16_SENSE_IN";
+    case static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_17_SENSE_IN): return "BPM_MODULE_17_SENSE_IN";
+    case static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_18_SENSE_IN): return "BPM_MODULE_18_SENSE_IN";
+    case static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_19_SENSE_IN): return "BPM_MODULE_19_SENSE_IN";
+    case static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_20_SENSE_IN): return "BPM_MODULE_20_SENSE_IN";
+    case static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_21_SENSE_IN): return "BPM_MODULE_21_SENSE_IN";
+    case static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_22_SENSE_IN): return "BPM_MODULE_22_SENSE_IN";
+    case static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_23_SENSE_IN): return "BPM_MODULE_23_SENSE_IN";
+    case static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_24_SENSE_IN): return "BPM_MODULE_24_SENSE_IN";
+    case static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_25_SENSE_IN): return "BPM_MODULE_25_SENSE_IN";
+    case static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_26_SENSE_IN): return "BPM_MODULE_26_SENSE_IN";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M01_STORED_SOC_X1000): return "CHASSIS_HV_PACK_M01_STORED_SOC_X1000";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M02_STORED_SOC_X1000): return "CHASSIS_HV_PACK_M02_STORED_SOC_X1000";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M03_STORED_SOC_X1000): return "CHASSIS_HV_PACK_M03_STORED_SOC_X1000";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M04_STORED_SOC_X1000): return "CHASSIS_HV_PACK_M04_STORED_SOC_X1000";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M05_STORED_SOC_X1000): return "CHASSIS_HV_PACK_M05_STORED_SOC_X1000";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M06_STORED_SOC_X1000): return "CHASSIS_HV_PACK_M06_STORED_SOC_X1000";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M07_STORED_SOC_X1000): return "CHASSIS_HV_PACK_M07_STORED_SOC_X1000";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M08_STORED_SOC_X1000): return "CHASSIS_HV_PACK_M08_STORED_SOC_X1000";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M09_STORED_SOC_X1000): return "CHASSIS_HV_PACK_M09_STORED_SOC_X1000";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M10_STORED_SOC_X1000): return "CHASSIS_HV_PACK_M10_STORED_SOC_X1000";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M11_STORED_SOC_X1000): return "CHASSIS_HV_PACK_M11_STORED_SOC_X1000";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M12_STORED_SOC_X1000): return "CHASSIS_HV_PACK_M12_STORED_SOC_X1000";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M13_STORED_SOC_X1000): return "CHASSIS_HV_PACK_M13_STORED_SOC_X1000";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M14_STORED_SOC_X1000): return "CHASSIS_HV_PACK_M14_STORED_SOC_X1000";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M15_STORED_SOC_X1000): return "CHASSIS_HV_PACK_M15_STORED_SOC_X1000";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M16_STORED_SOC_X1000): return "CHASSIS_HV_PACK_M16_STORED_SOC_X1000";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M17_STORED_SOC_X1000): return "CHASSIS_HV_PACK_M17_STORED_SOC_X1000";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M18_STORED_SOC_X1000): return "CHASSIS_HV_PACK_M18_STORED_SOC_X1000";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M19_STORED_SOC_X1000): return "CHASSIS_HV_PACK_M19_STORED_SOC_X1000";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M20_STORED_SOC_X1000): return "CHASSIS_HV_PACK_M20_STORED_SOC_X1000";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M21_STORED_SOC_X1000): return "CHASSIS_HV_PACK_M21_STORED_SOC_X1000";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M22_STORED_SOC_X1000): return "CHASSIS_HV_PACK_M22_STORED_SOC_X1000";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M23_STORED_SOC_X1000): return "CHASSIS_HV_PACK_M23_STORED_SOC_X1000";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M24_STORED_SOC_X1000): return "CHASSIS_HV_PACK_M24_STORED_SOC_X1000";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M25_STORED_SOC_X1000): return "CHASSIS_HV_PACK_M25_STORED_SOC_X1000";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M26_STORED_SOC_X1000): return "CHASSIS_HV_PACK_M26_STORED_SOC_X1000";
     case static_cast<::electricsim::io::WireId>(kWireCHASSIS_RSA_LOGIC_POWERED): return "CHASSIS_RSA_LOGIC_POWERED";
     case static_cast<::electricsim::io::WireId>(kWireHTCM_ES_BLOWER_COMMAND_DUTY): return "HTCM_ES_BLOWER_COMMAND_DUTY";
     case kWireCHASSIS_RSA_SHIFT_BLOCKED: return "CHASSIS_RSA_SHIFT_BLOCKED";
@@ -3008,8 +3371,6 @@ inline ::std::string_view wire_name_for(::electricsim::io::WireId id) noexcept {
     case kWirePIM_CRUISE_ACTIVE: return "PIM_CRUISE_ACTIVE";
     case kWirePIM_CRUISE_SETPOINT_MPS: return "PIM_CRUISE_SETPOINT_MPS";
     case kWireAD_ISOLATION_KOHM: return "AD_ISOLATION_KOHM";
-    case kWireAD_MAIN_CONTACTOR_FB: return "AD_MAIN_CONTACTOR_FB";
-    case kWireAD_PRECHARGE_CONTACTOR_FB: return "AD_PRECHARGE_CONTACTOR_FB";
     case kWireCHASSIS_HTCM_PACK_TEMP_Q8: return "CHASSIS_HTCM_PACK_TEMP_Q8";
     case kWireCHASSIS_HTCM_INLET_TEMP_Q8: return "CHASSIS_HTCM_INLET_TEMP_Q8";
     case kWireCHASSIS_HTCM_COOLANT_TEMP_Q8: return "CHASSIS_HTCM_COOLANT_TEMP_Q8";
@@ -3269,10 +3630,36 @@ inline ::std::string_view wire_name_for(::electricsim::io::WireId id) noexcept {
     case static_cast<::electricsim::io::WireId>(kWireIPC_VSS_INPUT_389): return "IPC_VSS_INPUT_389";
     case static_cast<::electricsim::io::WireId>(kWireBTCM_ES_BRAKE_SW_OUT): return "BTCM_ES_BRAKE_SW_OUT";
     case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_AUX_BATTERY_TERMINAL_MV): return "CHASSIS_ES_AUX_BATTERY_TERMINAL_MV";
-    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_SEED_SOC_X1000): return "CHASSIS_ES_HV_PACK_SEED_SOC_X1000";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M01_SEED_SOC_X1000): return "CHASSIS_ES_HV_PACK_M01_SEED_SOC_X1000";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M02_SEED_SOC_X1000): return "CHASSIS_ES_HV_PACK_M02_SEED_SOC_X1000";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M03_SEED_SOC_X1000): return "CHASSIS_ES_HV_PACK_M03_SEED_SOC_X1000";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M04_SEED_SOC_X1000): return "CHASSIS_ES_HV_PACK_M04_SEED_SOC_X1000";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M05_SEED_SOC_X1000): return "CHASSIS_ES_HV_PACK_M05_SEED_SOC_X1000";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M06_SEED_SOC_X1000): return "CHASSIS_ES_HV_PACK_M06_SEED_SOC_X1000";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M07_SEED_SOC_X1000): return "CHASSIS_ES_HV_PACK_M07_SEED_SOC_X1000";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M08_SEED_SOC_X1000): return "CHASSIS_ES_HV_PACK_M08_SEED_SOC_X1000";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M09_SEED_SOC_X1000): return "CHASSIS_ES_HV_PACK_M09_SEED_SOC_X1000";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M10_SEED_SOC_X1000): return "CHASSIS_ES_HV_PACK_M10_SEED_SOC_X1000";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M11_SEED_SOC_X1000): return "CHASSIS_ES_HV_PACK_M11_SEED_SOC_X1000";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M12_SEED_SOC_X1000): return "CHASSIS_ES_HV_PACK_M12_SEED_SOC_X1000";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M13_SEED_SOC_X1000): return "CHASSIS_ES_HV_PACK_M13_SEED_SOC_X1000";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M14_SEED_SOC_X1000): return "CHASSIS_ES_HV_PACK_M14_SEED_SOC_X1000";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M15_SEED_SOC_X1000): return "CHASSIS_ES_HV_PACK_M15_SEED_SOC_X1000";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M16_SEED_SOC_X1000): return "CHASSIS_ES_HV_PACK_M16_SEED_SOC_X1000";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M17_SEED_SOC_X1000): return "CHASSIS_ES_HV_PACK_M17_SEED_SOC_X1000";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M18_SEED_SOC_X1000): return "CHASSIS_ES_HV_PACK_M18_SEED_SOC_X1000";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M19_SEED_SOC_X1000): return "CHASSIS_ES_HV_PACK_M19_SEED_SOC_X1000";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M20_SEED_SOC_X1000): return "CHASSIS_ES_HV_PACK_M20_SEED_SOC_X1000";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M21_SEED_SOC_X1000): return "CHASSIS_ES_HV_PACK_M21_SEED_SOC_X1000";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M22_SEED_SOC_X1000): return "CHASSIS_ES_HV_PACK_M22_SEED_SOC_X1000";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M23_SEED_SOC_X1000): return "CHASSIS_ES_HV_PACK_M23_SEED_SOC_X1000";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M24_SEED_SOC_X1000): return "CHASSIS_ES_HV_PACK_M24_SEED_SOC_X1000";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M25_SEED_SOC_X1000): return "CHASSIS_ES_HV_PACK_M25_SEED_SOC_X1000";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M26_SEED_SOC_X1000): return "CHASSIS_ES_HV_PACK_M26_SEED_SOC_X1000";
     case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_AUX_BATTERY_SEED_SOC_X1000): return "CHASSIS_ES_AUX_BATTERY_SEED_SOC_X1000";
     case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_AUX_BATTERY_CAPACITY_PERMILLE): return "CHASSIS_ES_AUX_BATTERY_CAPACITY_PERMILLE";
     case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_AUX_BATTERY_SELF_DISCHARGE_UA): return "CHASSIS_ES_AUX_BATTERY_SELF_DISCHARGE_UA";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_AUX_BATTERY_INTERNAL_MOHM): return "CHASSIS_ES_AUX_BATTERY_INTERNAL_MOHM";
     case kWireAD_CHASSIS_GROUND_REF_MV: return "AD_CHASSIS_GROUND_REF_MV";
     case kWireAD_CHASSIS_GROUND_REF_CONTINUITY: return "AD_CHASSIS_GROUND_REF_CONTINUITY";
     case kWireAD_GROUND_SENSE_REF_MV: return "AD_GROUND_SENSE_REF_MV";
@@ -3339,6 +3726,7 @@ inline ::std::string_view wire_name_for(::electricsim::io::WireId id) noexcept {
     case static_cast<::electricsim::io::WireId>(kWireCHASSIS_IPC_SERVICE_SOON_TELLTALE): return "CHASSIS_IPC_SERVICE_SOON_TELLTALE";
     case static_cast<::electricsim::io::WireId>(kWireIPC_ES_WAIT_TT_DRV): return "IPC_ES_WAIT_TT_DRV";
     case static_cast<::electricsim::io::WireId>(kWireCHASSIS_IPC_WAIT_TELLTALE): return "CHASSIS_IPC_WAIT_TELLTALE";
+    case kWireBPM_PACK_FAN_PWM: return "BPM_PACK_FAN_PWM";
     case kWireHV_BUS_PACK_CURRENT_MA: return "HV_BUS_PACK_CURRENT_MA";
     case kWireCHASSIS_PIM_ACTIVE_DTC_BITMAP_LO: return "CHASSIS_PIM_ACTIVE_DTC_BITMAP_LO";
     case kWireCHASSIS_PIM_ACTIVE_DTC_BITMAP_HI: return "CHASSIS_PIM_ACTIVE_DTC_BITMAP_HI";
@@ -3357,6 +3745,8 @@ inline ::std::string_view wire_name_for(::electricsim::io::WireId id) noexcept {
     case static_cast<::electricsim::io::WireId>(kWireCHARGER_ES_PADDLE_DRIVE): return "CHARGER_ES_PADDLE_DRIVE";
     case static_cast<::electricsim::io::WireId>(kWireCHARGER_ES_CHARGE_MA): return "CHARGER_ES_CHARGE_MA";
     case static_cast<::electricsim::io::WireId>(kWireCHARGER_ES_MAINS_MV): return "CHARGER_ES_MAINS_MV";
+    case kWireCHASSIS_PSCM_RACK_ASSIST_FORCE_N: return "CHASSIS_PSCM_RACK_ASSIST_FORCE_N";
+    case kWireCHASSIS_PSCM_STEERING_LINKAGE_INTACT: return "CHASSIS_PSCM_STEERING_LINKAGE_INTACT";
     default: return ::std::string_view{};
   }
 }
@@ -3377,7 +3767,7 @@ inline ::electricsim::io::WireId wire_id_for(::std::string_view name) noexcept {
   if (name == "IPC_ES_STEER_PUMP_SPEED_DUTY") return static_cast<::electricsim::io::WireId>(kWireIPC_ES_STEER_PUMP_SPEED_DUTY);
   if (name == "BTCM_BRAKE_SWITCH_OUT") return static_cast<::electricsim::io::WireId>(kWireBTCM_BRAKE_SWITCH_OUT);
   if (name == "LHJB_CHARGE_WAKE_PASSTHRU") return static_cast<::electricsim::io::WireId>(kWireLHJB_CHARGE_WAKE_PASSTHRU);
-  if (name == "PSCM_CASE_TEMP_Q8") return kWirePSCM_CASE_TEMP_Q8;
+  if (name == "PSCM_MOTOR_CASE_SENSE_MV") return kWirePSCM_MOTOR_CASE_SENSE_MV;
   if (name == "APM_AUX_BATTERY_RAIL_MV") return kWireAPM_AUX_BATTERY_RAIL_MV;
   if (name == "BPM_MODULE_V_01") return kWireBPM_MODULE_V_01;
   if (name == "BPM_MODULE_V_02") return kWireBPM_MODULE_V_02;
@@ -3518,7 +3908,58 @@ inline ::electricsim::io::WireId wire_id_for(::std::string_view name) noexcept {
   if (name == "CHASSIS_TJB_RR_LICENSE_LAMP_LIT") return static_cast<::electricsim::io::WireId>(kWireCHASSIS_TJB_RR_LICENSE_LAMP_LIT);
   if (name == "CHASSIS_PIM_DC_LINK_MV") return static_cast<::electricsim::io::WireId>(kWireCHASSIS_PIM_DC_LINK_MV);
   if (name == "CHASSIS_HV_PACK_CHARGE_MA") return static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_CHARGE_MA);
-  if (name == "CHASSIS_HV_PACK_STORED_SOC_X1000") return static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_STORED_SOC_X1000);
+  if (name == "BPM_MODULE_01_SENSE_IN") return static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_01_SENSE_IN);
+  if (name == "BPM_MODULE_02_SENSE_IN") return static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_02_SENSE_IN);
+  if (name == "BPM_MODULE_03_SENSE_IN") return static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_03_SENSE_IN);
+  if (name == "BPM_MODULE_04_SENSE_IN") return static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_04_SENSE_IN);
+  if (name == "BPM_MODULE_05_SENSE_IN") return static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_05_SENSE_IN);
+  if (name == "BPM_MODULE_06_SENSE_IN") return static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_06_SENSE_IN);
+  if (name == "BPM_MODULE_07_SENSE_IN") return static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_07_SENSE_IN);
+  if (name == "BPM_MODULE_08_SENSE_IN") return static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_08_SENSE_IN);
+  if (name == "BPM_MODULE_09_SENSE_IN") return static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_09_SENSE_IN);
+  if (name == "BPM_MODULE_10_SENSE_IN") return static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_10_SENSE_IN);
+  if (name == "BPM_MODULE_11_SENSE_IN") return static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_11_SENSE_IN);
+  if (name == "BPM_MODULE_12_SENSE_IN") return static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_12_SENSE_IN);
+  if (name == "BPM_MODULE_13_SENSE_IN") return static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_13_SENSE_IN);
+  if (name == "BPM_MODULE_14_SENSE_IN") return static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_14_SENSE_IN);
+  if (name == "BPM_MODULE_15_SENSE_IN") return static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_15_SENSE_IN);
+  if (name == "BPM_MODULE_16_SENSE_IN") return static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_16_SENSE_IN);
+  if (name == "BPM_MODULE_17_SENSE_IN") return static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_17_SENSE_IN);
+  if (name == "BPM_MODULE_18_SENSE_IN") return static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_18_SENSE_IN);
+  if (name == "BPM_MODULE_19_SENSE_IN") return static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_19_SENSE_IN);
+  if (name == "BPM_MODULE_20_SENSE_IN") return static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_20_SENSE_IN);
+  if (name == "BPM_MODULE_21_SENSE_IN") return static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_21_SENSE_IN);
+  if (name == "BPM_MODULE_22_SENSE_IN") return static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_22_SENSE_IN);
+  if (name == "BPM_MODULE_23_SENSE_IN") return static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_23_SENSE_IN);
+  if (name == "BPM_MODULE_24_SENSE_IN") return static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_24_SENSE_IN);
+  if (name == "BPM_MODULE_25_SENSE_IN") return static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_25_SENSE_IN);
+  if (name == "BPM_MODULE_26_SENSE_IN") return static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_26_SENSE_IN);
+  if (name == "CHASSIS_HV_PACK_M01_STORED_SOC_X1000") return static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M01_STORED_SOC_X1000);
+  if (name == "CHASSIS_HV_PACK_M02_STORED_SOC_X1000") return static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M02_STORED_SOC_X1000);
+  if (name == "CHASSIS_HV_PACK_M03_STORED_SOC_X1000") return static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M03_STORED_SOC_X1000);
+  if (name == "CHASSIS_HV_PACK_M04_STORED_SOC_X1000") return static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M04_STORED_SOC_X1000);
+  if (name == "CHASSIS_HV_PACK_M05_STORED_SOC_X1000") return static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M05_STORED_SOC_X1000);
+  if (name == "CHASSIS_HV_PACK_M06_STORED_SOC_X1000") return static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M06_STORED_SOC_X1000);
+  if (name == "CHASSIS_HV_PACK_M07_STORED_SOC_X1000") return static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M07_STORED_SOC_X1000);
+  if (name == "CHASSIS_HV_PACK_M08_STORED_SOC_X1000") return static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M08_STORED_SOC_X1000);
+  if (name == "CHASSIS_HV_PACK_M09_STORED_SOC_X1000") return static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M09_STORED_SOC_X1000);
+  if (name == "CHASSIS_HV_PACK_M10_STORED_SOC_X1000") return static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M10_STORED_SOC_X1000);
+  if (name == "CHASSIS_HV_PACK_M11_STORED_SOC_X1000") return static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M11_STORED_SOC_X1000);
+  if (name == "CHASSIS_HV_PACK_M12_STORED_SOC_X1000") return static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M12_STORED_SOC_X1000);
+  if (name == "CHASSIS_HV_PACK_M13_STORED_SOC_X1000") return static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M13_STORED_SOC_X1000);
+  if (name == "CHASSIS_HV_PACK_M14_STORED_SOC_X1000") return static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M14_STORED_SOC_X1000);
+  if (name == "CHASSIS_HV_PACK_M15_STORED_SOC_X1000") return static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M15_STORED_SOC_X1000);
+  if (name == "CHASSIS_HV_PACK_M16_STORED_SOC_X1000") return static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M16_STORED_SOC_X1000);
+  if (name == "CHASSIS_HV_PACK_M17_STORED_SOC_X1000") return static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M17_STORED_SOC_X1000);
+  if (name == "CHASSIS_HV_PACK_M18_STORED_SOC_X1000") return static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M18_STORED_SOC_X1000);
+  if (name == "CHASSIS_HV_PACK_M19_STORED_SOC_X1000") return static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M19_STORED_SOC_X1000);
+  if (name == "CHASSIS_HV_PACK_M20_STORED_SOC_X1000") return static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M20_STORED_SOC_X1000);
+  if (name == "CHASSIS_HV_PACK_M21_STORED_SOC_X1000") return static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M21_STORED_SOC_X1000);
+  if (name == "CHASSIS_HV_PACK_M22_STORED_SOC_X1000") return static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M22_STORED_SOC_X1000);
+  if (name == "CHASSIS_HV_PACK_M23_STORED_SOC_X1000") return static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M23_STORED_SOC_X1000);
+  if (name == "CHASSIS_HV_PACK_M24_STORED_SOC_X1000") return static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M24_STORED_SOC_X1000);
+  if (name == "CHASSIS_HV_PACK_M25_STORED_SOC_X1000") return static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M25_STORED_SOC_X1000);
+  if (name == "CHASSIS_HV_PACK_M26_STORED_SOC_X1000") return static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M26_STORED_SOC_X1000);
   if (name == "CHASSIS_RSA_LOGIC_POWERED") return static_cast<::electricsim::io::WireId>(kWireCHASSIS_RSA_LOGIC_POWERED);
   if (name == "HTCM_ES_BLOWER_COMMAND_DUTY") return static_cast<::electricsim::io::WireId>(kWireHTCM_ES_BLOWER_COMMAND_DUTY);
   if (name == "CHASSIS_RSA_SHIFT_BLOCKED") return kWireCHASSIS_RSA_SHIFT_BLOCKED;
@@ -3665,8 +4106,6 @@ inline ::electricsim::io::WireId wire_id_for(::std::string_view name) noexcept {
   if (name == "PIM_CRUISE_ACTIVE") return kWirePIM_CRUISE_ACTIVE;
   if (name == "PIM_CRUISE_SETPOINT_MPS") return kWirePIM_CRUISE_SETPOINT_MPS;
   if (name == "AD_ISOLATION_KOHM") return kWireAD_ISOLATION_KOHM;
-  if (name == "AD_MAIN_CONTACTOR_FB") return kWireAD_MAIN_CONTACTOR_FB;
-  if (name == "AD_PRECHARGE_CONTACTOR_FB") return kWireAD_PRECHARGE_CONTACTOR_FB;
   if (name == "CHASSIS_HTCM_PACK_TEMP_Q8") return kWireCHASSIS_HTCM_PACK_TEMP_Q8;
   if (name == "CHASSIS_HTCM_INLET_TEMP_Q8") return kWireCHASSIS_HTCM_INLET_TEMP_Q8;
   if (name == "CHASSIS_HTCM_COOLANT_TEMP_Q8") return kWireCHASSIS_HTCM_COOLANT_TEMP_Q8;
@@ -3926,10 +4365,36 @@ inline ::electricsim::io::WireId wire_id_for(::std::string_view name) noexcept {
   if (name == "IPC_VSS_INPUT_389") return static_cast<::electricsim::io::WireId>(kWireIPC_VSS_INPUT_389);
   if (name == "BTCM_ES_BRAKE_SW_OUT") return static_cast<::electricsim::io::WireId>(kWireBTCM_ES_BRAKE_SW_OUT);
   if (name == "CHASSIS_ES_AUX_BATTERY_TERMINAL_MV") return static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_AUX_BATTERY_TERMINAL_MV);
-  if (name == "CHASSIS_ES_HV_PACK_SEED_SOC_X1000") return static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_SEED_SOC_X1000);
+  if (name == "CHASSIS_ES_HV_PACK_M01_SEED_SOC_X1000") return static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M01_SEED_SOC_X1000);
+  if (name == "CHASSIS_ES_HV_PACK_M02_SEED_SOC_X1000") return static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M02_SEED_SOC_X1000);
+  if (name == "CHASSIS_ES_HV_PACK_M03_SEED_SOC_X1000") return static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M03_SEED_SOC_X1000);
+  if (name == "CHASSIS_ES_HV_PACK_M04_SEED_SOC_X1000") return static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M04_SEED_SOC_X1000);
+  if (name == "CHASSIS_ES_HV_PACK_M05_SEED_SOC_X1000") return static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M05_SEED_SOC_X1000);
+  if (name == "CHASSIS_ES_HV_PACK_M06_SEED_SOC_X1000") return static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M06_SEED_SOC_X1000);
+  if (name == "CHASSIS_ES_HV_PACK_M07_SEED_SOC_X1000") return static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M07_SEED_SOC_X1000);
+  if (name == "CHASSIS_ES_HV_PACK_M08_SEED_SOC_X1000") return static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M08_SEED_SOC_X1000);
+  if (name == "CHASSIS_ES_HV_PACK_M09_SEED_SOC_X1000") return static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M09_SEED_SOC_X1000);
+  if (name == "CHASSIS_ES_HV_PACK_M10_SEED_SOC_X1000") return static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M10_SEED_SOC_X1000);
+  if (name == "CHASSIS_ES_HV_PACK_M11_SEED_SOC_X1000") return static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M11_SEED_SOC_X1000);
+  if (name == "CHASSIS_ES_HV_PACK_M12_SEED_SOC_X1000") return static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M12_SEED_SOC_X1000);
+  if (name == "CHASSIS_ES_HV_PACK_M13_SEED_SOC_X1000") return static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M13_SEED_SOC_X1000);
+  if (name == "CHASSIS_ES_HV_PACK_M14_SEED_SOC_X1000") return static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M14_SEED_SOC_X1000);
+  if (name == "CHASSIS_ES_HV_PACK_M15_SEED_SOC_X1000") return static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M15_SEED_SOC_X1000);
+  if (name == "CHASSIS_ES_HV_PACK_M16_SEED_SOC_X1000") return static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M16_SEED_SOC_X1000);
+  if (name == "CHASSIS_ES_HV_PACK_M17_SEED_SOC_X1000") return static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M17_SEED_SOC_X1000);
+  if (name == "CHASSIS_ES_HV_PACK_M18_SEED_SOC_X1000") return static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M18_SEED_SOC_X1000);
+  if (name == "CHASSIS_ES_HV_PACK_M19_SEED_SOC_X1000") return static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M19_SEED_SOC_X1000);
+  if (name == "CHASSIS_ES_HV_PACK_M20_SEED_SOC_X1000") return static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M20_SEED_SOC_X1000);
+  if (name == "CHASSIS_ES_HV_PACK_M21_SEED_SOC_X1000") return static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M21_SEED_SOC_X1000);
+  if (name == "CHASSIS_ES_HV_PACK_M22_SEED_SOC_X1000") return static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M22_SEED_SOC_X1000);
+  if (name == "CHASSIS_ES_HV_PACK_M23_SEED_SOC_X1000") return static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M23_SEED_SOC_X1000);
+  if (name == "CHASSIS_ES_HV_PACK_M24_SEED_SOC_X1000") return static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M24_SEED_SOC_X1000);
+  if (name == "CHASSIS_ES_HV_PACK_M25_SEED_SOC_X1000") return static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M25_SEED_SOC_X1000);
+  if (name == "CHASSIS_ES_HV_PACK_M26_SEED_SOC_X1000") return static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M26_SEED_SOC_X1000);
   if (name == "CHASSIS_ES_AUX_BATTERY_SEED_SOC_X1000") return static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_AUX_BATTERY_SEED_SOC_X1000);
   if (name == "CHASSIS_ES_AUX_BATTERY_CAPACITY_PERMILLE") return static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_AUX_BATTERY_CAPACITY_PERMILLE);
   if (name == "CHASSIS_ES_AUX_BATTERY_SELF_DISCHARGE_UA") return static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_AUX_BATTERY_SELF_DISCHARGE_UA);
+  if (name == "CHASSIS_ES_AUX_BATTERY_INTERNAL_MOHM") return static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_AUX_BATTERY_INTERNAL_MOHM);
   if (name == "AD_CHASSIS_GROUND_REF_MV") return kWireAD_CHASSIS_GROUND_REF_MV;
   if (name == "AD_CHASSIS_GROUND_REF_CONTINUITY") return kWireAD_CHASSIS_GROUND_REF_CONTINUITY;
   if (name == "AD_GROUND_SENSE_REF_MV") return kWireAD_GROUND_SENSE_REF_MV;
@@ -3996,6 +4461,7 @@ inline ::electricsim::io::WireId wire_id_for(::std::string_view name) noexcept {
   if (name == "CHASSIS_IPC_SERVICE_SOON_TELLTALE") return static_cast<::electricsim::io::WireId>(kWireCHASSIS_IPC_SERVICE_SOON_TELLTALE);
   if (name == "IPC_ES_WAIT_TT_DRV") return static_cast<::electricsim::io::WireId>(kWireIPC_ES_WAIT_TT_DRV);
   if (name == "CHASSIS_IPC_WAIT_TELLTALE") return static_cast<::electricsim::io::WireId>(kWireCHASSIS_IPC_WAIT_TELLTALE);
+  if (name == "BPM_PACK_FAN_PWM") return kWireBPM_PACK_FAN_PWM;
   if (name == "HV_BUS_PACK_CURRENT_MA") return kWireHV_BUS_PACK_CURRENT_MA;
   if (name == "CHASSIS_PIM_ACTIVE_DTC_BITMAP_LO") return kWireCHASSIS_PIM_ACTIVE_DTC_BITMAP_LO;
   if (name == "CHASSIS_PIM_ACTIVE_DTC_BITMAP_HI") return kWireCHASSIS_PIM_ACTIVE_DTC_BITMAP_HI;
@@ -4014,6 +4480,8 @@ inline ::electricsim::io::WireId wire_id_for(::std::string_view name) noexcept {
   if (name == "CHARGER_ES_PADDLE_DRIVE") return static_cast<::electricsim::io::WireId>(kWireCHARGER_ES_PADDLE_DRIVE);
   if (name == "CHARGER_ES_CHARGE_MA") return static_cast<::electricsim::io::WireId>(kWireCHARGER_ES_CHARGE_MA);
   if (name == "CHARGER_ES_MAINS_MV") return static_cast<::electricsim::io::WireId>(kWireCHARGER_ES_MAINS_MV);
+  if (name == "CHASSIS_PSCM_RACK_ASSIST_FORCE_N") return kWireCHASSIS_PSCM_RACK_ASSIST_FORCE_N;
+  if (name == "CHASSIS_PSCM_STEERING_LINKAGE_INTACT") return kWireCHASSIS_PSCM_STEERING_LINKAGE_INTACT;
   return 0U;
 }
 
@@ -4039,7 +4507,7 @@ inline ::std::string_view wire_driver_for(::electricsim::io::WireId id) noexcept
     case static_cast<::electricsim::io::WireId>(kWireIPC_ES_STEER_PUMP_SPEED_DUTY): return "ipc_ecu";
     case static_cast<::electricsim::io::WireId>(kWireBTCM_BRAKE_SWITCH_OUT): return "btcm_ecu";
     case static_cast<::electricsim::io::WireId>(kWireLHJB_CHARGE_WAKE_PASSTHRU): return "lhjb_ecu";
-    case kWirePSCM_CASE_TEMP_Q8: return "pscm_ecu";
+    case kWirePSCM_MOTOR_CASE_SENSE_MV: return "pscm_ecu";
     case kWireAPM_AUX_BATTERY_RAIL_MV: return "apm_ecu";
     case kWireBPM_MODULE_V_01: return "vehicle_sim";
     case kWireBPM_MODULE_V_02: return "vehicle_sim";
@@ -4180,7 +4648,58 @@ inline ::std::string_view wire_driver_for(::electricsim::io::WireId id) noexcept
     case static_cast<::electricsim::io::WireId>(kWireCHASSIS_TJB_RR_LICENSE_LAMP_LIT): return "";
     case static_cast<::electricsim::io::WireId>(kWireCHASSIS_PIM_DC_LINK_MV): return "";
     case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_CHARGE_MA): return "";
-    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_STORED_SOC_X1000): return "";
+    case static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_01_SENSE_IN): return "";
+    case static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_02_SENSE_IN): return "";
+    case static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_03_SENSE_IN): return "";
+    case static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_04_SENSE_IN): return "";
+    case static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_05_SENSE_IN): return "";
+    case static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_06_SENSE_IN): return "";
+    case static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_07_SENSE_IN): return "";
+    case static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_08_SENSE_IN): return "";
+    case static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_09_SENSE_IN): return "";
+    case static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_10_SENSE_IN): return "";
+    case static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_11_SENSE_IN): return "";
+    case static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_12_SENSE_IN): return "";
+    case static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_13_SENSE_IN): return "";
+    case static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_14_SENSE_IN): return "";
+    case static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_15_SENSE_IN): return "";
+    case static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_16_SENSE_IN): return "";
+    case static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_17_SENSE_IN): return "";
+    case static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_18_SENSE_IN): return "";
+    case static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_19_SENSE_IN): return "";
+    case static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_20_SENSE_IN): return "";
+    case static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_21_SENSE_IN): return "";
+    case static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_22_SENSE_IN): return "";
+    case static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_23_SENSE_IN): return "";
+    case static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_24_SENSE_IN): return "";
+    case static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_25_SENSE_IN): return "";
+    case static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_26_SENSE_IN): return "";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M01_STORED_SOC_X1000): return "";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M02_STORED_SOC_X1000): return "";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M03_STORED_SOC_X1000): return "";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M04_STORED_SOC_X1000): return "";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M05_STORED_SOC_X1000): return "";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M06_STORED_SOC_X1000): return "";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M07_STORED_SOC_X1000): return "";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M08_STORED_SOC_X1000): return "";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M09_STORED_SOC_X1000): return "";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M10_STORED_SOC_X1000): return "";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M11_STORED_SOC_X1000): return "";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M12_STORED_SOC_X1000): return "";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M13_STORED_SOC_X1000): return "";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M14_STORED_SOC_X1000): return "";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M15_STORED_SOC_X1000): return "";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M16_STORED_SOC_X1000): return "";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M17_STORED_SOC_X1000): return "";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M18_STORED_SOC_X1000): return "";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M19_STORED_SOC_X1000): return "";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M20_STORED_SOC_X1000): return "";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M21_STORED_SOC_X1000): return "";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M22_STORED_SOC_X1000): return "";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M23_STORED_SOC_X1000): return "";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M24_STORED_SOC_X1000): return "";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M25_STORED_SOC_X1000): return "";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M26_STORED_SOC_X1000): return "";
     case static_cast<::electricsim::io::WireId>(kWireCHASSIS_RSA_LOGIC_POWERED): return "";
     case static_cast<::electricsim::io::WireId>(kWireHTCM_ES_BLOWER_COMMAND_DUTY): return "htcm_ecu";
     case kWireCHASSIS_RSA_SHIFT_BLOCKED: return "";
@@ -4327,8 +4846,6 @@ inline ::std::string_view wire_driver_for(::electricsim::io::WireId id) noexcept
     case kWirePIM_CRUISE_ACTIVE: return "";
     case kWirePIM_CRUISE_SETPOINT_MPS: return "";
     case kWireAD_ISOLATION_KOHM: return "";
-    case kWireAD_MAIN_CONTACTOR_FB: return "";
-    case kWireAD_PRECHARGE_CONTACTOR_FB: return "";
     case kWireCHASSIS_HTCM_PACK_TEMP_Q8: return "";
     case kWireCHASSIS_HTCM_INLET_TEMP_Q8: return "";
     case kWireCHASSIS_HTCM_COOLANT_TEMP_Q8: return "";
@@ -4588,10 +5105,36 @@ inline ::std::string_view wire_driver_for(::electricsim::io::WireId id) noexcept
     case static_cast<::electricsim::io::WireId>(kWireIPC_VSS_INPUT_389): return "";
     case static_cast<::electricsim::io::WireId>(kWireBTCM_ES_BRAKE_SW_OUT): return "btcm_ecu";
     case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_AUX_BATTERY_TERMINAL_MV): return "aux_battery_host";
-    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_SEED_SOC_X1000): return "bpm_test_plant";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M01_SEED_SOC_X1000): return "bpm_test_plant";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M02_SEED_SOC_X1000): return "bpm_test_plant";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M03_SEED_SOC_X1000): return "bpm_test_plant";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M04_SEED_SOC_X1000): return "bpm_test_plant";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M05_SEED_SOC_X1000): return "bpm_test_plant";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M06_SEED_SOC_X1000): return "bpm_test_plant";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M07_SEED_SOC_X1000): return "bpm_test_plant";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M08_SEED_SOC_X1000): return "bpm_test_plant";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M09_SEED_SOC_X1000): return "bpm_test_plant";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M10_SEED_SOC_X1000): return "bpm_test_plant";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M11_SEED_SOC_X1000): return "bpm_test_plant";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M12_SEED_SOC_X1000): return "bpm_test_plant";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M13_SEED_SOC_X1000): return "bpm_test_plant";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M14_SEED_SOC_X1000): return "bpm_test_plant";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M15_SEED_SOC_X1000): return "bpm_test_plant";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M16_SEED_SOC_X1000): return "bpm_test_plant";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M17_SEED_SOC_X1000): return "bpm_test_plant";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M18_SEED_SOC_X1000): return "bpm_test_plant";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M19_SEED_SOC_X1000): return "bpm_test_plant";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M20_SEED_SOC_X1000): return "bpm_test_plant";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M21_SEED_SOC_X1000): return "bpm_test_plant";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M22_SEED_SOC_X1000): return "bpm_test_plant";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M23_SEED_SOC_X1000): return "bpm_test_plant";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M24_SEED_SOC_X1000): return "bpm_test_plant";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M25_SEED_SOC_X1000): return "bpm_test_plant";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M26_SEED_SOC_X1000): return "bpm_test_plant";
     case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_AUX_BATTERY_SEED_SOC_X1000): return "aux_battery_host";
     case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_AUX_BATTERY_CAPACITY_PERMILLE): return "aux_battery_host";
     case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_AUX_BATTERY_SELF_DISCHARGE_UA): return "aux_battery_host";
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_AUX_BATTERY_INTERNAL_MOHM): return "aux_battery_host";
     case kWireAD_CHASSIS_GROUND_REF_MV: return "";
     case kWireAD_CHASSIS_GROUND_REF_CONTINUITY: return "";
     case kWireAD_GROUND_SENSE_REF_MV: return "";
@@ -4658,6 +5201,7 @@ inline ::std::string_view wire_driver_for(::electricsim::io::WireId id) noexcept
     case static_cast<::electricsim::io::WireId>(kWireCHASSIS_IPC_SERVICE_SOON_TELLTALE): return "";
     case static_cast<::electricsim::io::WireId>(kWireIPC_ES_WAIT_TT_DRV): return "ipc_ecu";
     case static_cast<::electricsim::io::WireId>(kWireCHASSIS_IPC_WAIT_TELLTALE): return "";
+    case kWireBPM_PACK_FAN_PWM: return "bpm_ecu";
     case kWireHV_BUS_PACK_CURRENT_MA: return "hv_bus_host";
     case kWireCHASSIS_PIM_ACTIVE_DTC_BITMAP_LO: return "pim_ecu";
     case kWireCHASSIS_PIM_ACTIVE_DTC_BITMAP_HI: return "pim_ecu";
@@ -4676,6 +5220,8 @@ inline ::std::string_view wire_driver_for(::electricsim::io::WireId id) noexcept
     case static_cast<::electricsim::io::WireId>(kWireCHARGER_ES_PADDLE_DRIVE): return "charger";
     case static_cast<::electricsim::io::WireId>(kWireCHARGER_ES_CHARGE_MA): return "charger";
     case static_cast<::electricsim::io::WireId>(kWireCHARGER_ES_MAINS_MV): return "charger";
+    case kWireCHASSIS_PSCM_RACK_ASSIST_FORCE_N: return "";
+    case kWireCHASSIS_PSCM_STEERING_LINKAGE_INTACT: return "";
     default: return ::std::string_view{};
   }
 }
@@ -4706,7 +5252,7 @@ inline ::std::size_t for_each_unwritten(
   if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireIPC_ES_STEER_PUMP_SPEED_DUTY), &gen) && gen == 0) { visitor(::std::string_view{"IPC_ES_STEER_PUMP_SPEED_DUTY"}, static_cast<::electricsim::io::WireId>(kWireIPC_ES_STEER_PUMP_SPEED_DUTY)); ++count; }
   if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireBTCM_BRAKE_SWITCH_OUT), &gen) && gen == 0) { visitor(::std::string_view{"BTCM_BRAKE_SWITCH_OUT"}, static_cast<::electricsim::io::WireId>(kWireBTCM_BRAKE_SWITCH_OUT)); ++count; }
   if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireLHJB_CHARGE_WAKE_PASSTHRU), &gen) && gen == 0) { visitor(::std::string_view{"LHJB_CHARGE_WAKE_PASSTHRU"}, static_cast<::electricsim::io::WireId>(kWireLHJB_CHARGE_WAKE_PASSTHRU)); ++count; }
-  if (table.write_gen(kWirePSCM_CASE_TEMP_Q8, &gen) && gen == 0) { visitor(::std::string_view{"PSCM_CASE_TEMP_Q8"}, kWirePSCM_CASE_TEMP_Q8); ++count; }
+  if (table.write_gen(kWirePSCM_MOTOR_CASE_SENSE_MV, &gen) && gen == 0) { visitor(::std::string_view{"PSCM_MOTOR_CASE_SENSE_MV"}, kWirePSCM_MOTOR_CASE_SENSE_MV); ++count; }
   if (table.write_gen(kWireAPM_AUX_BATTERY_RAIL_MV, &gen) && gen == 0) { visitor(::std::string_view{"APM_AUX_BATTERY_RAIL_MV"}, kWireAPM_AUX_BATTERY_RAIL_MV); ++count; }
   if (table.write_gen(kWireBPM_MODULE_V_01, &gen) && gen == 0) { visitor(::std::string_view{"BPM_MODULE_V_01"}, kWireBPM_MODULE_V_01); ++count; }
   if (table.write_gen(kWireBPM_MODULE_V_02, &gen) && gen == 0) { visitor(::std::string_view{"BPM_MODULE_V_02"}, kWireBPM_MODULE_V_02); ++count; }
@@ -4847,7 +5393,58 @@ inline ::std::size_t for_each_unwritten(
   if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireCHASSIS_TJB_RR_LICENSE_LAMP_LIT), &gen) && gen == 0) { visitor(::std::string_view{"CHASSIS_TJB_RR_LICENSE_LAMP_LIT"}, static_cast<::electricsim::io::WireId>(kWireCHASSIS_TJB_RR_LICENSE_LAMP_LIT)); ++count; }
   if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireCHASSIS_PIM_DC_LINK_MV), &gen) && gen == 0) { visitor(::std::string_view{"CHASSIS_PIM_DC_LINK_MV"}, static_cast<::electricsim::io::WireId>(kWireCHASSIS_PIM_DC_LINK_MV)); ++count; }
   if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_CHARGE_MA), &gen) && gen == 0) { visitor(::std::string_view{"CHASSIS_HV_PACK_CHARGE_MA"}, static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_CHARGE_MA)); ++count; }
-  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_STORED_SOC_X1000), &gen) && gen == 0) { visitor(::std::string_view{"CHASSIS_HV_PACK_STORED_SOC_X1000"}, static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_STORED_SOC_X1000)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_01_SENSE_IN), &gen) && gen == 0) { visitor(::std::string_view{"BPM_MODULE_01_SENSE_IN"}, static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_01_SENSE_IN)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_02_SENSE_IN), &gen) && gen == 0) { visitor(::std::string_view{"BPM_MODULE_02_SENSE_IN"}, static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_02_SENSE_IN)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_03_SENSE_IN), &gen) && gen == 0) { visitor(::std::string_view{"BPM_MODULE_03_SENSE_IN"}, static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_03_SENSE_IN)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_04_SENSE_IN), &gen) && gen == 0) { visitor(::std::string_view{"BPM_MODULE_04_SENSE_IN"}, static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_04_SENSE_IN)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_05_SENSE_IN), &gen) && gen == 0) { visitor(::std::string_view{"BPM_MODULE_05_SENSE_IN"}, static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_05_SENSE_IN)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_06_SENSE_IN), &gen) && gen == 0) { visitor(::std::string_view{"BPM_MODULE_06_SENSE_IN"}, static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_06_SENSE_IN)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_07_SENSE_IN), &gen) && gen == 0) { visitor(::std::string_view{"BPM_MODULE_07_SENSE_IN"}, static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_07_SENSE_IN)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_08_SENSE_IN), &gen) && gen == 0) { visitor(::std::string_view{"BPM_MODULE_08_SENSE_IN"}, static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_08_SENSE_IN)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_09_SENSE_IN), &gen) && gen == 0) { visitor(::std::string_view{"BPM_MODULE_09_SENSE_IN"}, static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_09_SENSE_IN)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_10_SENSE_IN), &gen) && gen == 0) { visitor(::std::string_view{"BPM_MODULE_10_SENSE_IN"}, static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_10_SENSE_IN)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_11_SENSE_IN), &gen) && gen == 0) { visitor(::std::string_view{"BPM_MODULE_11_SENSE_IN"}, static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_11_SENSE_IN)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_12_SENSE_IN), &gen) && gen == 0) { visitor(::std::string_view{"BPM_MODULE_12_SENSE_IN"}, static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_12_SENSE_IN)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_13_SENSE_IN), &gen) && gen == 0) { visitor(::std::string_view{"BPM_MODULE_13_SENSE_IN"}, static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_13_SENSE_IN)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_14_SENSE_IN), &gen) && gen == 0) { visitor(::std::string_view{"BPM_MODULE_14_SENSE_IN"}, static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_14_SENSE_IN)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_15_SENSE_IN), &gen) && gen == 0) { visitor(::std::string_view{"BPM_MODULE_15_SENSE_IN"}, static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_15_SENSE_IN)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_16_SENSE_IN), &gen) && gen == 0) { visitor(::std::string_view{"BPM_MODULE_16_SENSE_IN"}, static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_16_SENSE_IN)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_17_SENSE_IN), &gen) && gen == 0) { visitor(::std::string_view{"BPM_MODULE_17_SENSE_IN"}, static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_17_SENSE_IN)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_18_SENSE_IN), &gen) && gen == 0) { visitor(::std::string_view{"BPM_MODULE_18_SENSE_IN"}, static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_18_SENSE_IN)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_19_SENSE_IN), &gen) && gen == 0) { visitor(::std::string_view{"BPM_MODULE_19_SENSE_IN"}, static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_19_SENSE_IN)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_20_SENSE_IN), &gen) && gen == 0) { visitor(::std::string_view{"BPM_MODULE_20_SENSE_IN"}, static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_20_SENSE_IN)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_21_SENSE_IN), &gen) && gen == 0) { visitor(::std::string_view{"BPM_MODULE_21_SENSE_IN"}, static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_21_SENSE_IN)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_22_SENSE_IN), &gen) && gen == 0) { visitor(::std::string_view{"BPM_MODULE_22_SENSE_IN"}, static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_22_SENSE_IN)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_23_SENSE_IN), &gen) && gen == 0) { visitor(::std::string_view{"BPM_MODULE_23_SENSE_IN"}, static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_23_SENSE_IN)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_24_SENSE_IN), &gen) && gen == 0) { visitor(::std::string_view{"BPM_MODULE_24_SENSE_IN"}, static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_24_SENSE_IN)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_25_SENSE_IN), &gen) && gen == 0) { visitor(::std::string_view{"BPM_MODULE_25_SENSE_IN"}, static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_25_SENSE_IN)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_26_SENSE_IN), &gen) && gen == 0) { visitor(::std::string_view{"BPM_MODULE_26_SENSE_IN"}, static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_26_SENSE_IN)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M01_STORED_SOC_X1000), &gen) && gen == 0) { visitor(::std::string_view{"CHASSIS_HV_PACK_M01_STORED_SOC_X1000"}, static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M01_STORED_SOC_X1000)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M02_STORED_SOC_X1000), &gen) && gen == 0) { visitor(::std::string_view{"CHASSIS_HV_PACK_M02_STORED_SOC_X1000"}, static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M02_STORED_SOC_X1000)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M03_STORED_SOC_X1000), &gen) && gen == 0) { visitor(::std::string_view{"CHASSIS_HV_PACK_M03_STORED_SOC_X1000"}, static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M03_STORED_SOC_X1000)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M04_STORED_SOC_X1000), &gen) && gen == 0) { visitor(::std::string_view{"CHASSIS_HV_PACK_M04_STORED_SOC_X1000"}, static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M04_STORED_SOC_X1000)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M05_STORED_SOC_X1000), &gen) && gen == 0) { visitor(::std::string_view{"CHASSIS_HV_PACK_M05_STORED_SOC_X1000"}, static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M05_STORED_SOC_X1000)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M06_STORED_SOC_X1000), &gen) && gen == 0) { visitor(::std::string_view{"CHASSIS_HV_PACK_M06_STORED_SOC_X1000"}, static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M06_STORED_SOC_X1000)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M07_STORED_SOC_X1000), &gen) && gen == 0) { visitor(::std::string_view{"CHASSIS_HV_PACK_M07_STORED_SOC_X1000"}, static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M07_STORED_SOC_X1000)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M08_STORED_SOC_X1000), &gen) && gen == 0) { visitor(::std::string_view{"CHASSIS_HV_PACK_M08_STORED_SOC_X1000"}, static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M08_STORED_SOC_X1000)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M09_STORED_SOC_X1000), &gen) && gen == 0) { visitor(::std::string_view{"CHASSIS_HV_PACK_M09_STORED_SOC_X1000"}, static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M09_STORED_SOC_X1000)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M10_STORED_SOC_X1000), &gen) && gen == 0) { visitor(::std::string_view{"CHASSIS_HV_PACK_M10_STORED_SOC_X1000"}, static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M10_STORED_SOC_X1000)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M11_STORED_SOC_X1000), &gen) && gen == 0) { visitor(::std::string_view{"CHASSIS_HV_PACK_M11_STORED_SOC_X1000"}, static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M11_STORED_SOC_X1000)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M12_STORED_SOC_X1000), &gen) && gen == 0) { visitor(::std::string_view{"CHASSIS_HV_PACK_M12_STORED_SOC_X1000"}, static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M12_STORED_SOC_X1000)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M13_STORED_SOC_X1000), &gen) && gen == 0) { visitor(::std::string_view{"CHASSIS_HV_PACK_M13_STORED_SOC_X1000"}, static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M13_STORED_SOC_X1000)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M14_STORED_SOC_X1000), &gen) && gen == 0) { visitor(::std::string_view{"CHASSIS_HV_PACK_M14_STORED_SOC_X1000"}, static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M14_STORED_SOC_X1000)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M15_STORED_SOC_X1000), &gen) && gen == 0) { visitor(::std::string_view{"CHASSIS_HV_PACK_M15_STORED_SOC_X1000"}, static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M15_STORED_SOC_X1000)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M16_STORED_SOC_X1000), &gen) && gen == 0) { visitor(::std::string_view{"CHASSIS_HV_PACK_M16_STORED_SOC_X1000"}, static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M16_STORED_SOC_X1000)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M17_STORED_SOC_X1000), &gen) && gen == 0) { visitor(::std::string_view{"CHASSIS_HV_PACK_M17_STORED_SOC_X1000"}, static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M17_STORED_SOC_X1000)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M18_STORED_SOC_X1000), &gen) && gen == 0) { visitor(::std::string_view{"CHASSIS_HV_PACK_M18_STORED_SOC_X1000"}, static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M18_STORED_SOC_X1000)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M19_STORED_SOC_X1000), &gen) && gen == 0) { visitor(::std::string_view{"CHASSIS_HV_PACK_M19_STORED_SOC_X1000"}, static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M19_STORED_SOC_X1000)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M20_STORED_SOC_X1000), &gen) && gen == 0) { visitor(::std::string_view{"CHASSIS_HV_PACK_M20_STORED_SOC_X1000"}, static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M20_STORED_SOC_X1000)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M21_STORED_SOC_X1000), &gen) && gen == 0) { visitor(::std::string_view{"CHASSIS_HV_PACK_M21_STORED_SOC_X1000"}, static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M21_STORED_SOC_X1000)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M22_STORED_SOC_X1000), &gen) && gen == 0) { visitor(::std::string_view{"CHASSIS_HV_PACK_M22_STORED_SOC_X1000"}, static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M22_STORED_SOC_X1000)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M23_STORED_SOC_X1000), &gen) && gen == 0) { visitor(::std::string_view{"CHASSIS_HV_PACK_M23_STORED_SOC_X1000"}, static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M23_STORED_SOC_X1000)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M24_STORED_SOC_X1000), &gen) && gen == 0) { visitor(::std::string_view{"CHASSIS_HV_PACK_M24_STORED_SOC_X1000"}, static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M24_STORED_SOC_X1000)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M25_STORED_SOC_X1000), &gen) && gen == 0) { visitor(::std::string_view{"CHASSIS_HV_PACK_M25_STORED_SOC_X1000"}, static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M25_STORED_SOC_X1000)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M26_STORED_SOC_X1000), &gen) && gen == 0) { visitor(::std::string_view{"CHASSIS_HV_PACK_M26_STORED_SOC_X1000"}, static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M26_STORED_SOC_X1000)); ++count; }
   if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireCHASSIS_RSA_LOGIC_POWERED), &gen) && gen == 0) { visitor(::std::string_view{"CHASSIS_RSA_LOGIC_POWERED"}, static_cast<::electricsim::io::WireId>(kWireCHASSIS_RSA_LOGIC_POWERED)); ++count; }
   if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireHTCM_ES_BLOWER_COMMAND_DUTY), &gen) && gen == 0) { visitor(::std::string_view{"HTCM_ES_BLOWER_COMMAND_DUTY"}, static_cast<::electricsim::io::WireId>(kWireHTCM_ES_BLOWER_COMMAND_DUTY)); ++count; }
   if (table.write_gen(kWireCHASSIS_RSA_SHIFT_BLOCKED, &gen) && gen == 0) { visitor(::std::string_view{"CHASSIS_RSA_SHIFT_BLOCKED"}, kWireCHASSIS_RSA_SHIFT_BLOCKED); ++count; }
@@ -4994,8 +5591,6 @@ inline ::std::size_t for_each_unwritten(
   if (table.write_gen(kWirePIM_CRUISE_ACTIVE, &gen) && gen == 0) { visitor(::std::string_view{"PIM_CRUISE_ACTIVE"}, kWirePIM_CRUISE_ACTIVE); ++count; }
   if (table.write_gen(kWirePIM_CRUISE_SETPOINT_MPS, &gen) && gen == 0) { visitor(::std::string_view{"PIM_CRUISE_SETPOINT_MPS"}, kWirePIM_CRUISE_SETPOINT_MPS); ++count; }
   if (table.write_gen(kWireAD_ISOLATION_KOHM, &gen) && gen == 0) { visitor(::std::string_view{"AD_ISOLATION_KOHM"}, kWireAD_ISOLATION_KOHM); ++count; }
-  if (table.write_gen(kWireAD_MAIN_CONTACTOR_FB, &gen) && gen == 0) { visitor(::std::string_view{"AD_MAIN_CONTACTOR_FB"}, kWireAD_MAIN_CONTACTOR_FB); ++count; }
-  if (table.write_gen(kWireAD_PRECHARGE_CONTACTOR_FB, &gen) && gen == 0) { visitor(::std::string_view{"AD_PRECHARGE_CONTACTOR_FB"}, kWireAD_PRECHARGE_CONTACTOR_FB); ++count; }
   if (table.write_gen(kWireCHASSIS_HTCM_PACK_TEMP_Q8, &gen) && gen == 0) { visitor(::std::string_view{"CHASSIS_HTCM_PACK_TEMP_Q8"}, kWireCHASSIS_HTCM_PACK_TEMP_Q8); ++count; }
   if (table.write_gen(kWireCHASSIS_HTCM_INLET_TEMP_Q8, &gen) && gen == 0) { visitor(::std::string_view{"CHASSIS_HTCM_INLET_TEMP_Q8"}, kWireCHASSIS_HTCM_INLET_TEMP_Q8); ++count; }
   if (table.write_gen(kWireCHASSIS_HTCM_COOLANT_TEMP_Q8, &gen) && gen == 0) { visitor(::std::string_view{"CHASSIS_HTCM_COOLANT_TEMP_Q8"}, kWireCHASSIS_HTCM_COOLANT_TEMP_Q8); ++count; }
@@ -5255,10 +5850,36 @@ inline ::std::size_t for_each_unwritten(
   if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireIPC_VSS_INPUT_389), &gen) && gen == 0) { visitor(::std::string_view{"IPC_VSS_INPUT_389"}, static_cast<::electricsim::io::WireId>(kWireIPC_VSS_INPUT_389)); ++count; }
   if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireBTCM_ES_BRAKE_SW_OUT), &gen) && gen == 0) { visitor(::std::string_view{"BTCM_ES_BRAKE_SW_OUT"}, static_cast<::electricsim::io::WireId>(kWireBTCM_ES_BRAKE_SW_OUT)); ++count; }
   if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_AUX_BATTERY_TERMINAL_MV), &gen) && gen == 0) { visitor(::std::string_view{"CHASSIS_ES_AUX_BATTERY_TERMINAL_MV"}, static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_AUX_BATTERY_TERMINAL_MV)); ++count; }
-  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_SEED_SOC_X1000), &gen) && gen == 0) { visitor(::std::string_view{"CHASSIS_ES_HV_PACK_SEED_SOC_X1000"}, static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_SEED_SOC_X1000)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M01_SEED_SOC_X1000), &gen) && gen == 0) { visitor(::std::string_view{"CHASSIS_ES_HV_PACK_M01_SEED_SOC_X1000"}, static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M01_SEED_SOC_X1000)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M02_SEED_SOC_X1000), &gen) && gen == 0) { visitor(::std::string_view{"CHASSIS_ES_HV_PACK_M02_SEED_SOC_X1000"}, static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M02_SEED_SOC_X1000)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M03_SEED_SOC_X1000), &gen) && gen == 0) { visitor(::std::string_view{"CHASSIS_ES_HV_PACK_M03_SEED_SOC_X1000"}, static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M03_SEED_SOC_X1000)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M04_SEED_SOC_X1000), &gen) && gen == 0) { visitor(::std::string_view{"CHASSIS_ES_HV_PACK_M04_SEED_SOC_X1000"}, static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M04_SEED_SOC_X1000)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M05_SEED_SOC_X1000), &gen) && gen == 0) { visitor(::std::string_view{"CHASSIS_ES_HV_PACK_M05_SEED_SOC_X1000"}, static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M05_SEED_SOC_X1000)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M06_SEED_SOC_X1000), &gen) && gen == 0) { visitor(::std::string_view{"CHASSIS_ES_HV_PACK_M06_SEED_SOC_X1000"}, static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M06_SEED_SOC_X1000)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M07_SEED_SOC_X1000), &gen) && gen == 0) { visitor(::std::string_view{"CHASSIS_ES_HV_PACK_M07_SEED_SOC_X1000"}, static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M07_SEED_SOC_X1000)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M08_SEED_SOC_X1000), &gen) && gen == 0) { visitor(::std::string_view{"CHASSIS_ES_HV_PACK_M08_SEED_SOC_X1000"}, static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M08_SEED_SOC_X1000)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M09_SEED_SOC_X1000), &gen) && gen == 0) { visitor(::std::string_view{"CHASSIS_ES_HV_PACK_M09_SEED_SOC_X1000"}, static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M09_SEED_SOC_X1000)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M10_SEED_SOC_X1000), &gen) && gen == 0) { visitor(::std::string_view{"CHASSIS_ES_HV_PACK_M10_SEED_SOC_X1000"}, static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M10_SEED_SOC_X1000)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M11_SEED_SOC_X1000), &gen) && gen == 0) { visitor(::std::string_view{"CHASSIS_ES_HV_PACK_M11_SEED_SOC_X1000"}, static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M11_SEED_SOC_X1000)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M12_SEED_SOC_X1000), &gen) && gen == 0) { visitor(::std::string_view{"CHASSIS_ES_HV_PACK_M12_SEED_SOC_X1000"}, static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M12_SEED_SOC_X1000)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M13_SEED_SOC_X1000), &gen) && gen == 0) { visitor(::std::string_view{"CHASSIS_ES_HV_PACK_M13_SEED_SOC_X1000"}, static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M13_SEED_SOC_X1000)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M14_SEED_SOC_X1000), &gen) && gen == 0) { visitor(::std::string_view{"CHASSIS_ES_HV_PACK_M14_SEED_SOC_X1000"}, static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M14_SEED_SOC_X1000)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M15_SEED_SOC_X1000), &gen) && gen == 0) { visitor(::std::string_view{"CHASSIS_ES_HV_PACK_M15_SEED_SOC_X1000"}, static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M15_SEED_SOC_X1000)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M16_SEED_SOC_X1000), &gen) && gen == 0) { visitor(::std::string_view{"CHASSIS_ES_HV_PACK_M16_SEED_SOC_X1000"}, static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M16_SEED_SOC_X1000)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M17_SEED_SOC_X1000), &gen) && gen == 0) { visitor(::std::string_view{"CHASSIS_ES_HV_PACK_M17_SEED_SOC_X1000"}, static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M17_SEED_SOC_X1000)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M18_SEED_SOC_X1000), &gen) && gen == 0) { visitor(::std::string_view{"CHASSIS_ES_HV_PACK_M18_SEED_SOC_X1000"}, static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M18_SEED_SOC_X1000)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M19_SEED_SOC_X1000), &gen) && gen == 0) { visitor(::std::string_view{"CHASSIS_ES_HV_PACK_M19_SEED_SOC_X1000"}, static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M19_SEED_SOC_X1000)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M20_SEED_SOC_X1000), &gen) && gen == 0) { visitor(::std::string_view{"CHASSIS_ES_HV_PACK_M20_SEED_SOC_X1000"}, static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M20_SEED_SOC_X1000)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M21_SEED_SOC_X1000), &gen) && gen == 0) { visitor(::std::string_view{"CHASSIS_ES_HV_PACK_M21_SEED_SOC_X1000"}, static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M21_SEED_SOC_X1000)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M22_SEED_SOC_X1000), &gen) && gen == 0) { visitor(::std::string_view{"CHASSIS_ES_HV_PACK_M22_SEED_SOC_X1000"}, static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M22_SEED_SOC_X1000)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M23_SEED_SOC_X1000), &gen) && gen == 0) { visitor(::std::string_view{"CHASSIS_ES_HV_PACK_M23_SEED_SOC_X1000"}, static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M23_SEED_SOC_X1000)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M24_SEED_SOC_X1000), &gen) && gen == 0) { visitor(::std::string_view{"CHASSIS_ES_HV_PACK_M24_SEED_SOC_X1000"}, static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M24_SEED_SOC_X1000)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M25_SEED_SOC_X1000), &gen) && gen == 0) { visitor(::std::string_view{"CHASSIS_ES_HV_PACK_M25_SEED_SOC_X1000"}, static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M25_SEED_SOC_X1000)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M26_SEED_SOC_X1000), &gen) && gen == 0) { visitor(::std::string_view{"CHASSIS_ES_HV_PACK_M26_SEED_SOC_X1000"}, static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M26_SEED_SOC_X1000)); ++count; }
   if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_AUX_BATTERY_SEED_SOC_X1000), &gen) && gen == 0) { visitor(::std::string_view{"CHASSIS_ES_AUX_BATTERY_SEED_SOC_X1000"}, static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_AUX_BATTERY_SEED_SOC_X1000)); ++count; }
   if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_AUX_BATTERY_CAPACITY_PERMILLE), &gen) && gen == 0) { visitor(::std::string_view{"CHASSIS_ES_AUX_BATTERY_CAPACITY_PERMILLE"}, static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_AUX_BATTERY_CAPACITY_PERMILLE)); ++count; }
   if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_AUX_BATTERY_SELF_DISCHARGE_UA), &gen) && gen == 0) { visitor(::std::string_view{"CHASSIS_ES_AUX_BATTERY_SELF_DISCHARGE_UA"}, static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_AUX_BATTERY_SELF_DISCHARGE_UA)); ++count; }
+  if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_AUX_BATTERY_INTERNAL_MOHM), &gen) && gen == 0) { visitor(::std::string_view{"CHASSIS_ES_AUX_BATTERY_INTERNAL_MOHM"}, static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_AUX_BATTERY_INTERNAL_MOHM)); ++count; }
   if (table.write_gen(kWireAD_CHASSIS_GROUND_REF_MV, &gen) && gen == 0) { visitor(::std::string_view{"AD_CHASSIS_GROUND_REF_MV"}, kWireAD_CHASSIS_GROUND_REF_MV); ++count; }
   if (table.write_gen(kWireAD_CHASSIS_GROUND_REF_CONTINUITY, &gen) && gen == 0) { visitor(::std::string_view{"AD_CHASSIS_GROUND_REF_CONTINUITY"}, kWireAD_CHASSIS_GROUND_REF_CONTINUITY); ++count; }
   if (table.write_gen(kWireAD_GROUND_SENSE_REF_MV, &gen) && gen == 0) { visitor(::std::string_view{"AD_GROUND_SENSE_REF_MV"}, kWireAD_GROUND_SENSE_REF_MV); ++count; }
@@ -5325,6 +5946,7 @@ inline ::std::size_t for_each_unwritten(
   if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireCHASSIS_IPC_SERVICE_SOON_TELLTALE), &gen) && gen == 0) { visitor(::std::string_view{"CHASSIS_IPC_SERVICE_SOON_TELLTALE"}, static_cast<::electricsim::io::WireId>(kWireCHASSIS_IPC_SERVICE_SOON_TELLTALE)); ++count; }
   if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireIPC_ES_WAIT_TT_DRV), &gen) && gen == 0) { visitor(::std::string_view{"IPC_ES_WAIT_TT_DRV"}, static_cast<::electricsim::io::WireId>(kWireIPC_ES_WAIT_TT_DRV)); ++count; }
   if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireCHASSIS_IPC_WAIT_TELLTALE), &gen) && gen == 0) { visitor(::std::string_view{"CHASSIS_IPC_WAIT_TELLTALE"}, static_cast<::electricsim::io::WireId>(kWireCHASSIS_IPC_WAIT_TELLTALE)); ++count; }
+  if (table.write_gen(kWireBPM_PACK_FAN_PWM, &gen) && gen == 0) { visitor(::std::string_view{"BPM_PACK_FAN_PWM"}, kWireBPM_PACK_FAN_PWM); ++count; }
   if (table.write_gen(kWireHV_BUS_PACK_CURRENT_MA, &gen) && gen == 0) { visitor(::std::string_view{"HV_BUS_PACK_CURRENT_MA"}, kWireHV_BUS_PACK_CURRENT_MA); ++count; }
   if (table.write_gen(kWireCHASSIS_PIM_ACTIVE_DTC_BITMAP_LO, &gen) && gen == 0) { visitor(::std::string_view{"CHASSIS_PIM_ACTIVE_DTC_BITMAP_LO"}, kWireCHASSIS_PIM_ACTIVE_DTC_BITMAP_LO); ++count; }
   if (table.write_gen(kWireCHASSIS_PIM_ACTIVE_DTC_BITMAP_HI, &gen) && gen == 0) { visitor(::std::string_view{"CHASSIS_PIM_ACTIVE_DTC_BITMAP_HI"}, kWireCHASSIS_PIM_ACTIVE_DTC_BITMAP_HI); ++count; }
@@ -5343,6 +5965,8 @@ inline ::std::size_t for_each_unwritten(
   if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireCHARGER_ES_PADDLE_DRIVE), &gen) && gen == 0) { visitor(::std::string_view{"CHARGER_ES_PADDLE_DRIVE"}, static_cast<::electricsim::io::WireId>(kWireCHARGER_ES_PADDLE_DRIVE)); ++count; }
   if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireCHARGER_ES_CHARGE_MA), &gen) && gen == 0) { visitor(::std::string_view{"CHARGER_ES_CHARGE_MA"}, static_cast<::electricsim::io::WireId>(kWireCHARGER_ES_CHARGE_MA)); ++count; }
   if (table.write_gen(static_cast<::electricsim::io::WireId>(kWireCHARGER_ES_MAINS_MV), &gen) && gen == 0) { visitor(::std::string_view{"CHARGER_ES_MAINS_MV"}, static_cast<::electricsim::io::WireId>(kWireCHARGER_ES_MAINS_MV)); ++count; }
+  if (table.write_gen(kWireCHASSIS_PSCM_RACK_ASSIST_FORCE_N, &gen) && gen == 0) { visitor(::std::string_view{"CHASSIS_PSCM_RACK_ASSIST_FORCE_N"}, kWireCHASSIS_PSCM_RACK_ASSIST_FORCE_N); ++count; }
+  if (table.write_gen(kWireCHASSIS_PSCM_STEERING_LINKAGE_INTACT, &gen) && gen == 0) { visitor(::std::string_view{"CHASSIS_PSCM_STEERING_LINKAGE_INTACT"}, kWireCHASSIS_PSCM_STEERING_LINKAGE_INTACT); ++count; }
   return count;
 }
 
@@ -5369,7 +5993,7 @@ inline ::electricsim::io::CellClass cell_class_for(::electricsim::io::WireId id)
     case static_cast<::electricsim::io::WireId>(kWireIPC_ES_STEER_PUMP_SPEED_DUTY): return ::electricsim::io::CellClass::kElementState;
     case static_cast<::electricsim::io::WireId>(kWireBTCM_BRAKE_SWITCH_OUT): return ::electricsim::io::CellClass::kConductor;
     case static_cast<::electricsim::io::WireId>(kWireLHJB_CHARGE_WAKE_PASSTHRU): return ::electricsim::io::CellClass::kConductor;
-    case kWirePSCM_CASE_TEMP_Q8: return ::electricsim::io::CellClass::kSemantic;
+    case kWirePSCM_MOTOR_CASE_SENSE_MV: return ::electricsim::io::CellClass::kSemantic;
     case kWireAPM_AUX_BATTERY_RAIL_MV: return ::electricsim::io::CellClass::kSemantic;
     case kWireBPM_MODULE_V_01: return ::electricsim::io::CellClass::kSemantic;
     case kWireBPM_MODULE_V_02: return ::electricsim::io::CellClass::kSemantic;
@@ -5510,7 +6134,58 @@ inline ::electricsim::io::CellClass cell_class_for(::electricsim::io::WireId id)
     case static_cast<::electricsim::io::WireId>(kWireCHASSIS_TJB_RR_LICENSE_LAMP_LIT): return ::electricsim::io::CellClass::kConductor;
     case static_cast<::electricsim::io::WireId>(kWireCHASSIS_PIM_DC_LINK_MV): return ::electricsim::io::CellClass::kConductor;
     case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_CHARGE_MA): return ::electricsim::io::CellClass::kConductor;
-    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_STORED_SOC_X1000): return ::electricsim::io::CellClass::kConductor;
+    case static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_01_SENSE_IN): return ::electricsim::io::CellClass::kConductor;
+    case static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_02_SENSE_IN): return ::electricsim::io::CellClass::kConductor;
+    case static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_03_SENSE_IN): return ::electricsim::io::CellClass::kConductor;
+    case static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_04_SENSE_IN): return ::electricsim::io::CellClass::kConductor;
+    case static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_05_SENSE_IN): return ::electricsim::io::CellClass::kConductor;
+    case static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_06_SENSE_IN): return ::electricsim::io::CellClass::kConductor;
+    case static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_07_SENSE_IN): return ::electricsim::io::CellClass::kConductor;
+    case static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_08_SENSE_IN): return ::electricsim::io::CellClass::kConductor;
+    case static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_09_SENSE_IN): return ::electricsim::io::CellClass::kConductor;
+    case static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_10_SENSE_IN): return ::electricsim::io::CellClass::kConductor;
+    case static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_11_SENSE_IN): return ::electricsim::io::CellClass::kConductor;
+    case static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_12_SENSE_IN): return ::electricsim::io::CellClass::kConductor;
+    case static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_13_SENSE_IN): return ::electricsim::io::CellClass::kConductor;
+    case static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_14_SENSE_IN): return ::electricsim::io::CellClass::kConductor;
+    case static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_15_SENSE_IN): return ::electricsim::io::CellClass::kConductor;
+    case static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_16_SENSE_IN): return ::electricsim::io::CellClass::kConductor;
+    case static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_17_SENSE_IN): return ::electricsim::io::CellClass::kConductor;
+    case static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_18_SENSE_IN): return ::electricsim::io::CellClass::kConductor;
+    case static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_19_SENSE_IN): return ::electricsim::io::CellClass::kConductor;
+    case static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_20_SENSE_IN): return ::electricsim::io::CellClass::kConductor;
+    case static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_21_SENSE_IN): return ::electricsim::io::CellClass::kConductor;
+    case static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_22_SENSE_IN): return ::electricsim::io::CellClass::kConductor;
+    case static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_23_SENSE_IN): return ::electricsim::io::CellClass::kConductor;
+    case static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_24_SENSE_IN): return ::electricsim::io::CellClass::kConductor;
+    case static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_25_SENSE_IN): return ::electricsim::io::CellClass::kConductor;
+    case static_cast<::electricsim::io::WireId>(kWireBPM_MODULE_26_SENSE_IN): return ::electricsim::io::CellClass::kConductor;
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M01_STORED_SOC_X1000): return ::electricsim::io::CellClass::kConductor;
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M02_STORED_SOC_X1000): return ::electricsim::io::CellClass::kConductor;
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M03_STORED_SOC_X1000): return ::electricsim::io::CellClass::kConductor;
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M04_STORED_SOC_X1000): return ::electricsim::io::CellClass::kConductor;
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M05_STORED_SOC_X1000): return ::electricsim::io::CellClass::kConductor;
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M06_STORED_SOC_X1000): return ::electricsim::io::CellClass::kConductor;
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M07_STORED_SOC_X1000): return ::electricsim::io::CellClass::kConductor;
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M08_STORED_SOC_X1000): return ::electricsim::io::CellClass::kConductor;
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M09_STORED_SOC_X1000): return ::electricsim::io::CellClass::kConductor;
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M10_STORED_SOC_X1000): return ::electricsim::io::CellClass::kConductor;
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M11_STORED_SOC_X1000): return ::electricsim::io::CellClass::kConductor;
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M12_STORED_SOC_X1000): return ::electricsim::io::CellClass::kConductor;
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M13_STORED_SOC_X1000): return ::electricsim::io::CellClass::kConductor;
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M14_STORED_SOC_X1000): return ::electricsim::io::CellClass::kConductor;
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M15_STORED_SOC_X1000): return ::electricsim::io::CellClass::kConductor;
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M16_STORED_SOC_X1000): return ::electricsim::io::CellClass::kConductor;
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M17_STORED_SOC_X1000): return ::electricsim::io::CellClass::kConductor;
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M18_STORED_SOC_X1000): return ::electricsim::io::CellClass::kConductor;
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M19_STORED_SOC_X1000): return ::electricsim::io::CellClass::kConductor;
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M20_STORED_SOC_X1000): return ::electricsim::io::CellClass::kConductor;
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M21_STORED_SOC_X1000): return ::electricsim::io::CellClass::kConductor;
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M22_STORED_SOC_X1000): return ::electricsim::io::CellClass::kConductor;
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M23_STORED_SOC_X1000): return ::electricsim::io::CellClass::kConductor;
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M24_STORED_SOC_X1000): return ::electricsim::io::CellClass::kConductor;
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M25_STORED_SOC_X1000): return ::electricsim::io::CellClass::kConductor;
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_HV_PACK_M26_STORED_SOC_X1000): return ::electricsim::io::CellClass::kConductor;
     case static_cast<::electricsim::io::WireId>(kWireCHASSIS_RSA_LOGIC_POWERED): return ::electricsim::io::CellClass::kConductor;
     case static_cast<::electricsim::io::WireId>(kWireHTCM_ES_BLOWER_COMMAND_DUTY): return ::electricsim::io::CellClass::kElementState;
     case kWireCHASSIS_RSA_SHIFT_BLOCKED: return ::electricsim::io::CellClass::kSemantic;
@@ -5657,8 +6332,6 @@ inline ::electricsim::io::CellClass cell_class_for(::electricsim::io::WireId id)
     case kWirePIM_CRUISE_ACTIVE: return ::electricsim::io::CellClass::kSemantic;
     case kWirePIM_CRUISE_SETPOINT_MPS: return ::electricsim::io::CellClass::kSemantic;
     case kWireAD_ISOLATION_KOHM: return ::electricsim::io::CellClass::kSemantic;
-    case kWireAD_MAIN_CONTACTOR_FB: return ::electricsim::io::CellClass::kSemantic;
-    case kWireAD_PRECHARGE_CONTACTOR_FB: return ::electricsim::io::CellClass::kSemantic;
     case kWireCHASSIS_HTCM_PACK_TEMP_Q8: return ::electricsim::io::CellClass::kSemantic;
     case kWireCHASSIS_HTCM_INLET_TEMP_Q8: return ::electricsim::io::CellClass::kSemantic;
     case kWireCHASSIS_HTCM_COOLANT_TEMP_Q8: return ::electricsim::io::CellClass::kSemantic;
@@ -5918,10 +6591,36 @@ inline ::electricsim::io::CellClass cell_class_for(::electricsim::io::WireId id)
     case static_cast<::electricsim::io::WireId>(kWireIPC_VSS_INPUT_389): return ::electricsim::io::CellClass::kConductor;
     case static_cast<::electricsim::io::WireId>(kWireBTCM_ES_BRAKE_SW_OUT): return ::electricsim::io::CellClass::kElementState;
     case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_AUX_BATTERY_TERMINAL_MV): return ::electricsim::io::CellClass::kElementState;
-    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_SEED_SOC_X1000): return ::electricsim::io::CellClass::kElementState;
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M01_SEED_SOC_X1000): return ::electricsim::io::CellClass::kElementState;
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M02_SEED_SOC_X1000): return ::electricsim::io::CellClass::kElementState;
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M03_SEED_SOC_X1000): return ::electricsim::io::CellClass::kElementState;
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M04_SEED_SOC_X1000): return ::electricsim::io::CellClass::kElementState;
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M05_SEED_SOC_X1000): return ::electricsim::io::CellClass::kElementState;
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M06_SEED_SOC_X1000): return ::electricsim::io::CellClass::kElementState;
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M07_SEED_SOC_X1000): return ::electricsim::io::CellClass::kElementState;
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M08_SEED_SOC_X1000): return ::electricsim::io::CellClass::kElementState;
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M09_SEED_SOC_X1000): return ::electricsim::io::CellClass::kElementState;
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M10_SEED_SOC_X1000): return ::electricsim::io::CellClass::kElementState;
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M11_SEED_SOC_X1000): return ::electricsim::io::CellClass::kElementState;
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M12_SEED_SOC_X1000): return ::electricsim::io::CellClass::kElementState;
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M13_SEED_SOC_X1000): return ::electricsim::io::CellClass::kElementState;
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M14_SEED_SOC_X1000): return ::electricsim::io::CellClass::kElementState;
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M15_SEED_SOC_X1000): return ::electricsim::io::CellClass::kElementState;
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M16_SEED_SOC_X1000): return ::electricsim::io::CellClass::kElementState;
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M17_SEED_SOC_X1000): return ::electricsim::io::CellClass::kElementState;
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M18_SEED_SOC_X1000): return ::electricsim::io::CellClass::kElementState;
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M19_SEED_SOC_X1000): return ::electricsim::io::CellClass::kElementState;
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M20_SEED_SOC_X1000): return ::electricsim::io::CellClass::kElementState;
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M21_SEED_SOC_X1000): return ::electricsim::io::CellClass::kElementState;
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M22_SEED_SOC_X1000): return ::electricsim::io::CellClass::kElementState;
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M23_SEED_SOC_X1000): return ::electricsim::io::CellClass::kElementState;
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M24_SEED_SOC_X1000): return ::electricsim::io::CellClass::kElementState;
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M25_SEED_SOC_X1000): return ::electricsim::io::CellClass::kElementState;
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_HV_PACK_M26_SEED_SOC_X1000): return ::electricsim::io::CellClass::kElementState;
     case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_AUX_BATTERY_SEED_SOC_X1000): return ::electricsim::io::CellClass::kElementState;
     case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_AUX_BATTERY_CAPACITY_PERMILLE): return ::electricsim::io::CellClass::kElementState;
     case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_AUX_BATTERY_SELF_DISCHARGE_UA): return ::electricsim::io::CellClass::kElementState;
+    case static_cast<::electricsim::io::WireId>(kWireCHASSIS_ES_AUX_BATTERY_INTERNAL_MOHM): return ::electricsim::io::CellClass::kElementState;
     case kWireAD_CHASSIS_GROUND_REF_MV: return ::electricsim::io::CellClass::kSemantic;
     case kWireAD_CHASSIS_GROUND_REF_CONTINUITY: return ::electricsim::io::CellClass::kSemantic;
     case kWireAD_GROUND_SENSE_REF_MV: return ::electricsim::io::CellClass::kSemantic;
@@ -5988,6 +6687,7 @@ inline ::electricsim::io::CellClass cell_class_for(::electricsim::io::WireId id)
     case static_cast<::electricsim::io::WireId>(kWireCHASSIS_IPC_SERVICE_SOON_TELLTALE): return ::electricsim::io::CellClass::kConductor;
     case static_cast<::electricsim::io::WireId>(kWireIPC_ES_WAIT_TT_DRV): return ::electricsim::io::CellClass::kElementState;
     case static_cast<::electricsim::io::WireId>(kWireCHASSIS_IPC_WAIT_TELLTALE): return ::electricsim::io::CellClass::kConductor;
+    case kWireBPM_PACK_FAN_PWM: return ::electricsim::io::CellClass::kSemantic;
     case kWireHV_BUS_PACK_CURRENT_MA: return ::electricsim::io::CellClass::kSemantic;
     case kWireCHASSIS_PIM_ACTIVE_DTC_BITMAP_LO: return ::electricsim::io::CellClass::kSemantic;
     case kWireCHASSIS_PIM_ACTIVE_DTC_BITMAP_HI: return ::electricsim::io::CellClass::kSemantic;
@@ -6006,6 +6706,8 @@ inline ::electricsim::io::CellClass cell_class_for(::electricsim::io::WireId id)
     case static_cast<::electricsim::io::WireId>(kWireCHARGER_ES_PADDLE_DRIVE): return ::electricsim::io::CellClass::kElementState;
     case static_cast<::electricsim::io::WireId>(kWireCHARGER_ES_CHARGE_MA): return ::electricsim::io::CellClass::kElementState;
     case static_cast<::electricsim::io::WireId>(kWireCHARGER_ES_MAINS_MV): return ::electricsim::io::CellClass::kElementState;
+    case kWireCHASSIS_PSCM_RACK_ASSIST_FORCE_N: return ::electricsim::io::CellClass::kSemantic;
+    case kWireCHASSIS_PSCM_STEERING_LINKAGE_INTACT: return ::electricsim::io::CellClass::kSemantic;
     default: return ::electricsim::io::CellClass::kUnknown;
   }
 }
