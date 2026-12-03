@@ -17,6 +17,7 @@
 #include "RigInputDevices.h"
 #include "ReadoutPanel.h"
 #include "RearEmbClamp.h"
+#include "RearEmbFaults.h"
 #include "SdlContext.h"
 #include "Scenario.h"
 #include "ScriptedDriver.h"
@@ -311,6 +312,9 @@ private:
     /// Per-corner clamp state: actuator travel and park latch.
     ev1sim::RearEmbClamp m_rear_clamp_rl;
     ev1sim::RearEmbClamp m_rear_clamp_rr;
+    /// Injected rear mechanism faults, shared with the BTCM through the
+    /// environment (RearEmbFaults.h).
+    ev1sim::RearEmbFaultPlan m_rear_faults;
     /// Rear brake "Maximum Torque" (N·m) — converts the physical drum torque
     /// from the BrakeDrum model into the [0,1] ratio Chrono's brake takes.
     /// Defined in RearEmbClamp.h (Chrono-free, so tests/test_brake_bias.cpp

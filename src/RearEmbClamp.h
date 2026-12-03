@@ -60,6 +60,22 @@ inline constexpr double kRearBrakeMaxTorqueNm = 513.0;
 /// they are not EV1 facts.  The force rises linearly with travel past contact
 /// (one spring-like compliance for shoes, drum and gear train), also an
 /// inference.
+///
+/// Mechanism faults (SetFaults, Seize, ShakeLatch) mirror the BTCM's own
+/// travel model, electricsim ev1/btcm/btcm_rear_actuator_travel.h, so the
+/// clamp the car feels and the motor current the BTCM reads come from one
+/// mechanism.  Every amount is inferred; no page prints one:
+///   - spring loss: a weak or broken return spring backdrives the actuator
+///     that much slower, so an undriven corner drags;
+///   - latch slips: the latch sets but does not stop the actuator moving home;
+///   - seized: the gear train does not turn either way, so the clamp stays
+///     wherever it was;
+///   - rust bond: armed, it takes hold when the latch sets with the shoes on
+///     the drum; then the clamp cannot fall until the motor drives the
+///     release at the bond's effort or more for kBondBreakS (the spring alone
+///     never breaks it);
+///   - a latch shaken loose clears with no drive, and the spring dumps the
+///     clamp.
 class RearEmbClamp {
 public:
     struct Travel {
@@ -78,6 +94,21 @@ public:
         double latch_stroke_s = 0.040;
     };
 
+    /// Standing mechanism faults.  Inferred amounts (see the class comment).
+    struct Faults {
+        /// Return spring strength lost, 0 healthy .. 1 broken.
+        double spring_loss = 0.0;
+        /// The latch sets but does not hold.
+        bool latch_slips = false;
+        /// Release drive, as a fraction of full drive, that breaks a rust
+        /// bond (above 1 the motor cannot); 0 = no bond.
+        double bond_effort = 0.0;
+    };
+
+    /// Release drive time at or above the bond's effort that breaks it (s).
+    /// Inferred; electricsim BTCM_REAR_BOND_BREAK_MS.
+    static constexpr double kBondBreakS = 0.020;
+
     RearEmbClamp() = default;
     explicit RearEmbClamp(const Travel& travel) : m_travel(travel) {}
 
@@ -91,21 +122,55 @@ public:
         const double c = !fresh ? 0.0
                          : cmd > 1.0f ? 1.0
                          : (cmd < -1.0f ? -1.0 : double{cmd});
-        if (c > 0.0) {
+        const double loss = m_faults.spring_loss < 0.0 ? 0.0
+                            : (m_faults.spring_loss > 1.0 ? 1.0
+                                                          : m_faults.spring_loss);
+        const double spring = m_travel.spring_speed * (1.0 - loss) * dt_s;
+        if (m_seized) {
+            // The gear train does not turn: the clamp stays where it is.
+        } else if (c < 0.0 && m_bonded && !LatchHolds()) {
+            // Driving the release against the bond: it breaks after enough
+            // drive at or above its effort, and holds the clamp until then.
+            if (-c >= m_faults.bond_effort) {
+                m_bond_s += dt_s;
+                if (m_bond_s >= kBondBreakS) m_bonded = false;
+            }
+            if (!m_bonded) MoveToward(0.0, -c * dt_s);
+        } else if (c > 0.0) {
             const double target = m_travel.clearance_s + c * m_travel.rise_s;
             if (m_travel_s < target) {
                 MoveToward(target, c * dt_s);
             } else {
-                MoveToward(target, m_travel.spring_speed * dt_s);
+                MoveToward(target, spring);
             }
         } else if (c < 0.0) {
             MoveToward(0.0, -c * dt_s);
         } else if (m_travel_s > m_travel.clearance_s) {
-            MoveToward(m_travel.clearance_s, m_travel.spring_speed * dt_s);
+            MoveToward(m_travel.clearance_s, spring);
         }
         m_force_n = ForceAtTravel(p);
         return m_force_n;
     }
+
+    /// Set the standing faults; a rust bond is armed until it takes hold.
+    void SetFaults(const Faults& f) {
+        m_faults = f;
+        m_bond_armed = f.bond_effort > 0.0;
+    }
+
+    /// The gear train seizes where it sits.
+    void Seize() { m_seized = true; }
+
+    /// A set latch knocked loose with no drive.
+    void ShakeLatch() {
+        m_latched = false;
+        m_latch_s = 0.0;
+    }
+
+    const Faults& FaultsSet() const { return m_faults; }
+    bool Seized() const { return m_seized; }
+    /// True while a rust bond holds the shoes to the drum.
+    bool Bonded() const { return m_bonded; }
 
     double ForceN() const { return m_force_n; }
 
@@ -134,17 +199,24 @@ private:
         if (m_latch_s >= stroke) {
             m_latch_s = stroke;
             m_latched = true;
+            if (m_bond_armed && m_travel_s > m_travel.clearance_s) {
+                m_bonded = true;
+                m_bond_armed = false;
+                m_bond_s = 0.0;
+            }
         } else if (m_latch_s <= 0.0) {
             m_latch_s = 0.0;
             m_latched = false;
         }
     }
 
-    /// Move travel toward `target` by at most `step` (s); a set latch stops
-    /// any move toward home.
+    bool LatchHolds() const { return m_latched && !m_faults.latch_slips; }
+
+    /// Move travel toward `target` by at most `step` (s); a holding latch or
+    /// a rust bond stops any move toward home.
     void MoveToward(double target, double step) {
         if (m_travel_s > target) {
-            if (m_latched) return;
+            if (LatchHolds() || m_bonded) return;
             m_travel_s = (m_travel_s - target <= step) ? target : m_travel_s - step;
         } else if (m_travel_s < target) {
             m_travel_s = (target - m_travel_s <= step) ? target : m_travel_s + step;
@@ -165,6 +237,11 @@ private:
     double m_latch_s = 0.0;
     bool m_latched = false;
     double m_force_n = 0.0;
+    Faults m_faults;
+    bool m_seized = false;
+    bool m_bond_armed = false;
+    bool m_bonded = false;
+    double m_bond_s = 0.0;
 };
 
 }  // namespace ev1sim
