@@ -49,6 +49,8 @@ TEST_CASE("Endpoint table covers every device exactly once", "[ExternalSim]") {
     constexpr int kNumBtcmChassisActuator = 4; // BTCM iso/cylpress on chassis bus
                                                // (4147 iso_close FL, 4148 iso_close FR,
                                                //  4153 cyl press FL kPa, 4154 cyl press FR kPa)
+    constexpr int kNumPscmGear = 2;            // PSCM steering gear: rack assist force N (4206),
+                                               //  linkage intact (4207)
     constexpr int kNumExtContract = 15;        // 3D-sim contract publishes on main harness:
                                                //  6920 body_velocity_mps, 6921/6922 long/lat accel,
                                                //  6930/6931 pose X/Y, 6932 pose yaw_rad,
@@ -86,7 +88,7 @@ TEST_CASE("Endpoint table covers every device exactly once", "[ExternalSim]") {
                          kNumHvacControls + kNumDoorLockState +
                          kNumIpcTelltale + kNumIpcTripDist + kNumIpcBtcmTelltale +
                          kNumIpcExtraTelltale +
-                         kNumBtcmChassisActuator + kNumExtContract +
+                         kNumBtcmChassisActuator + kNumPscmGear + kNumExtContract +
                          kNumDynamics + kNumDriverInputs;
     REQUIRE(ExternalSimConnector::EndpointCount() == expected);
 
@@ -117,6 +119,7 @@ TEST_CASE("Endpoint table covers every device exactly once", "[ExternalSim]") {
     int ipc_btcm_telltale_count   = 0;   // IPC BTCM/airbag telltales (4134–4138)
     int ipc_extra_telltale_count  = 0;   // IPC extra LCD telltales (4140–4145)
     int btcm_chassis_actuator_count = 0; // BTCM chassis-bus actuator state (4147-4154)
+    int pscm_gear_count = 0;             // PSCM steering gear (4206/4207)
     int ext_contract_count          = 0; // 3D-sim contract publishes (6920-6932 + 6960-6963)
     int driver_input_count          = 0;
 
@@ -211,6 +214,9 @@ TEST_CASE("Endpoint table covers every device exactly once", "[ExternalSim]") {
         } else if (e.signal_id >= 4140 && e.signal_id <= 4145) {
             CHECK(e.input_to_sim);          // IPC extra LCD telltales flow into ev1sim
             ++ipc_extra_telltale_count;
+        } else if (e.signal_id == 4206 || e.signal_id == 4207) {
+            CHECK(e.input_to_sim);          // PSCM -> ev1sim's rack
+            ++pscm_gear_count;
         } else if (e.signal_id >= 4147 && e.signal_id <= 4154) {
             CHECK(e.input_to_sim);          // BTCM per-wheel actuator state flows into ev1sim
             ++btcm_chassis_actuator_count;
@@ -304,6 +310,7 @@ TEST_CASE("Endpoint table covers every device exactly once", "[ExternalSim]") {
     // ipc_extra_telltale_count: service_now (4140) + check_messages (4141) + temp (4142)
     //                           + battery_life (4143) + reduced_perf (4144) + check_tire_press (4145).
     CHECK(ipc_extra_telltale_count == kNumIpcExtraTelltale);
+    CHECK(pscm_gear_count == kNumPscmGear);
     // btcm_chassis_actuator_count: iso_close FL/FR (4147/4148) + cyl pressure FL/FR (4153/4154).
     CHECK(btcm_chassis_actuator_count == kNumBtcmChassisActuator);
     // ext_contract_count: body_velocity (6920) + long/lat accel (6921/6922)
@@ -2070,4 +2077,17 @@ TEST_CASE("GetVehicleSpeedMps: returns speed after SetVehicleState",
 TEST_CASE("IPC seatbelt telltale subscription: no passenger telltale endpoint",
           "[ExternalSim][IPC]") {
     CHECK(ExternalSimConnector::FindEndpoint(4131) == nullptr);
+}
+
+TEST_CASE("PSCM steering gear: 4206/4207 reach the rack's getters",
+          "[ExternalSim][SteeringRack]") {
+    ExternalSimConnector c;
+    CHECK_FALSE(c.GetPscmRackAssistForceN().has_value());
+    CHECK_FALSE(c.GetPscmSteeringLinkageIntact().has_value());
+    c.DebugInjectFloat(4206, -420.0f);
+    c.DebugInjectDelta(4207, false);
+    REQUIRE(c.GetPscmRackAssistForceN().has_value());
+    CHECK_THAT(*c.GetPscmRackAssistForceN(), WithinAbs(-420.0, 1e-3));
+    REQUIRE(c.GetPscmSteeringLinkageIntact().has_value());
+    CHECK_FALSE(*c.GetPscmSteeringLinkageIntact());
 }

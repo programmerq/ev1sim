@@ -598,6 +598,13 @@ public:
     bool GetSounderPiezoDrive() const;
     bool HasReceivedSounderPiezoDrive() const;
 
+    /// The PSCM steering gear's hydraulic force on the rack (ID 4206, chassis
+    /// segment, float32 N, positive steers left) and whether the handwheel
+    /// still reaches the pinion (ID 4207, bit). nullopt until first received.
+    /// Consumed by ev1sim::SteeringRack.
+    std::optional<double> GetPscmRackAssistForceN() const;
+    std::optional<bool>   GetPscmSteeringLinkageIntact() const;
+
     /// Incoming power-steering pump speed command from PSCM (ID 4097, chassis segment).
     /// uint8 q8: 0=stopped, 255=full.  Returns 0xFF if never received.
     /// Consumed by ev1sim::PowerSteeringPumpMotor.

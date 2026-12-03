@@ -510,6 +510,7 @@ if(BUILD_TESTS)
         tests/test_config.cpp
         tests/test_tire_grip_peak.cpp
         tests/test_driver_command.cpp
+        tests/test_steering_rack.cpp
         tests/test_keyboard_input.cpp
         tests/test_external_sim_connector.cpp
         tests/test_scripted_driver.cpp

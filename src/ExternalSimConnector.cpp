@@ -577,6 +577,12 @@ constexpr std::uint32_t kSigChassisBtcmCylPressureFL_kPa = 4153U;
 constexpr std::uint32_t kSigChassisBtcmCylPressureFR_kPa = 4154U;
 constexpr int kNumBtcmActuatorChassisSignals = 4;
 
+// The PSCM steering gear's state for the rack (SteeringRack.h): the hydraulic
+// force on the rack and whether the handwheel still reaches the pinion.
+constexpr std::uint32_t kSigChassisPscmRackAssistForceN      = 4206U;
+constexpr std::uint32_t kSigChassisPscmSteeringLinkageIntact = 4207U;
+constexpr int kNumPscmGearChassisSignals = 2;
+
 // Mapping from signal slot (kBulbCmdBase + slot) to LightID.  Order must stay
 // locked to the electric sim's LightIdx enum for the first 17 entries.
 constexpr LightID kBulbOrder[NUM_LIGHTS] = {
@@ -724,7 +730,8 @@ constexpr int kNumEndpoints =
     kNumHvacControlSignals + kNumDoorLockStateSignals +
     kNumIpcTelltaleSignals + kNumIpcTripDistSignals + kNumIpcBtcmTelltaleSignals +
     kNumIpcExtraTelltaleSignals +
-    kNumBtcmActuatorChassisSignals + kNumExtContractSignals +
+    kNumBtcmActuatorChassisSignals + kNumPscmGearChassisSignals +
+    kNumExtContractSignals +
     kNumDynamics + kNumDriverInputs;
 
 std::array<ExternalSimConnector::Endpoint, kNumEndpoints> BuildEndpoints() {
@@ -935,6 +942,13 @@ std::array<ExternalSimConnector::Endpoint, kNumEndpoints> BuildEndpoints() {
     out[i++] = {kSigChassisBtcmCylPressureFR_kPa,
                 "vehicle.btcm.cyl_pressure.fr_kpa",
                 "btcm_cyl_pressure_fr_kpa", true};
+    // The PSCM steering gear (PSCM -> ev1sim, chassis segment).
+    out[i++] = {kSigChassisPscmRackAssistForceN,
+                "vehicle.pscm.rack_assist_force_n",
+                "pscm_rack_assist_force_n", true};
+    out[i++] = {kSigChassisPscmSteeringLinkageIntact,
+                "vehicle.pscm.steering_linkage_intact",
+                "pscm_steering_linkage_intact", true};
     for (int d = 0; d < kNumDynamics; ++d, ++i) {
         out[i] = {kDynamicsBase + kDynamicsNames[d].offset,
                   kDynamicsNames[d].qualified, kDynamicsNames[d].shortname,
@@ -1553,6 +1567,11 @@ struct ExternalSimConnector::State {
     std::int8_t   chassis_btcm_park_latch_rr   = 0;
     std::uint64_t chassis_btcm_cyl_press_fl_ns = 0;
     std::uint64_t chassis_btcm_cyl_press_fr_ns = 0;
+    // The PSCM steering gear (4206/4207), each flagged once first seen.
+    float         pscm_rack_assist_force_n         = 0.0f;
+    bool          has_pscm_rack_assist_force_n     = false;
+    bool          pscm_steering_linkage_intact     = true;
+    bool          has_pscm_steering_linkage_intact = false;
 
     // A brake motor's two leads: a front modulator's restore and release, a
     // rear apply motor's apply and release. Each motor runs toward whichever
@@ -1910,6 +1929,15 @@ bool ExternalSimConnector::GetSounderPiezoDrive() const {
 }
 bool ExternalSimConnector::HasReceivedSounderPiezoDrive() const {
     return m_state->has_sounder_piezo_drive;
+}
+
+std::optional<double> ExternalSimConnector::GetPscmRackAssistForceN() const {
+    if (!m_state->has_pscm_rack_assist_force_n) return std::nullopt;
+    return static_cast<double>(m_state->pscm_rack_assist_force_n);
+}
+std::optional<bool> ExternalSimConnector::GetPscmSteeringLinkageIntact() const {
+    if (!m_state->has_pscm_steering_linkage_intact) return std::nullopt;
+    return m_state->pscm_steering_linkage_intact;
 }
 
 std::uint8_t ExternalSimConnector::GetSteeringPumpSpeedCmdQ8() const {
@@ -2579,7 +2607,10 @@ ExternalSimConnector::GetFrontWheelCylinderPressuresKpa(
 // ---------------------------------------------------------------------------
 void ExternalSimConnector::DebugInjectDelta(std::uint32_t signal_id, bool value) {
     int lid = LightIdForBulbSignal(signal_id);
-    if (lid >= 0) {
+    if (signal_id == kSigChassisPscmSteeringLinkageIntact) {
+        m_state->pscm_steering_linkage_intact     = value;
+        m_state->has_pscm_steering_linkage_intact = true;
+    } else if (lid >= 0) {
         m_state->bulb[lid] = value;
         m_state->received_any_bulb = true;
     } else if (signal_id == kHornLowCmd) {
@@ -2651,6 +2682,9 @@ void ExternalSimConnector::DebugInjectFloat(std::uint32_t signal_id, float value
     } else if (signal_id == kSigChassisBtcmCylPressureFR_kPa) {
         m_state->chassis_btcm_cyl_press_fr_kpa = value;
         m_state->chassis_btcm_cyl_press_fr_ns  = now_ns;
+    } else if (signal_id == kSigChassisPscmRackAssistForceN) {
+        m_state->pscm_rack_assist_force_n     = value;
+        m_state->has_pscm_rack_assist_force_n = true;
     }
     // Other float signals are not currently subscribed as inputs.
 }
@@ -2906,6 +2940,8 @@ EV1SIM_CHASSIS_ID_MATCHES(kSigChassisBtcmIsoCloseFL,     kSigChassisBtcmIsoClose
 EV1SIM_CHASSIS_ID_MATCHES(kSigChassisBtcmIsoCloseFR,     kSigChassisBtcmIsoCloseFR);
 EV1SIM_CHASSIS_ID_MATCHES(kSigChassisBtcmCylPressureFL_kPa, kSigChassisBtcmCylPressureFL_kPa);
 EV1SIM_CHASSIS_ID_MATCHES(kSigChassisBtcmCylPressureFR_kPa, kSigChassisBtcmCylPressureFR_kPa);
+EV1SIM_CHASSIS_ID_MATCHES(kSigChassisPscmRackAssistForceN, kSigChassisPscmRackAssistForceN);
+EV1SIM_CHASSIS_ID_MATCHES(kSigChassisPscmSteeringLinkageIntact, kSigChassisPscmSteeringLinkageIntact);
 EV1SIM_CHASSIS_ID_MATCHES(kTurnHazSwRightTurnOutId, kSigTurnHazSw_RightTurnOut);
 EV1SIM_CHASSIS_ID_MATCHES(kTurnHazSwLeftTurnOutId,  kSigTurnHazSw_LeftTurnOut);
 EV1SIM_CHASSIS_ID_MATCHES(kTurnHazSwHazardOutId,    kSigTurnHazSw_HazardOut);
@@ -2971,7 +3007,7 @@ EV1SIM_CHASSIS_ID_MATCHES(kDynamicsBase,                 kSigChassisSpeedMps);
 // producer whenever this connector is updated to a newer contract.
 // The compatibility rule and bump procedure are described inline above.
 #define EV1_CHASSIS_CONTRACT_VERSION_IMPLEMENTED_MAJOR 1
-#define EV1_CHASSIS_CONTRACT_VERSION_IMPLEMENTED_MINOR 9
+#define EV1_CHASSIS_CONTRACT_VERSION_IMPLEMENTED_MINOR 10
 #define EV1_CHASSIS_CONTRACT_VERSION_IMPLEMENTED_PATCH 0
 
 // Baseline guard: if this is built against an external sim that predates the

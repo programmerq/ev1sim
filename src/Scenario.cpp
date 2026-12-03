@@ -491,6 +491,18 @@ void Scenario::MaybeSampleStats(double sim_time, const VehicleState& state,
         else if (f == "applied_front_brake")  m_csv << applied_cmd.front_brake;
         else if (f == "applied_rear_brake")   m_csv << applied_cmd.rear_brake;
         else if (f == "applied_steering")     m_csv << applied_cmd.steering;
+        // The road wheels' command after the rack (SteeringRack.h): differs
+        // from applied_steering (the driver's) under the PSCM gear's faults.
+        else if (f == "road_wheel_steering")  m_csv << state.applied_steering;
+        // The PSCM steering gear's cells as last received; empty (force) or
+        // -1 (linkage) until first received.
+        else if (f == "pscm_rack_assist_force_n") {
+            if (const auto v = bus.GetPscmRackAssistForceN()) m_csv << *v;
+        }
+        else if (f == "pscm_steering_linkage_intact") {
+            const auto v = bus.GetPscmSteeringLinkageIntact();
+            m_csv << (v ? (*v ? 1 : 0) : -1);
+        }
         else if (f == "decel_target_mps2")    m_csv << decel_target_mps2();
         else if (f == "front_brake_pressure") m_csv << state.front_brake_pressure;
         else if (f == "rear_brake_position")  m_csv << state.rear_brake_position;

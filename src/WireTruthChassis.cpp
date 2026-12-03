@@ -580,6 +580,9 @@ static const std::unordered_map<std::uint32_t, ConsumerCell>& ConsumerRegistry()
         {4148U, {ReadOnlyWireId(kWireCHASSIS_BTCM_ISO_CLOSE_FR),        WireType::kBit}},
         {4153U, {kWireCHASSIS_BTCM_CYL_PRESSURE_FL_K_PA, WireType::kFloat32}},
         {4154U, {kWireCHASSIS_BTCM_CYL_PRESSURE_FR_K_PA, WireType::kFloat32}},
+        // The PSCM steering gear (float32 / bit) for SteeringRack.h.
+        {4206U, {kWireCHASSIS_PSCM_RACK_ASSIST_FORCE_N,       WireType::kFloat32}},
+        {4207U, {kWireCHASSIS_PSCM_STEERING_LINKAGE_INTACT,   WireType::kBit}},
         // IPC turn / high-beam / park-lamp / door-ajar telltales + dim duty (bit / byte)
         {4158U, {ReadOnlyWireId(kWireCHASSIS_IPC_LEFT_TURN_TELLTALE),   WireType::kBit}},
         {4159U, {ReadOnlyWireId(kWireCHASSIS_IPC_RIGHT_TURN_TELLTALE),  WireType::kBit}},
