@@ -337,6 +337,7 @@ add_executable(ev1sim
     src/main.cpp
     src/SimApp.cpp
     src/VehicleWorld.cpp
+    src/SpeedBump.cpp
     src/EV1Vehicle.cpp
     src/EV1DriveMotor.cpp
     src/EV1TMeasyTire.cpp
@@ -551,6 +552,7 @@ if(BUILD_TESTS)
         tests/test_cabin_audio.cpp
         tests/test_camera_manager.cpp
         tests/test_telemetry.cpp
+        tests/test_speed_bump.cpp
         ${EV1SIM_WHEEL_IO_TEST_SRC}
         ${EV1SIM_WIRE_TRUTH_TEST_SRC}
         src/Config.cpp
@@ -582,6 +584,7 @@ if(BUILD_TESTS)
         src/CabinAudioSynth.cpp
         src/CameraManager.cpp
         src/Telemetry.cpp
+        src/SpeedBump.cpp
         ${EV1SIM_WHEEL_IO_SRC}
     )
 
@@ -623,6 +626,8 @@ if(BUILD_TESTS)
             tests/test_ride_frequency.cpp
             tests/test_coast_drag.cpp
             tests/test_park_pawl.cpp
+            tests/test_speed_bump_ride.cpp
+            src/SpeedBump.cpp
             src/EV1Vehicle.cpp
             src/EV1DriveMotor.cpp
             src/EV1TMeasyTire.cpp

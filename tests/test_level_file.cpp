@@ -286,3 +286,21 @@ TEST_CASE("milford level keeps mesh patches (regression)", "[Level]") {
         CHECK_FALSE(p["mesh"].get<std::string>().empty());
     }
 }
+
+// -----------------------------------------------------------------------
+TEST_CASE("flat_speed_bump level lays one bump across the road it spawns on",
+          "[Level]") {
+    auto j = ReadLevel("level/flat_speed_bump.json");
+    REQUIRE(j.contains("patches"));
+    int bumps = 0;
+    for (const auto& p : j["patches"]) {
+        if (p.value("type", "mesh") != "bump") continue;
+        ++bumps;
+        // The fields VehicleWorld::LoadLevelFile reads for a bump.
+        for (const char* k : {"x_start", "y_center", "length", "width", "height"})
+            CHECK(p.contains(k));
+        // Ahead of the spawn, so the car crosses it driving forward.
+        CHECK(p["x_start"].get<double>() > j["spawn"]["x"].get<double>());
+    }
+    CHECK(bumps == 1);
+}

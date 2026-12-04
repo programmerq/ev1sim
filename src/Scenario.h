@@ -135,7 +135,7 @@ struct ScenarioEvent {
 
 // What to record at the configured sample period.  Fields recognised by
 // Scenario::WriteStatsRow:
-//   sim_time_s, speed_mps, accel_long, accel_lat, yaw_rate,
+//   sim_time_s, speed_mps, accel_long, accel_lat, accel_vert, yaw_rate,
 //   applied_throttle, applied_front_brake, applied_rear_brake,
 //   throttle_cmd_q8, throttle_cmd_fresh,
 //   cruise_active (bus, when published), motor_rpm, motor_torque_nm,

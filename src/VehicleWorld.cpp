@@ -1,6 +1,7 @@
 #include "VehicleWorld.h"
 #include "EV1Vehicle.h"
 #include "SlipRatio.h"
+#include "SpeedBump.h"
 
 #include "chrono/core/ChGlobal.h"
 #include "chrono/core/ChRotation.h"
@@ -16,7 +17,9 @@
 
 #include <algorithm>
 #include <cmath>
+#include <filesystem>
 #include <fstream>
+#include <random>
 #include <iostream>
 #include <stdexcept>
 
@@ -200,6 +203,7 @@ void VehicleWorld::CreateHMMWV(const Config& cfg) {
 
 void VehicleWorld::CreateTerrain(const Config& cfg) {
     m_terrain = std::make_unique<RigidTerrain>(m_system);
+    std::vector<std::string> bump_meshes;  // loaded into memory, removed once built
 
     if (cfg.terrain.type == "level" && !m_level_patches.empty()) {
         // ── Level terrain (mesh and/or flat plane patches) ──
@@ -215,7 +219,25 @@ void VehicleWorld::CreateTerrain(const Config& cfg) {
             mat->SetRestitution(0.01f);
 
             std::shared_ptr<RigidTerrain::Patch> patch;
-            if (lp.kind == LevelPatch::Kind::Plane) {
+            if (lp.kind == LevelPatch::Kind::Bump) {
+                // RigidTerrain takes a mesh only from a file: write the
+                // bump's mesh to the temp directory and load it from there.
+                const std::string obj =
+                    (std::filesystem::temp_directory_path() /
+                     ("ev1sim_bump_" + std::to_string(std::random_device{}()) + "_" +
+                      std::to_string(&lp - &m_level_patches[0]) + ".obj"))
+                        .string();
+                if (!ev1sim::WriteSpeedBumpObj(lp.bump, obj))
+                    throw std::runtime_error("cannot write the speed bump mesh to " + obj);
+                bump_meshes.push_back(obj);
+                std::cout << "[VehicleWorld] Loading patch: " << lp.surface
+                          << "  bump x=" << lp.bump.x_start << ".."
+                          << lp.bump.x_start + lp.bump.length
+                          << "  height=" << lp.bump.height
+                          << "  friction=" << lp.friction << "\n";
+                patch = m_terrain->AddPatch(mat, ChCoordsys<>(ChVector3d(0, 0, 0), QUNIT),
+                                            obj, true, 0.0, true);
+            } else if (lp.kind == LevelPatch::Kind::Plane) {
                 std::cout << "[VehicleWorld] Loading patch: " << lp.surface
                           << "  plane center=(" << lp.center_x << ", "
                           << lp.center_y << ", " << lp.center_z << ")"
@@ -271,6 +293,10 @@ void VehicleWorld::CreateTerrain(const Config& cfg) {
     }
 
     m_terrain->Initialize();
+    for (const auto& obj : bump_meshes) {
+        std::error_code ec;
+        std::filesystem::remove(obj, ec);
+    }
 }
 
 // ---------------------------------------------------------------------------
@@ -336,6 +362,18 @@ void VehicleWorld::LoadLevelFile(const std::string& level_file, Config& cfg) {
                     if (c.size() >= 1) lp.center_x = c[0].get<double>();
                     if (c.size() >= 2) lp.center_y = c[1].get<double>();
                     if (c.size() >= 3) lp.center_z = c[2].get<double>();
+                }
+            } else if (type == "bump") {
+                lp.kind = LevelPatch::Kind::Bump;
+                lp.bump.x_start  = p.value("x_start", 0.0);
+                lp.bump.y_center = p.value("y_center", 0.0);
+                lp.bump.length   = p.value("length", lp.bump.length);
+                lp.bump.width    = p.value("width", lp.bump.width);
+                lp.bump.height   = p.value("height", lp.bump.height);
+                if (lp.bump.length <= 0.0 || lp.bump.width <= 0.0 || lp.bump.height <= 0.0) {
+                    std::cerr << "[VehicleWorld] bump patch needs positive length, width "
+                                 "and height — skipped.\n";
+                    continue;
                 }
             } else {
                 std::cerr << "[VehicleWorld] unknown patch type '" << type
