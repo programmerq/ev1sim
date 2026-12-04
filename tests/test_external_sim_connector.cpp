@@ -17,7 +17,7 @@ using Catch::Matchers::WithinAbs;
 // ---------------------------------------------------------------------------
 
 TEST_CASE("Endpoint table covers every device exactly once", "[ExternalSim]") {
-    constexpr int kNumDynamics      = 20;  // 10 chassis/actuator + 4 wheel_omega + 4 slip_ratio + grade/pitch (4168/4169)
+    constexpr int kNumDynamics      = 21;  // 10 chassis/actuator + 4 wheel_omega + accel_vert (4114) + 4 slip_ratio + grade/pitch (4168/4169)
     constexpr int kNumCombSw        = 3;   // headlamp switch: low_beam, flash_to_pass, park_headlamp (4040-4042)
     constexpr int kNumChargeCplr    = 1;   // charge coupler present (4060, stub)
     constexpr int kNumPrnd          = 4;   // PRND selector lines (4050-4053)
@@ -240,10 +240,10 @@ TEST_CASE("Endpoint table covers every device exactly once", "[ExternalSim]") {
             CHECK_FALSE(e.input_to_sim);    // ambient temp + humidity are outputs from ev1sim
             ++dynamics_count;
         } else if ((e.signal_id >= 4100 && e.signal_id <= 4109) ||
-                   (e.signal_id >= 4110 && e.signal_id <= 4113) ||
+                   (e.signal_id >= 4110 && e.signal_id <= 4114) ||
                    (e.signal_id >= 4120 && e.signal_id <= 4123) ||
                    e.signal_id == 4168 || e.signal_id == 4169) {
-            // 4168/4169 = road_grade_pct / pitch_deg (contract 1.4.0).
+            // 4114 = accel_vert; 4168/4169 = road_grade_pct / pitch_deg.
             CHECK_FALSE(e.input_to_sim);    // dynamics signals are outputs
             ++dynamics_count;
         } else if (e.signal_id == 6900 || e.signal_id == 6901 || e.signal_id == 6904 ||
@@ -364,8 +364,13 @@ TEST_CASE("FindEndpoint returns dynamics rows", "[ExternalSim]") {
     CHECK(std::string(st->qualified_name) == "vehicle.dynamics.steering_torque");
     CHECK_FALSE(st->input_to_sim);
 
-    // 4114-4119 stays a gap between wheel-omega and slip-ratio blocks.
-    CHECK(ExternalSimConnector::FindEndpoint(4114) == nullptr);
+    // Vertical body acceleration at 4114, an output (road shock on the pack
+    // and the connectors); 4115-4119 stays a gap before the slip ratios.
+    const auto* vert = ExternalSimConnector::FindEndpoint(4114);
+    REQUIRE(vert != nullptr);
+    CHECK(std::string(vert->qualified_name) == "vehicle.dynamics.accel_vert");
+    CHECK_FALSE(vert->input_to_sim);
+    CHECK(ExternalSimConnector::FindEndpoint(4115) == nullptr);
 
     // Road grade + body pitch (4168/4169, contract 1.4.0) — outputs.
     const auto* grade = ExternalSimConnector::FindEndpoint(4168);

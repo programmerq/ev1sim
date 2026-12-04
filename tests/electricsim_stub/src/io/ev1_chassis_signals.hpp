@@ -18,7 +18,7 @@
 //   electricsim → ev1sim : bulb feed lines (4000–4016)
 //                          horn drive lines (4020–4021)
 //   ev1sim → electricsim : panel ajar switches (4030–4033)
-//                          vehicle dynamics (4100–4113, 4120–4123)
+//                          vehicle dynamics (4100–4114, 4120–4123)
 //                          sim-time clock         (4075)
 //
 // See docs/3d_sim_contract.md for the full peer contract including
@@ -55,9 +55,12 @@ namespace electricsim::io {
 // add a MINOR-lag drift budget) is planned follow-up work, not done here.
 // @design 2026-06-03 — see docs/chassis_contract_versioning.md
 #define EV1_CHASSIS_CONTRACT_VERSION_MAJOR 1
-#define EV1_CHASSIS_CONTRACT_VERSION_MINOR 10
+#define EV1_CHASSIS_CONTRACT_VERSION_MINOR 11
 #define EV1_CHASSIS_CONTRACT_VERSION_PATCH 0
-#define EV1_CHASSIS_CONTRACT_VERSION "1.10.0"
+#define EV1_CHASSIS_CONTRACT_VERSION "1.11.0"
+// @design MINOR 10 -> 11: additive kSigChassisAccelVert (4114), the body's
+//   vertical acceleration for road shock on the pack and the connectors.
+//   Backward-compatible — old consumers ignore it.
 // @design MINOR 9 -> 10: additive pair kSigChassisPscmRackAssistForceN (4206)
 //   and kSigChassisPscmSteeringLinkageIntact (4207), the steering gear's state
 //   for ev1sim's rack. Backward-compatible — old consumers ignore both.
@@ -272,6 +275,8 @@ inline constexpr std::uint32_t kSigChassisSpeedMps           = 4100U;
 // Chassis-frame accelerations (m/s²).
 inline constexpr std::uint32_t kSigChassisAccelLong          = 4101U;
 inline constexpr std::uint32_t kSigChassisAccelLat           = 4102U;
+// Vertical body acceleration (m/s², chassis z, positive up, gravity excluded).
+inline constexpr std::uint32_t kSigChassisAccelVert          = 4114U;
 
 // Yaw rate (rad/s).
 inline constexpr std::uint32_t kSigChassisYawRate            = 4103U;

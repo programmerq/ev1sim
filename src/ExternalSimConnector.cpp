@@ -67,6 +67,8 @@ constexpr int kExitWireTruthUnavailable = 70;
 //   4100  vehicle.dynamics.speed_mps           forward speed (m/s)
 //   4101  vehicle.dynamics.accel_long          longitudinal accel (m/s^2, chassis frame)
 //   4102  vehicle.dynamics.accel_lat           lateral accel (m/s^2, chassis frame)
+//   4114  vehicle.dynamics.accel_vert          vertical accel (m/s^2, chassis frame,
+//                                              +up, gravity excluded: 0 at rest)
 //   4103  vehicle.dynamics.yaw_rate            yaw rate (rad/s)
 //   4104  vehicle.dynamics.applied_throttle      0..1  (commanded)
 //   4105  vehicle.dynamics.applied_front_brake   0..1  (commanded)
@@ -647,7 +649,7 @@ static_assert(sizeof(kPanelNames) / sizeof(kPanelNames[0]) ==
 // ---------------------------------------------------------------------------
 // Vehicle dynamics endpoint names.
 // Ordered to match kDynamicsBase + index; gaps in the signal ID space (e.g.
-// 4114-4119, 4124+) are skipped by using explicit offsets in BuildEndpoints().
+// 4115-4119, 4124+) are skipped by using explicit offsets in BuildEndpoints().
 // ---------------------------------------------------------------------------
 struct DynNames { std::uint32_t offset; const char* qualified; const char* shortname; };
 constexpr DynNames kDynamicsNames[] = {
@@ -667,6 +669,7 @@ constexpr DynNames kDynamicsNames[] = {
     {11, "vehicle.dynamics.wheel_omega_fr",       "wheel_omega_fr"},
     {12, "vehicle.dynamics.wheel_omega_rl",       "wheel_omega_rl"},
     {13, "vehicle.dynamics.wheel_omega_rr",       "wheel_omega_rr"},
+    {14, "vehicle.dynamics.accel_vert",           "accel_vert"},
     {20, "vehicle.dynamics.slip_ratio_fl",        "slip_ratio_fl"},
     {21, "vehicle.dynamics.slip_ratio_fr",        "slip_ratio_fr"},
     {22, "vehicle.dynamics.slip_ratio_rl",        "slip_ratio_rl"},
@@ -2915,6 +2918,7 @@ EV1SIM_CHASSIS_ID_MATCHES(kSigDefrostGridActive,         kSigChassisDefrostGridA
 EV1SIM_CHASSIS_ID_MATCHES(kSigDoorLockStateDriver,       kSigChassisDoorLockStateDriver);
 EV1SIM_CHASSIS_ID_MATCHES(kSigDoorLockStatePassenger,    kSigChassisDoorLockStatePassenger);
 EV1SIM_CHASSIS_ID_MATCHES(kSigDoorLockStateTrunk,        kSigChassisDoorLockStateTrunk);
+EV1SIM_CHASSIS_ID_MATCHES(kDynamicsBase + 14U,           kSigChassisAccelVert);
 EV1SIM_CHASSIS_ID_MATCHES(kDynamicsBase + 68U,           kSigChassisRoadGradePct);
 EV1SIM_CHASSIS_ID_MATCHES(kDynamicsBase + 69U,           kSigChassisPitchDeg);
 EV1SIM_CHASSIS_ID_MATCHES(kSigRsaShiftBlocked,           kSigChassisRsaShiftBlocked);
@@ -3007,7 +3011,7 @@ EV1SIM_CHASSIS_ID_MATCHES(kDynamicsBase,                 kSigChassisSpeedMps);
 // producer whenever this connector is updated to a newer contract.
 // The compatibility rule and bump procedure are described inline above.
 #define EV1_CHASSIS_CONTRACT_VERSION_IMPLEMENTED_MAJOR 1
-#define EV1_CHASSIS_CONTRACT_VERSION_IMPLEMENTED_MINOR 10
+#define EV1_CHASSIS_CONTRACT_VERSION_IMPLEMENTED_MINOR 11
 #define EV1_CHASSIS_CONTRACT_VERSION_IMPLEMENTED_PATCH 0
 
 // Baseline guard: if this is built against an external sim that predates the
@@ -3691,6 +3695,7 @@ void ExternalSimConnector::Tick(double sim_time_s) {
         dyn.push_back(MakeFloatDelta(4100, static_cast<float>(vs.speed_mps)));
         dyn.push_back(MakeFloatDelta(4101, static_cast<float>(vs.accel_long)));
         dyn.push_back(MakeFloatDelta(4102, static_cast<float>(vs.accel_lat)));
+        dyn.push_back(MakeFloatDelta(4114, static_cast<float>(vs.accel_vert)));
         dyn.push_back(MakeFloatDelta(4103, static_cast<float>(vs.yaw_rate)));
         dyn.push_back(MakeFloatDelta(4104, static_cast<float>(vs.applied_throttle)));
         dyn.push_back(MakeFloatDelta(4105, static_cast<float>(vs.applied_front_brake)));

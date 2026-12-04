@@ -139,6 +139,7 @@ static const std::unordered_map<std::uint32_t, ProducerCell>& ProducerRegistry()
         {4100U, {kWireCHASSIS_SPEED_MPS,            WireType::kFloat32}},
         {4101U, {kWireCHASSIS_ACCEL_LONG,           WireType::kFloat32}},
         {4102U, {kWireCHASSIS_ACCEL_LAT,            WireType::kFloat32}},
+        {4114U, {kWireCHASSIS_ACCEL_VERT,           WireType::kFloat32}},
         {4103U, {kWireCHASSIS_YAW_RATE,             WireType::kFloat32}},
         {4104U, {kWireCHASSIS_APPLIED_THROTTLE,     WireType::kFloat32}},
         {4105U, {kWireCHASSIS_APPLIED_FRONT_BRAKE,  WireType::kFloat32}},

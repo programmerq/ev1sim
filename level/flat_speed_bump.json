@@ -1,0 +1,40 @@
+{
+    "//": "A level asphalt road with one speed bump across it, for road shock",
+    "//1": "on the pack and the connectors (electricsim's vat/configs/speed_bump_road.json).",
+    "//2": "",
+    "//3": "The bump: 152 mm high, 0.6 m long in the direction of travel, a smooth",
+    "//4": "(1 - cos) profile, across the whole road at x = 60 m.  @inferred: the",
+    "//5": "tallest parking-lot speed bump, 'between 1 and 2 feet in length' and 'as",
+    "//6": "much as 6 inches in height' (FHWA Traffic Calming ePrimer, module 3 part 2,",
+    "//7": "speed hump section: https://highways.dot.gov/safety/speed-management/traffic-calming-eprimer/module-3-part-2).",
+    "//8": "Taken at about 15 mph it throws the EV1 body past 1 g.  No EV1 manual prints a road.",
+    "//9": "The spawn leaves 60 m of level road to reach the crossing speed.",
+
+    "spawn": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.5,
+        "yaw_deg": 0.0
+    },
+    "patches": [
+        {
+            "type": "plane",
+            "surface": "asphalt",
+            "friction": 0.9,
+            "center": [150.0, 0.0, 0.0],
+            "size":   [400.0, 30.0],
+            "texture": "road.jpg",
+            "texture_scale": 5.0
+        },
+        {
+            "type": "bump",
+            "surface": "asphalt",
+            "friction": 0.9,
+            "x_start": 60.0,
+            "y_center": 0.0,
+            "length": 0.6,
+            "width": 30.0,
+            "height": 0.152
+        }
+    ]
+}

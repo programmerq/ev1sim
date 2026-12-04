@@ -3,6 +3,7 @@
 #include "CommandDriver.h"
 #include "Config.h"
 #include "VehiclePose.h"
+#include "SpeedBump.h"
 #include "VehicleState.h"
 
 #include "chrono/physics/ChShaft.h"
@@ -101,7 +102,7 @@ private:
 
     // Level file patch definitions (populated by LoadLevelFile).
     struct LevelPatch {
-        enum class Kind { Mesh, Plane };
+        enum class Kind { Mesh, Plane, Bump };
         Kind        kind           = Kind::Mesh;
         std::string mesh_file;                   // Kind::Mesh
         double      center_x       = 0.0;        // Kind::Plane
@@ -113,6 +114,7 @@ private:
         double      friction       = 0.9;
         std::string texture;                     // path relative to level JSON
         double      texture_scale  = 10.0;
+        ev1sim::SpeedBumpSpec bump;              // Kind::Bump
     };
     std::vector<LevelPatch> m_level_patches;
 

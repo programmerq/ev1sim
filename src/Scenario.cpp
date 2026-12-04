@@ -483,6 +483,7 @@ void Scenario::MaybeSampleStats(double sim_time, const VehicleState& state,
         else if (f == "speed_mps")            m_csv << state.speed_mps;
         else if (f == "accel_long")           m_csv << state.accel_long;
         else if (f == "accel_lat")            m_csv << state.accel_lat;
+        else if (f == "accel_vert")           m_csv << state.accel_vert;
         else if (f == "yaw_rate")             m_csv << state.yaw_rate;
         else if (f == "yaw_deg")              m_csv << state.yaw_deg;
         else if (f == "pitch_deg")            m_csv << state.pitch_deg;
