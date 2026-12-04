@@ -12,6 +12,9 @@
 
 #include "BrakeDrum.h"
 #include "RearEmbClamp.h"
+#include "RearEmbFaults.h"
+
+#include <cstring>
 
 using Catch::Matchers::WithinAbs;
 using ev1sim::BrakeDrum;
@@ -193,4 +196,149 @@ TEST_CASE("RearEmbClamp: travel times are configurable", "[RearEmbClamp][Travel]
     RearEmbClamp c(tr);
     CHECK(c.Update(+1.0f, 0, true, p, kStep) > 0.0);  // no clearance: force at once
     CHECK_THAT(drive(c, +1.0f, 0.100, p), WithinAbs(p.max_shoe_force_n, 1e-9));
+}
+
+// ---------------------------------------------------------------------------
+// Mechanism faults (RearEmbClamp::Faults, Seize, ShakeLatch): the same
+// mechanism the BTCM's travel model carries, so the car brakes the way the
+// BTCM's motor current says it does.
+// ---------------------------------------------------------------------------
+
+TEST_CASE("RearEmbClamp: a broken return spring leaves the shoes dragging",
+          "[RearEmbClamp][Faults]") {
+    BrakeDrum::Params p;
+    RearEmbClamp healthy, weak, broken;
+    RearEmbClamp::Faults f;
+    f.spring_loss = 0.5;
+    weak.SetFaults(f);
+    f.spring_loss = 1.0;
+    broken.SetFaults(f);
+    for (RearEmbClamp* c : {&healthy, &weak, &broken}) drive(*c, +1.0f, 1.0, p);
+    // 300 ms undriven: the healthy spring has the shoes off, a weak one only
+    // part way, a broken one not at all.
+    CHECK(drive(healthy, 0.0f, 0.300, p) == 0.0);
+    const double half = drive(weak, 0.0f, 0.300, p);
+    CHECK(half > 0.0);
+    CHECK(half < p.max_shoe_force_n);
+    CHECK_THAT(drive(broken, 0.0f, 0.300, p), WithinAbs(p.max_shoe_force_n, 1e-9));
+    // The motor still drives a broken-spring corner home.
+    CHECK(drive(broken, -1.0f, 1.0, p) == 0.0);
+    CHECK(broken.AtHome());
+}
+
+TEST_CASE("RearEmbClamp: a seized gear train holds the clamp it had",
+          "[RearEmbClamp][Faults]") {
+    BrakeDrum::Params p;
+    RearEmbClamp c;
+    const double held = drive(c, 0.5f, 1.0, p);
+    c.Seize();
+    CHECK(c.Seized());
+    CHECK_THAT(drive(c, -1.0f, 0.5, p), WithinAbs(held, 1e-9));
+    CHECK_THAT(drive(c, 0.0f, 0.5, p), WithinAbs(held, 1e-9));
+    CHECK_THAT(drive(c, +1.0f, 0.5, p), WithinAbs(held, 1e-9));
+
+    // Seized at home: no brake on that corner at all.
+    RearEmbClamp home;
+    home.Seize();
+    CHECK(drive(home, +1.0f, 1.0, p) == 0.0);
+}
+
+TEST_CASE("RearEmbClamp: a rust bond holds until the release breaks it",
+          "[RearEmbClamp][Faults]") {
+    BrakeDrum::Params p;
+    const auto park = [&](RearEmbClamp& c) {
+        drive(c, +1.0f, 1.0, p);
+        drive(c, +1.0f, c.TravelParams().latch_stroke_s, p, true, +1);
+        REQUIRE(c.Latched());
+        drive(c, 0.0f, c.TravelParams().latch_stroke_s, p, true, -1);
+        REQUIRE_FALSE(c.Latched());
+    };
+    RearEmbClamp::Faults f;
+
+    // A bond full drive can break: held through the spring, gone after the
+    // break time at full release.
+    f.bond_effort = 0.5;
+    RearEmbClamp breaks;
+    breaks.SetFaults(f);
+    park(breaks);
+    CHECK(breaks.Bonded());
+    CHECK_THAT(drive(breaks, 0.0f, 0.5, p), WithinAbs(p.max_shoe_force_n, 1e-9));
+    CHECK_THAT(drive(breaks, -0.25f, 0.5, p), WithinAbs(p.max_shoe_force_n, 1e-9));
+    drive(breaks, -1.0f, RearEmbClamp::kBondBreakS + kStep, p);
+    CHECK_FALSE(breaks.Bonded());
+    CHECK(drive(breaks, -1.0f, 1.0, p) == 0.0);
+
+    // A bond the motor cannot break: the corner keeps its full clamp.
+    f.bond_effort = 1.25;
+    RearEmbClamp stuck;
+    stuck.SetFaults(f);
+    park(stuck);
+    CHECK_THAT(drive(stuck, -1.0f, 1.0, p), WithinAbs(p.max_shoe_force_n, 1e-9));
+
+    // The bond takes hold only when the latch sets with the shoes on the drum.
+    f.bond_effort = 1.25;
+    RearEmbClamp off_drum;
+    off_drum.SetFaults(f);
+    drive(off_drum, 0.0f, off_drum.TravelParams().latch_stroke_s, p, true, +1);
+    CHECK_FALSE(off_drum.Bonded());
+}
+
+TEST_CASE("RearEmbClamp: a slipping or shaken latch lets the clamp go",
+          "[RearEmbClamp][Faults]") {
+    BrakeDrum::Params p;
+    RearEmbClamp::Faults f;
+    f.latch_slips = true;
+    RearEmbClamp slips;
+    slips.SetFaults(f);
+    drive(slips, +1.0f, 1.0, p);
+    drive(slips, +1.0f, slips.TravelParams().latch_stroke_s, p, true, +1);
+    CHECK(slips.Latched());
+    CHECK(drive(slips, 0.0f, 1.0, p) == 0.0);
+
+    RearEmbClamp shaken;
+    drive(shaken, +1.0f, 1.0, p);
+    drive(shaken, +1.0f, shaken.TravelParams().latch_stroke_s, p, true, +1);
+    CHECK_THAT(drive(shaken, 0.0f, 0.5, p), WithinAbs(p.max_shoe_force_n, 1e-9));
+    shaken.ShakeLatch();
+    CHECK_FALSE(shaken.Latched());
+    CHECK(drive(shaken, 0.0f, 1.0, p) == 0.0);
+}
+
+TEST_CASE("RearEmbFaultPlan: reads the BTCM's variables and lands timed faults",
+          "[RearEmbClamp][Faults]") {
+    struct Kv { const char* k; const char* v; };
+    const Kv env[] = {
+        {"BTCM_REAR_SPRING_LOSS_PCT", "100,40"},
+        {"BTCM_REAR_RUST_BOND_PCT", "0,500"},
+        {"BTCM_REAR_LATCH_SLIP", "1"},
+        {"BTCM_REAR_GEAR_SEIZE", "2"},
+        {"BTCM_REAR_GEAR_SEIZE_AT_MS", "1500"},
+        {"BTCM_REAR_LATCH_SHAKE", "3"},
+    };
+    auto plan = ev1sim::RearEmbFaultPlan::Read([&](const char* name) -> const char* {
+        for (const auto& e : env)
+            if (std::strcmp(e.k, name) == 0) return e.v;
+        return nullptr;
+    });
+    CHECK(plan.Any());
+    CHECK_THAT(plan.corner[0].spring_loss, WithinAbs(1.0, 1e-12));
+    CHECK_THAT(plan.corner[1].spring_loss, WithinAbs(0.4, 1e-12));
+    CHECK(plan.corner[0].bond_effort == 0.0);
+    CHECK_THAT(plan.corner[1].bond_effort, WithinAbs(4.0, 1e-12));  // clamped at 400 %
+    CHECK(plan.corner[0].latch_slips);
+    CHECK_FALSE(plan.corner[1].latch_slips);
+
+    RearEmbClamp lr, rr;
+    plan.ApplyStanding(lr, rr);
+    CHECK_THAT(rr.FaultsSet().spring_loss, WithinAbs(0.4, 1e-12));
+    plan.Step(1.0, lr, rr);
+    CHECK_FALSE(rr.Seized());
+    plan.Step(1.5, lr, rr);
+    CHECK(rr.Seized());
+    CHECK_FALSE(lr.Seized());
+
+    auto none = ev1sim::RearEmbFaultPlan::Read([](const char*) -> const char* {
+        return nullptr;
+    });
+    CHECK_FALSE(none.Any());
 }

@@ -56,6 +56,14 @@ inline void RestoreSigint(SigintPrev prev) { sigaction(SIGINT, &prev, nullptr); 
 SimApp::SimApp(const Config& config) : m_config(config), m_abs_feedback(config.input.feedback.abs) {
     const bool headless = m_config.simulation.headless;
 
+    // Rear brake mechanism faults, read from the variables the BTCM reads.
+    m_rear_faults = ev1sim::RearEmbFaultPlan::Read(
+        [](const char* name) { return std::getenv(name); });
+    m_rear_faults.ApplyStanding(m_rear_clamp_rl, m_rear_clamp_rr);
+    if (m_rear_faults.Any()) {
+        std::cout << "[SimApp] rear brake mechanism faults injected\n";
+    }
+
     // Vehicle dynamics authority (config knob).  Validated already in
     // Config::ApplyCliOverrides; defensively normalize unknown values to
     // "local" so a typo never wedges the car.
@@ -1250,6 +1258,7 @@ void SimApp::ApplyRearEmbBrake(double time, double /*local_rear_brake*/) {
     // current (RearEmbClamp.h has the reasoning). A stale BTCM drives
     // nothing: an unlatched rear lets go, a latched one stays set. Each call
     // advances the actuator by one physics step.
+    m_rear_faults.Step(time, m_rear_clamp_rl, m_rear_clamp_rr);
     const ev1sim::BrakeDrum::Params drum;
     const double dt = m_config.simulation.step_size_s;
     const double force_rl =
