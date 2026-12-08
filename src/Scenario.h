@@ -1,6 +1,7 @@
 #pragma once
 
 #include <chrono>
+#include <cstddef>
 #include <cstdint>
 #include <fstream>
 #include <functional>
@@ -15,6 +16,24 @@
 class ExternalSimConnector;
 
 namespace ev1sim {
+
+// The PIM code a "pim_dtc_NNN_active" stats field names (NNN three digits,
+// 001..128, the range of the PIM's published active-code bitmap), or 0 when
+// `field` is not such a name.
+inline unsigned PimDtcActiveFieldCode(const std::string& field) {
+    static const std::string kPrefix = "pim_dtc_";
+    static const std::string kSuffix = "_active";
+    if (field.size() != kPrefix.size() + 3u + kSuffix.size()) return 0u;
+    if (field.compare(0, kPrefix.size(), kPrefix) != 0) return 0u;
+    if (field.compare(kPrefix.size() + 3u, kSuffix.size(), kSuffix) != 0) return 0u;
+    unsigned code = 0u;
+    for (std::size_t i = kPrefix.size(); i < kPrefix.size() + 3u; ++i) {
+        const char c = field[i];
+        if (c < '0' || c > '9') return 0u;
+        code = code * 10u + static_cast<unsigned>(c - '0');
+    }
+    return (code >= 1u && code <= 128u) ? code : 0u;
+}
 
 class PhysicalWorld;
 
