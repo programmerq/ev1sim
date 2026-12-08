@@ -2127,3 +2127,15 @@ TEST_CASE("Scenario: decel_hold drives both pedal fields, logs its target, and "
     CHECK(cmd.front_brake == 0.0);
     CHECK(cmd.rear_brake == 0.0);
 }
+
+TEST_CASE("Scenario: pim_dtc_NNN_active names a PIM code in the published range",
+          "[scenario]") {
+    REQUIRE(ev1sim::PimDtcActiveFieldCode("pim_dtc_053_active") == 53u);
+    REQUIRE(ev1sim::PimDtcActiveFieldCode("pim_dtc_027_active") == 27u);
+    REQUIRE(ev1sim::PimDtcActiveFieldCode("pim_dtc_128_active") == 128u);
+    REQUIRE(ev1sim::PimDtcActiveFieldCode("pim_dtc_000_active") == 0u);
+    REQUIRE(ev1sim::PimDtcActiveFieldCode("pim_dtc_129_active") == 0u);
+    REQUIRE(ev1sim::PimDtcActiveFieldCode("pim_dtc_27_active") == 0u);
+    REQUIRE(ev1sim::PimDtcActiveFieldCode("pim_dtc_0a7_active") == 0u);
+    REQUIRE(ev1sim::PimDtcActiveFieldCode("bpm_dtc_279_active") == 0u);
+}

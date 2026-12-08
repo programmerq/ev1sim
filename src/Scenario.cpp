@@ -622,7 +622,8 @@ void Scenario::MaybeSampleStats(double sim_time, const VehicleState& state,
         //                           contactors, discharge positive
         //   bpm_pack_voltage_v    — pack terminal voltage (BPM_PACK_VOLTAGE)
         //   bpm_pack_current_a    — pack shunt current (BPM_PACK_CURRENT)
-        //   pim_dtc_053_active    — PIM DTC 053 LOW BATTERY OUTPUT CAPABILITY
+        //   pim_dtc_NNN_active    — PIM DTC NNN active (001..128), e.g. 053
+        //                           LOW BATTERY OUTPUT CAPABILITY
         else if (f == "hv_bus_voltage_v") {
             if (bus.HasReceivedHvBusVoltageMv())
                 m_csv << static_cast<double>(bus.GetHvBusVoltageMv()) / 1000.0;
@@ -639,9 +640,9 @@ void Scenario::MaybeSampleStats(double sim_time, const VehicleState& state,
             if (bus.HasReceivedBpmPackCurrentA())
                 m_csv << bus.GetBpmPackCurrentA();
         }
-        else if (f == "pim_dtc_053_active") {
+        else if (unsigned code = PimDtcActiveFieldCode(f); code != 0u) {
             if (bus.HasReceivedPimActiveDtcBitmap())
-                m_csv << (bus.IsPimDtcActive(53u) ? 1 : 0);
+                m_csv << (bus.IsPimDtcActive(code) ? 1 : 0);
         }
         // The driver's warning: the SERVICE SOON lamp (batt-714 "the WAIT and
         // SERVICE SOON telltales are illuminated"; circuit 1885, elec-296).
