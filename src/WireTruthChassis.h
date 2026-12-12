@@ -139,6 +139,12 @@ public:
     std::optional<std::uint16_t> read_uint16(std::uint32_t wire_id) const;
     std::optional<std::uint64_t> read_uint64(std::uint32_t wire_id) const;
 
+    // How many times the producer has written float32 cell `wire_id`; nullopt
+    // under the same conditions as read_float32. A producer that writes every
+    // pass advances it every pass, so a count that stops is a producer that
+    // stopped, even when its value would not have changed.
+    std::optional<std::uint32_t> float32_write_count(std::uint32_t wire_id) const;
+
     // Sinks for apply_consumer_overlay. Leave any sink empty (default-
     // constructed std::function) to skip that type; only non-empty sinks are
     // invoked. Each sink receives (signal_id, value) — the same signal_id the
@@ -199,6 +205,12 @@ public:
     // Semantic helpers for the proof-of-life horn batch (chassis 4020/4021,
     // LHJB -> ev1sim). Resolve to the real generated WireIds in the .cpp, so
     // ev1sim never hardcodes the order-assigned numeric id.
+    // Write counts of the BTCM's front caliper pressure cells (4153/4154).
+    // The BTCM's wheel-hydraulics pass writes both every pass, so the counts
+    // advance while that pass runs and stop when the BTCM process is gone.
+    std::optional<std::uint32_t> btcm_cyl_pressure_fl_write_count() const;
+    std::optional<std::uint32_t> btcm_cyl_pressure_fr_write_count() const;
+
     std::optional<bool> horn_low_drive() const;   // HORN_DRIVE_LINE_LOW  (4020)
     std::optional<bool> horn_high_drive() const;  // HORN_DRIVE_LINE_HIGH (4021)
 

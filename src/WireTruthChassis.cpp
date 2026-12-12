@@ -489,6 +489,14 @@ std::optional<float> WireTruthChassis::read_float32(std::uint32_t wire_id) const
     return sample.value;
 }
 
+std::optional<std::uint32_t> WireTruthChassis::float32_write_count(std::uint32_t wire_id) const {
+    if (!attached()) return std::nullopt;
+    electricsim::io::WireTable::Sample<float> sample;
+    if (!impl_->table->read_float32_sample(wire_id, &sample)) return std::nullopt;
+    if (!sample.written()) return std::nullopt;
+    return sample.generation;
+}
+
 std::optional<std::uint32_t> WireTruthChassis::read_uint32(std::uint32_t wire_id) const {
     if (!attached()) return std::nullopt;
     electricsim::io::WireTable::Sample<std::uint32_t> sample;
@@ -679,6 +687,14 @@ int WireTruthChassis::apply_consumer_overlay(const ConsumerSinks& sinks) const {
         }
     }
     return count;
+}
+
+std::optional<std::uint32_t> WireTruthChassis::btcm_cyl_pressure_fl_write_count() const {
+    return float32_write_count(electricsim::topology::kWireCHASSIS_BTCM_CYL_PRESSURE_FL_K_PA);
+}
+
+std::optional<std::uint32_t> WireTruthChassis::btcm_cyl_pressure_fr_write_count() const {
+    return float32_write_count(electricsim::topology::kWireCHASSIS_BTCM_CYL_PRESSURE_FR_K_PA);
 }
 
 std::optional<bool> WireTruthChassis::horn_low_drive() const {
@@ -1231,6 +1247,9 @@ std::optional<std::uint64_t> WireTruthChassis::read_uint64(std::uint32_t) const 
 std::optional<float> WireTruthChassis::read_float32(std::uint32_t) const {
     return std::nullopt;
 }
+std::optional<std::uint32_t> WireTruthChassis::float32_write_count(std::uint32_t) const {
+    return std::nullopt;
+}
 std::optional<std::uint32_t> WireTruthChassis::read_uint32(std::uint32_t) const {
     return std::nullopt;
 }
@@ -1245,6 +1264,12 @@ bool WireTruthChassis::write_uint64(std::uint32_t, std::uint64_t) { return false
 bool WireTruthChassis::write_float32(std::uint32_t, float)     { return false; }
 bool WireTruthChassis::mirror_signal(std::uint32_t, const std::uint8_t*, std::size_t) {
     return false;
+}
+std::optional<std::uint32_t> WireTruthChassis::btcm_cyl_pressure_fl_write_count() const {
+    return std::nullopt;
+}
+std::optional<std::uint32_t> WireTruthChassis::btcm_cyl_pressure_fr_write_count() const {
+    return std::nullopt;
 }
 std::optional<bool> WireTruthChassis::horn_low_drive() const {
     return std::nullopt;

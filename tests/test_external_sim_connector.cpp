@@ -1442,6 +1442,46 @@ TEST_CASE("GetFrontWheelCylinderPressuresKpa returns injected values when fresh"
     CHECK(p.fr_kpa == 1750.0f);
 }
 
+TEST_CASE("Front cylinder pressures go stale when the BTCM stops writing them, "
+          "before the 3 s serial timeout",
+          "[ExternalSim][ABS][chassis-bus]") {
+    // The BTCM's wheel-hydraulics pass writes 4153/4154 every pass. A BTCM
+    // that dies mid-stop leaves its last pressure in the cell while its
+    // unpowered iso solenoids hand the calipers back to the master cylinder,
+    // so the plant must stop braking on that pressure long before the IPC's
+    // 3 s serial timeout calls the module gone.
+    const auto window = ExternalSimConnector::kBtcmHydraulicsFeedWindow;
+    const double window_s = std::chrono::duration<double>(window).count();
+    ExternalSimConnector c;
+    c.SetSimTime(10.0);
+    InjectBtcmResponse(c);
+    c.DebugInjectFloat(4153, 600.0f);
+    c.DebugInjectFloat(4154, 600.0f);
+    CHECK(c.GetFrontWheelCylinderPressuresKpa(std::chrono::milliseconds(3000)).fl_fresh);
+
+    // Inside the window with no new write: still current.
+    c.SetSimTime(10.0 + 0.5 * window_s);
+    InjectBtcmResponse(c);
+    auto p = c.GetFrontWheelCylinderPressuresKpa(std::chrono::milliseconds(3000));
+    CHECK(p.fl_fresh);
+    CHECK(p.fr_fresh);
+
+    // Past the window: the serial link still reads alive, but the pressure
+    // is a dead pass's last value, so the caliper takes the master path.
+    c.SetSimTime(10.0 + window_s + 0.001);
+    InjectBtcmResponse(c);
+    p = c.GetFrontWheelCylinderPressuresKpa(std::chrono::milliseconds(3000));
+    CHECK_FALSE(p.fl_fresh);
+    CHECK_FALSE(p.fr_fresh);
+
+    // A new write from a live pass makes that corner current again.
+    c.DebugInjectFloat(4153, 650.0f);
+    p = c.GetFrontWheelCylinderPressuresKpa(std::chrono::milliseconds(3000));
+    CHECK(p.fl_fresh);
+    CHECK(p.fl_kpa == 650.0f);
+    CHECK_FALSE(p.fr_fresh);
+}
+
 // ---------------------------------------------------------------------------
 // Door lock commands (no longer published by the RSA)
 // ---------------------------------------------------------------------------
