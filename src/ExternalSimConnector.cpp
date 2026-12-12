@@ -1570,6 +1570,14 @@ struct ExternalSimConnector::State {
     std::int8_t   chassis_btcm_park_latch_rr   = 0;
     std::uint64_t chassis_btcm_cyl_press_fl_ns = 0;
     std::uint64_t chassis_btcm_cyl_press_fr_ns = 0;
+    // When each cylinder-pressure cell was last WRITTEN (sim ns), and the
+    // cell's write count at that time. The pressure is the output of the
+    // BTCM's wheel-hydraulics pass, which writes it every pass whether or not
+    // it moved, so these stamps go stale the moment that pass stops running.
+    std::uint64_t chassis_btcm_cyl_press_fl_write_ns = 0;
+    std::uint64_t chassis_btcm_cyl_press_fr_write_ns = 0;
+    std::uint32_t chassis_btcm_cyl_press_fl_writes   = 0;
+    std::uint32_t chassis_btcm_cyl_press_fr_writes   = 0;
     // The PSCM steering gear (4206/4207), each flagged once first seen.
     float         pscm_rack_assist_force_n         = 0.0f;
     bool          has_pscm_rack_assist_force_n     = false;
@@ -2590,18 +2598,28 @@ ExternalSimConnector::GetFrontWheelCylinderPressuresKpa(
     std::chrono::milliseconds freshness_window) const {
     FrontWheelCylinderPressures p{};
     const auto& st = *m_state;
-    const std::uint64_t window_ns =
-        static_cast<std::uint64_t>(freshness_window.count()) * 1'000'000ULL;
     const std::uint64_t now_ns = st.now_ns();
+    const std::uint64_t feed_window_ns =
+        static_cast<std::uint64_t>(kBtcmHydraulicsFeedWindow.count()) * 1'000'000ULL;
 
-    // Cylinder pressure (4153/4154) is published on change with an epsilon
-    // gate, so liveness is the BTCM's, as GetAbsPhaseFront.
+    // The pressure is the output of the BTCM's wheel-hydraulics pass, which
+    // runs in the BTCM process and writes it every pass. It is current only
+    // while that pass keeps writing: a dead BTCM leaves its last pressure in
+    // the cell, but its iso solenoids are unpowered and normally open, so the
+    // master cylinder feeds the calipers at once (brakes-308, brakes-311).
+    // The BTCM-alive check below (the IPC's 3 s serial timeout) is when the
+    // rest of the car notices the module is gone, not when the fluid does.
     const bool btcm_alive = BtcmAlive(freshness_window);
+    const auto feed_live = [&](std::uint64_t write_ns) {
+        return write_ns != 0 && (now_ns - write_ns) < feed_window_ns;
+    };
 
     p.fl_kpa   = st.chassis_btcm_cyl_press_fl_kpa;
     p.fr_kpa   = st.chassis_btcm_cyl_press_fr_kpa;
-    p.fl_fresh = btcm_alive && (st.chassis_btcm_cyl_press_fl_ns != 0);
-    p.fr_fresh = btcm_alive && (st.chassis_btcm_cyl_press_fr_ns != 0);
+    p.fl_fresh = btcm_alive && (st.chassis_btcm_cyl_press_fl_ns != 0) &&
+                 feed_live(st.chassis_btcm_cyl_press_fl_write_ns);
+    p.fr_fresh = btcm_alive && (st.chassis_btcm_cyl_press_fr_ns != 0) &&
+                 feed_live(st.chassis_btcm_cyl_press_fr_write_ns);
     return p;
 }
 
@@ -2680,11 +2698,13 @@ void ExternalSimConnector::DebugInjectFloat(std::uint32_t signal_id, float value
         m_state->ipc_trip_distance_m     = value;
         m_state->has_ipc_trip_distance_m = true;
     } else if (signal_id == kSigChassisBtcmCylPressureFL_kPa) {
-        m_state->chassis_btcm_cyl_press_fl_kpa = value;
-        m_state->chassis_btcm_cyl_press_fl_ns  = now_ns;
+        m_state->chassis_btcm_cyl_press_fl_kpa      = value;
+        m_state->chassis_btcm_cyl_press_fl_ns       = now_ns;
+        m_state->chassis_btcm_cyl_press_fl_write_ns = now_ns;
     } else if (signal_id == kSigChassisBtcmCylPressureFR_kPa) {
-        m_state->chassis_btcm_cyl_press_fr_kpa = value;
-        m_state->chassis_btcm_cyl_press_fr_ns  = now_ns;
+        m_state->chassis_btcm_cyl_press_fr_kpa      = value;
+        m_state->chassis_btcm_cyl_press_fr_ns       = now_ns;
+        m_state->chassis_btcm_cyl_press_fr_write_ns = now_ns;
     } else if (signal_id == kSigChassisPscmRackAssistForceN) {
         m_state->pscm_rack_assist_force_n     = value;
         m_state->has_pscm_rack_assist_force_n = true;
@@ -3221,7 +3241,25 @@ void ExternalSimConnector::Tick(double sim_time_s) {
         sinks.on_float  = [this](std::uint32_t id, float v)         { DebugInjectFloat(id, v); };
         sinks.on_uint32 = [this](std::uint32_t id, std::uint32_t v) { DebugInjectU32(id, v); };
         sinks.on_uint16 = [this](std::uint32_t id, std::uint16_t v) { DebugInjectU16(id, v); };
+        const std::uint64_t press_fl_write_ns = st.chassis_btcm_cyl_press_fl_write_ns;
+        const std::uint64_t press_fr_write_ns = st.chassis_btcm_cyl_press_fr_write_ns;
         st.wire->apply_consumer_overlay(sinks);
+
+        // The overlay re-delivers every written cell on every poll, which
+        // stamped the cylinder pressures as written just now. Keep that stamp
+        // only where the BTCM really wrote the cell since the last poll.
+        {
+            const auto fl_writes = st.wire->btcm_cyl_pressure_fl_write_count();
+            if (fl_writes && *fl_writes != st.chassis_btcm_cyl_press_fl_writes)
+                st.chassis_btcm_cyl_press_fl_writes = *fl_writes;
+            else
+                st.chassis_btcm_cyl_press_fl_write_ns = press_fl_write_ns;
+            const auto fr_writes = st.wire->btcm_cyl_pressure_fr_write_count();
+            if (fr_writes && *fr_writes != st.chassis_btcm_cyl_press_fr_writes)
+                st.chassis_btcm_cyl_press_fr_writes = *fr_writes;
+            else
+                st.chassis_btcm_cyl_press_fr_write_ns = press_fr_write_ns;
+        }
 
         // 2c. ECU-bus reads (Phase 4). These cells used to arrive as ring
         //     DeltaBatches on main_transport (the main harness segment); they now live

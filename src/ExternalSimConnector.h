@@ -442,7 +442,8 @@ public:
     /// (kSigChassisBrakeMasterPressureKpa = 4074) that ev1sim itself
     /// publishes upstream.  While fresh, each front caliper brakes on it
     /// (SimApp::ApplyAbsFrontBrake, FrontCaliperBrake.h).
-    /// fresh = true when the BTCM is alive per the freshness_window.
+    /// fresh = true when the BTCM is alive per the freshness_window AND its
+    /// wheel-hydraulics pass wrote the cell within kBtcmHydraulicsFeedWindow.
     struct FrontWheelCylinderPressures {
         float fl_kpa  = 0.0f;
         float fr_kpa  = 0.0f;
@@ -451,6 +452,13 @@ public:
     };
     FrontWheelCylinderPressures GetFrontWheelCylinderPressuresKpa(
         std::chrono::milliseconds freshness_window) const;
+
+    /// How long a written cylinder pressure stays current with no new write:
+    /// the stale-after threshold the producer's contract gives the ev1sim
+    /// side for these cells (electricsim src/io/ev1_chassis_signals.hpp,
+    /// 4153/4154). The BTCM writes them every pass (about 17 ms of sim time
+    /// under the co-sim barrier), so this is many passes.
+    static constexpr std::chrono::milliseconds kBtcmHydraulicsFeedWindow{200};
 
     // ---------------------------------------------------------------------
     // Endpoint registry (static — stable across instances)
