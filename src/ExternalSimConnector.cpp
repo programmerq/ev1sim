@@ -3390,9 +3390,9 @@ void ExternalSimConnector::Tick(double sim_time_s) {
             st.pim_coast_drag_nm     = *drag;
             st.has_pim_coast_drag_nm = true;
             const auto writes = st.wire->pim_coast_drag_write_count();
-            if (!writes || *writes != st.pim_coast_drag_writes ||
-                st.pim_coast_drag_write_ns == 0) {
-                if (writes) st.pim_coast_drag_writes = *writes;
+            if (writes && (*writes != st.pim_coast_drag_writes ||
+                           st.pim_coast_drag_write_ns == 0)) {
+                st.pim_coast_drag_writes   = *writes;
                 st.pim_coast_drag_write_ns = st.now_ns();
             }
         }
