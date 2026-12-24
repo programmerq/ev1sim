@@ -68,6 +68,22 @@ inline std::optional<double> CoastDragWithoutPim(bool coast_down_on) {
     return 0.0;
 }
 
+/// Whether the PIM's published drag (`pim_drag_nm`, fresh or nullopt) owns the
+/// zero-pedal torque.  It does whenever the PIM is feeding it, whoever moves
+/// the pedal: the motor is the PIM's, and the regen it reports to the brake
+/// controller as achieved is what the brake controller takes out of the front
+/// friction (electricsim ev1/btcm/btcm_front_regen_blend.h), so a motor that
+/// left it out would brake the car less than the electronics believe.  In
+/// electronics mode the PIM's throttle command must also be fresh, so a
+/// stale-command fallback to the local pedal hands the drag back too.
+inline std::optional<double> PimCoastDrag(bool electronics_mode,
+                                          bool throttle_bus_fresh,
+                                          std::optional<float> pim_drag_nm) {
+    if (!pim_drag_nm) return std::nullopt;
+    if (electronics_mode && !throttle_bus_fresh) return std::nullopt;
+    return static_cast<double>(*pim_drag_nm);
+}
+
 /// Motor shaft speed in rad/s, signed: positive turning the car forward,
 /// negative turning it backward, whichever way the torque points.  The
 /// magnitude is the transmission's output-motorshaft speed (unclamped, unlike

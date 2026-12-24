@@ -749,9 +749,13 @@ public:
     float GetPimCruiseSetpointMps() const;
     bool  HasReceivedPimCruiseSetpointMps() const;
 
-    /// The PIM's coast-down drag (CHASSIS_PIM_COAST_DRAG_NM), Nm at the motor
-    /// shaft, >= 0, opposing rotation. nullopt until the PIM has written it.
+    /// The PIM's coast-down drag and braking regen (CHASSIS_PIM_COAST_DRAG_NM),
+    /// Nm at the motor shaft, >= 0, opposing rotation. nullopt until the PIM
+    /// has written it, and again once it has not written it for
+    /// kPimCoastDragFeedWindow: the PIM writes it every powered pass, and a
+    /// dark PIM's inverter makes no torque.
     std::optional<float> GetPimCoastDragNm() const;
+    static constexpr std::chrono::milliseconds kPimCoastDragFeedWindow{200};
 
     /// The wiper blades' position from the RHJB's wiper-motor plant
     /// (CHASSIS_WIPER_SWEEP_POSITION): percent of one full sweep cycle, 0 =

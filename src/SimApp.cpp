@@ -1309,10 +1309,10 @@ void SimApp::ApplyElectronicsThrottle(DriverCommand& cmd) {
 
 void SimApp::ApplyElectronicsCoastDrag() {
     std::optional<double> drag;
-    if (m_driver_mode == "electronics" && m_external_sim &&
-        m_throttle_bus_was_fresh) {
-        if (const auto nm = m_external_sim->GetPimCoastDragNm()) drag = *nm;
-    }
+    if (m_external_sim)
+        drag = ev1sim::PimCoastDrag(m_driver_mode == "electronics",
+                                    m_throttle_bus_was_fresh,
+                                    m_external_sim->GetPimCoastDragNm());
     const bool from_pim = drag.has_value();
     if (!from_pim)
         drag = ev1sim::CoastDragWithoutPim(m_physical->coast_down_button().on());

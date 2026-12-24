@@ -1400,6 +1400,11 @@ struct ExternalSimConnector::State {
     // PIM coast-down drag (CHASSIS_PIM_COAST_DRAG_NM), Nm at the shaft.
     float         pim_coast_drag_nm               = 0.0f;
     bool          has_pim_coast_drag_nm           = false;
+    // When the PIM last WROTE the cell (sim ns) and its write count then.
+    // The PIM writes it every powered pass, so the stamp goes stale when the
+    // PIM goes dark and the cell keeps its last value.
+    std::uint64_t pim_coast_drag_write_ns         = 0;
+    std::uint32_t pim_coast_drag_writes           = 0;
     // BTCM front modulator motors, from their restore and release leads:
     // +1 restore, -1 release, 0 neither.
     float         btcm_front_motor_fl             = 0.0f;
@@ -2354,8 +2359,13 @@ void ExternalSimConnector::SetSdmConnectorUnplugged(bool unplugged) {
 }
 
 std::optional<float> ExternalSimConnector::GetPimCoastDragNm() const {
-    if (!m_state->has_pim_coast_drag_nm) return std::nullopt;
-    return m_state->pim_coast_drag_nm;
+    const auto& st = *m_state;
+    if (!st.has_pim_coast_drag_nm || st.pim_coast_drag_write_ns == 0)
+        return std::nullopt;
+    const std::uint64_t window_ns =
+        static_cast<std::uint64_t>(kPimCoastDragFeedWindow.count()) * 1'000'000ULL;
+    if (st.now_ns() - st.pim_coast_drag_write_ns >= window_ns) return std::nullopt;
+    return st.pim_coast_drag_nm;
 }
 
 std::optional<std::uint8_t> ExternalSimConnector::GetWiperSweepPositionPct() const {
@@ -2713,8 +2723,9 @@ void ExternalSimConnector::DebugInjectFloat(std::uint32_t signal_id, float value
 }
 
 void ExternalSimConnector::DebugInjectPimCoastDragNm(float drag_nm) {
-    m_state->pim_coast_drag_nm     = drag_nm;
-    m_state->has_pim_coast_drag_nm = true;
+    m_state->pim_coast_drag_nm       = drag_nm;
+    m_state->has_pim_coast_drag_nm   = true;
+    m_state->pim_coast_drag_write_ns = m_state->now_ns();
 }
 
 void ExternalSimConnector::DebugInjectBtcmMotorLeads(BrakeMotor motor, float drive,
@@ -3378,6 +3389,12 @@ void ExternalSimConnector::Tick(double sim_time_s) {
         if (auto drag = st.wire->pim_coast_drag_nm()) {
             st.pim_coast_drag_nm     = *drag;
             st.has_pim_coast_drag_nm = true;
+            const auto writes = st.wire->pim_coast_drag_write_count();
+            if (!writes || *writes != st.pim_coast_drag_writes ||
+                st.pim_coast_drag_write_ns == 0) {
+                if (writes) st.pim_coast_drag_writes = *writes;
+                st.pim_coast_drag_write_ns = st.now_ns();
+            }
         }
 
         // BTCM brake motor leads; GetAbsPhaseFront reads the front ones with

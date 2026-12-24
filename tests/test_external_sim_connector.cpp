@@ -2136,3 +2136,28 @@ TEST_CASE("PSCM steering gear: 4206/4207 reach the rack's getters",
     REQUIRE(c.GetPscmSteeringLinkageIntact().has_value());
     CHECK_FALSE(*c.GetPscmSteeringLinkageIntact());
 }
+
+TEST_CASE("PIM coast drag goes stale when the PIM stops writing it",
+          "[ExternalSim][chassis-bus]") {
+    // The PIM writes CHASSIS_PIM_COAST_DRAG_NM every powered pass. A dark PIM
+    // leaves its last drag (often a braking regen) in the cell, and its
+    // inverter makes no torque, so the motor must stop applying it.
+    const double window_s = std::chrono::duration<double>(
+        ExternalSimConnector::kPimCoastDragFeedWindow).count();
+    ExternalSimConnector c;
+    CHECK_FALSE(c.GetPimCoastDragNm().has_value());
+    c.SetSimTime(10.0);
+    c.DebugInjectPimCoastDragNm(12.0f);
+    REQUIRE(c.GetPimCoastDragNm().has_value());
+    CHECK(*c.GetPimCoastDragNm() == 12.0f);
+
+    c.SetSimTime(10.0 + 0.5 * window_s);
+    CHECK(c.GetPimCoastDragNm().has_value());
+
+    c.SetSimTime(10.0 + window_s + 0.001);
+    CHECK_FALSE(c.GetPimCoastDragNm().has_value());
+
+    c.DebugInjectPimCoastDragNm(8.0f);
+    REQUIRE(c.GetPimCoastDragNm().has_value());
+    CHECK(*c.GetPimCoastDragNm() == 8.0f);
+}
