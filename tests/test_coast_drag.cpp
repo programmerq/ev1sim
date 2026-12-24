@@ -122,3 +122,16 @@ TEST_CASE("Coast drag: with no PIM, the coast map applies only with coast down o
     CHECK(std::abs(button_off.motor_torque_nm) < 1e-9);
     CHECK(button_on.speed_loss_mps > button_off.speed_loss_mps);
 }
+
+TEST_CASE("Coast drag: the PIM's drag owns the motor whenever the PIM feeds it",
+          "[plant][coast]") {
+    // Local mode: the scenario moves the pedal, but the motor is the PIM's.
+    REQUIRE(ev1sim::PimCoastDrag(false, false, 12.0f).has_value());
+    CHECK(*ev1sim::PimCoastDrag(false, false, 12.0f) == 12.0);
+    // Electronics mode needs the PIM's throttle command fresh as well.
+    REQUIRE(ev1sim::PimCoastDrag(true, true, 12.0f).has_value());
+    CHECK_FALSE(ev1sim::PimCoastDrag(true, false, 12.0f).has_value());
+    // A PIM that has stopped feeding the drag owns nothing in either mode.
+    CHECK_FALSE(ev1sim::PimCoastDrag(false, false, std::nullopt).has_value());
+    CHECK_FALSE(ev1sim::PimCoastDrag(true, true, std::nullopt).has_value());
+}

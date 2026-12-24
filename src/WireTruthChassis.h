@@ -210,6 +210,10 @@ public:
     // advance while that pass runs and stop when the BTCM process is gone.
     std::optional<std::uint32_t> btcm_cyl_pressure_fl_write_count() const;
     std::optional<std::uint32_t> btcm_cyl_pressure_fr_write_count() const;
+    // Write count of the PIM's coast-drag cell (CHASSIS_PIM_COAST_DRAG_NM).
+    // The PIM writes it every powered pass, so the count stops when the PIM
+    // is dark or its process is gone.
+    std::optional<std::uint32_t> pim_coast_drag_write_count() const;
 
     std::optional<bool> horn_low_drive() const;   // HORN_DRIVE_LINE_LOW  (4020)
     std::optional<bool> horn_high_drive() const;  // HORN_DRIVE_LINE_HIGH (4021)

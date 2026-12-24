@@ -697,6 +697,10 @@ std::optional<std::uint32_t> WireTruthChassis::btcm_cyl_pressure_fr_write_count(
     return float32_write_count(electricsim::topology::kWireCHASSIS_BTCM_CYL_PRESSURE_FR_K_PA);
 }
 
+std::optional<std::uint32_t> WireTruthChassis::pim_coast_drag_write_count() const {
+    return float32_write_count(electricsim::topology::kWireCHASSIS_PIM_COAST_DRAG_NM);
+}
+
 std::optional<bool> WireTruthChassis::horn_low_drive() const {
     return read_bit(ReadOnlyWireId(electricsim::topology::kWireHORN_DRIVE_LINE_LOW));
 }
@@ -1266,6 +1270,9 @@ bool WireTruthChassis::mirror_signal(std::uint32_t, const std::uint8_t*, std::si
     return false;
 }
 std::optional<std::uint32_t> WireTruthChassis::btcm_cyl_pressure_fl_write_count() const {
+    return std::nullopt;
+}
+std::optional<std::uint32_t> WireTruthChassis::pim_coast_drag_write_count() const {
     return std::nullopt;
 }
 std::optional<std::uint32_t> WireTruthChassis::btcm_cyl_pressure_fr_write_count() const {
