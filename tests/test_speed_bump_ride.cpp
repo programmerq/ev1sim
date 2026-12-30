@@ -45,7 +45,8 @@ TEST_CASE("Speed bump: the body's vertical acceleration answers it, and only it"
     vehicle::SetDataPath(EV1SIM_VEHICLE_DATA_DIR);
 
     auto ev1 = ev1sim::BuildEV1Vehicle(ChCoordsys<>(ChVector3d(0, 0, 0.5), QUNIT),
-                                       kStep, kSpeed);
+                                       kStep);
+    ev1sim::StartRolling(*ev1, kSpeed);
     RigidTerrain terrain(ev1->GetSystem());
     auto mat = chrono_types::make_shared<ChContactMaterialSMC>();
     mat->SetFriction(0.9f);

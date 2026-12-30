@@ -562,8 +562,8 @@ within 0.0004 of its 100 ms mean.  `tests/test_launch_slip.cpp`
 
 | Parameter | Current | EV1 manual | Status |
 |---|---|---|---|
-| Front brake | `BrakeSimple`, 1120 N·m per wheel | disc, 245 mm diameter, 11.0 mm new thickness, 45.03 mm caliper bore (brakes p. 28-29) | ⚠️ torque not printed |
-| Rear brake | `BrakeSimple`, 513 N·m per wheel, driven by the EMB drum model | electric drum, 225.0 mm inside diameter (brakes p. 28) | ⚠️ torque from the drum model, not printed |
+| Front brake | `BrakeShafts`, 1120 N·m per wheel | disc, 245 mm diameter, 11.0 mm new thickness, 45.03 mm caliper bore (brakes p. 28-29) | ⚠️ torque not printed |
+| Rear brake | `BrakeShafts`, 513 N·m per wheel, driven by the EMB drum model | electric drum, 225.0 mm inside diameter (brakes p. 28) | ⚠️ torque from the drum model, not printed |
 
 Full pedal gives 3266 N·m total, ≈ 11,200 N at the tyre, ≈ 0.85 g on the
 1350 kg car: friction-limited at full brake, with a usable gradient at partial

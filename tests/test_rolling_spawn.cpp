@@ -6,12 +6,12 @@
 // its test speed instead of spending ~15 s of sim time accelerating there.
 // That is only honest if the plant really starts at speed: chassis moving AND
 // every wheel already spinning to match, so the first second is a coast, not a
-// skid (wheels at rest under a moving car) or a launch (car at rest).  Chrono's
-// WheeledVehicle::Initialize(pose, fwd_vel) is meant to set both; this pins
-// that it does for the EV1 build, through the same builder the app uses.
+// skid (wheels at rest under a moving car) or a launch (car at rest).
 //
-// The car is dropped from the usual 0.5 m spawn height, so the first ~0.5 s
-// includes the landing; the checks are taken after it settles.
+// The app settles the car on its tyres first (SettleAtRest) and then sets it
+// rolling (StartRolling), and the second case checks why: on a road that is
+// ice under one side and asphalt under the other, a car dropped at speed yaws
+// off its line from the landing alone.
 
 #include <catch2/catch_test_macros.hpp>
 
@@ -24,6 +24,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <utility>
 
 using namespace chrono;
 using namespace chrono::vehicle;
@@ -44,7 +45,8 @@ TEST_CASE("Rolling spawn: the car starts at speed with its wheels already turnin
     vehicle::SetDataPath(EV1SIM_VEHICLE_DATA_DIR);
 
     auto ev1 = ev1sim::BuildEV1Vehicle(ChCoordsys<>(ChVector3d(0, 0, 0.5), QUNIT),
-                                       kStep, kSpawnSpeed);
+                                       kStep);
+    ev1sim::StartRolling(*ev1, kSpawnSpeed);
 
     // Every wheel is spun up at creation, before the first step.
     for (int a = 0; a < 2; ++a)
@@ -93,4 +95,51 @@ TEST_CASE("Rolling spawn: the car starts at speed with its wheels already turnin
     // pitching from the drop, which says nothing about skidding.
     CHECK(ev1->GetChassis()->GetPos().x() > 0.9 * kSpawnSpeed * kEnd);
     CHECK(max_slip < 0.02);
+}
+
+namespace {
+
+// Coast 2 s at 17.7 m/s along the seam between asphalt (left, mu 0.9) and
+// ice (right, mu 0.08), hands off the wheel.  Returns the largest heading
+// change on the way, in degrees.
+double CoastOnSeam(bool settle_first) {
+    SetChronoDataPath(CHRONO_DATA_DIR);
+    vehicle::SetDataPath(EV1SIM_VEHICLE_DATA_DIR);
+    auto ev1 = ev1sim::BuildEV1Vehicle(ChCoordsys<>(ChVector3d(0, 0, 0.5), QUNIT), kStep);
+
+    RigidTerrain terrain(ev1->GetSystem());
+    for (const auto& [mu, y] : {std::pair{0.9f, 25.0}, std::pair{0.08f, -25.0}}) {
+        auto mat = chrono_types::make_shared<ChContactMaterialSMC>();
+        mat->SetFriction(mu);
+        mat->SetRestitution(0.01f);
+        terrain.AddPatch(mat, ChCoordsys<>(ChVector3d(50, y, 0), QUNIT), 200.0, 50.0);
+    }
+    terrain.Initialize();
+
+    if (settle_first) REQUIRE(ev1sim::SettleAtRest(*ev1, terrain, kStep) > 0.0);
+    ev1sim::StartRolling(*ev1, 17.7);
+
+    double max_yaw = 0.0;
+    const DriverInputs in{};
+    while (ev1->GetSystem()->GetChTime() < 2.0) {
+        const double t = ev1->GetSystem()->GetChTime();
+        terrain.Synchronize(t);
+        ev1->Synchronize(t, in, terrain);
+        terrain.Advance(kStep);
+        ev1->Advance(kStep);
+        max_yaw = std::max(max_yaw, std::abs(ev1->GetRot().GetCardanAnglesZYX().x()));
+    }
+    return max_yaw * CH_RAD_TO_DEG;
+}
+
+}  // namespace
+
+TEST_CASE("Rolling spawn: settled first, the car runs straight on a split surface",
+          "[plant][spawn]") {
+    const double settled = CoastOnSeam(true);
+    const double dropped = CoastOnSeam(false);
+    INFO("largest heading change: settled first " << settled << " deg, dropped "
+         << dropped << " deg");
+    CHECK(settled < 0.5);
+    CHECK(dropped > 1.5);
 }

@@ -41,7 +41,7 @@ public:
     /// Override rear-axle (axle 1) brake torque per wheel after Synchronize().
     /// Used by BTCM EMB integration: SimApp converts rear motor commands into
     /// per-wheel torques via the BrakeDrum self-energizing model and passes
-    /// them in as ratios of the BrakeSimple max torque.
+    /// them in as ratios of the rear brake's Maximum Torque.
     ///   brake_rl, brake_rr — brake ratio [0..1] for left/right rear wheels.
     void ApplyRearBrakePerWheel(double time, double brake_rl, double brake_rr);
 

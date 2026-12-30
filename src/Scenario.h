@@ -162,7 +162,7 @@ struct ScenarioEvent {
 //   ipc_brake_telltale, ipc_antilock_telltale, ipc_air_bag_telltale,
 //   ipc_service_now_telltale, ipc_reduced_perf_telltale,
 //   ipc_check_messages_telltale, applied_steering, charge_coupler_present,
-//   decel_target_mps2
+//   decel_target_mps2, prnd_position (0 = P, 1 = R, 2 = N, 3 = D)
 struct ScenarioStats {
     std::string              output_csv;
     std::vector<std::string> fields;

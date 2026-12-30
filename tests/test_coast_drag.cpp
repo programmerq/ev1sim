@@ -35,7 +35,8 @@ CoastRun Coast(std::optional<double> pim_drag_nm) {
     SetChronoDataPath(CHRONO_DATA_DIR);
     vehicle::SetDataPath(EV1SIM_VEHICLE_DATA_DIR);
     auto ev1 = ev1sim::BuildEV1Vehicle(ChCoordsys<>(ChVector3d(0, 0, 0.5), QUNIT),
-                                       kStep, kSpawnSpeed);
+                                       kStep);
+    ev1sim::StartRolling(*ev1, kSpawnSpeed);
     auto* motor = ev1sim::DriveMotor(*ev1);
     REQUIRE(motor != nullptr);
 

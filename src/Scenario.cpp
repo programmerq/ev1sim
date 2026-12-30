@@ -798,6 +798,12 @@ void Scenario::MaybeSampleStats(double sim_time, const VehicleState& state,
         // transmission shift interlock) saying no.
         else if (f == "rsa_shift_blocked")
             m_csv << (bus.GetRsaShiftBlocked() ? 1 : 0);
+        // Where the PRND lever stands: 0 = P, 1 = R, 2 = N, 3 = D.  The
+        // shift interlock's solenoid holds the lever itself in P, so a refused
+        // shift shows here and nowhere on the RSA's side, which only ever sees
+        // the lever's own switches (rsa_shift_blocked above).
+        else if (f == "prnd_position")
+            m_csv << static_cast<int>(physical.prnd_selector().position());
         // PARKING BRAKE telltale (4135, IPC ← BTCM park_brake_ind).
         // @source:manual brakes-314: "The PARKING BRAKE light will illuminate
         // when the park brake is applied."  This is the driver-facing witness

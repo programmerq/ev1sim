@@ -124,7 +124,7 @@ TEST_CASE("Ride: each axle's wheel rate, ride frequency and damping are its file
     const double i_pitch = body.at("Moments of Inertia")[1].get<double>();
     const double x_com = body.at("Centroidal Frame").at("Location")[0].get<double>();
 
-    auto ev1 = ev1sim::BuildEV1Vehicle(ChCoordsys<>(ChVector3d(0, 0, 0.40), QUNIT), kStep, 0.0);
+    auto ev1 = ev1sim::BuildEV1Vehicle(ChCoordsys<>(ChVector3d(0, 0, 0.40), QUNIT), kStep);
     RigidTerrain terrain(ev1->GetSystem());
     auto mat = chrono_types::make_shared<ChContactMaterialSMC>();
     mat->SetFriction(0.0f);  // slick pads: tyre grip would carry part of each load sideways

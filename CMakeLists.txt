@@ -626,6 +626,7 @@ if(BUILD_TESTS)
             tests/test_ride_frequency.cpp
             tests/test_coast_drag.cpp
             tests/test_park_pawl.cpp
+            tests/test_brake_hold.cpp
             tests/test_speed_bump_ride.cpp
             src/SpeedBump.cpp
             src/EV1Vehicle.cpp

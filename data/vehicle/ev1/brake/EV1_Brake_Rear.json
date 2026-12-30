@@ -1,7 +1,7 @@
 {
   "Name":                       "EV1 Rear Brake (drum)",
   "Type":                       "Brake",
-  "Template":                   "BrakeSimple",
+  "Template":                   "BrakeShafts",
 
   "//":                         "Round 4 brake bias — rear drum carries ~30% of total braking.",
   "//1":                        "Maximum Torque equals the rear electromechanical drum's peak at speed",
@@ -10,5 +10,7 @@
   "//4":                        "  radius is the manual's 225.0 mm drum ID (brakes-28).",
   "//5":                        "Front pair 2×1120 = 2240 N·m, rear pair 2×513 = 1026 N·m.",
   "//6":                        "MUST stay in sync with SimApp::kRearBrakeMaxTorqueNm (torque→ratio convert).",
+  "//s":                        "@design The caliper side of the friction pair; it turns with the suspension upright, so its inertia only has to be small next to the wheel's.",
+  "Shaft Inertia":              0.05,
   "Maximum Torque":             513
 }

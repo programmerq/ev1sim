@@ -16,13 +16,13 @@ regression guard that runs in the normal unit-test suite:
 ## Brake bias — front disc / rear drum
 
 The EV1 runs a **245 mm front disc and a 225 mm (inside diameter) rear drum**
-(brakes manual, printed page 28), each axle with its own `BrakeSimple` file.
+(brakes manual, printed page 28), each axle with its own `BrakeShafts` file.
 The torques are estimates; no manual page prints one:
 
 | File | Wheel | Pair | Share |
 |------|------:|-----:|------:|
-| [`EV1_BrakeSimple_Front.json`](../data/vehicle/ev1/brake/EV1_BrakeSimple_Front.json) | **1120 N·m** | 2240 | 69 % |
-| [`EV1_BrakeSimple_Rear.json`](../data/vehicle/ev1/brake/EV1_BrakeSimple_Rear.json)  | **513 N·m**  | 1026 | 31 % |
+| [`EV1_Brake_Front.json`](../data/vehicle/ev1/brake/EV1_Brake_Front.json) | **1120 N·m** | 2240 | 69 % |
+| [`EV1_Brake_Rear.json`](../data/vehicle/ev1/brake/EV1_Brake_Rear.json)  | **513 N·m**  | 1026 | 31 % |
 | **Total** | | **3266 N·m** | 100 % |
 
 ### Why front-biased

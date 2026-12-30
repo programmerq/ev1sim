@@ -33,17 +33,17 @@ static json ReadJson(const std::string& relative_path) {
     return json::parse(f);
 }
 
-static constexpr const char* kFront = "data/vehicle/ev1/brake/EV1_BrakeSimple_Front.json";
-static constexpr const char* kRear  = "data/vehicle/ev1/brake/EV1_BrakeSimple_Rear.json";
+static constexpr const char* kFront = "data/vehicle/ev1/brake/EV1_Brake_Front.json";
+static constexpr const char* kRear  = "data/vehicle/ev1/brake/EV1_Brake_Rear.json";
 static constexpr const char* kVeh   = "data/vehicle/ev1/vehicle/EV1_Vehicle.json";
 
-TEST_CASE("Brake bias: front/rear JSONs use the BrakeSimple brake template", "[Brake][Bias]") {
+TEST_CASE("Brake bias: front/rear JSONs use a brake template that can hold a stopped wheel", "[Brake][Bias]") {
     auto front = ReadJson(kFront);
     auto rear  = ReadJson(kRear);
     CHECK(front.at("Type")     == "Brake");
     CHECK(rear.at("Type")      == "Brake");
-    CHECK(front.at("Template") == "BrakeSimple");
-    CHECK(rear.at("Template")  == "BrakeSimple");
+    CHECK(front.at("Template") == "BrakeShafts");
+    CHECK(rear.at("Template")  == "BrakeShafts");
 }
 
 TEST_CASE("Brake bias: both axles brake and the split is front-biased", "[Brake][Bias]") {
