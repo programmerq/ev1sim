@@ -3,10 +3,10 @@
 // Checks ev1sim::SettleAtRest, which VehicleWorld runs on every at-rest spawn:
 // the car built at the app's 0.5 m spawn height comes back settled with the
 // clock at 0, and over the next 3 s with no driver input the chassis stays
-// still and the motor shaft never turns more than a fraction of a sensor pulse
-// either way.  The control case runs the same car without the settle and
-// checks it does rock, so the test can tell the two apart.  Runs with the
-// plant tests on every build.
+// still, the motor shaft never turns more than a fraction of a sensor pulse
+// either way, and no tyre is left gripping hard sideways.  The control case
+// runs the same car without the settle and checks it does rock, so the test
+// can tell the two apart.  Runs with the plant tests on every build.
 
 #include <catch2/catch_test_macros.hpp>
 
@@ -96,6 +96,16 @@ TEST_CASE("Spawn settle: a car created at rest is still when the clock starts",
     const Watch w = Coast(*ev1, *terrain);
     INFO("max |speed| " << w.max_speed << " m/s, shaft reversals " << w.reversals);
     CHECK(w.max_speed < 0.01);
+
+    // Its tyres hold little sideways wind-up from the drop.  Chrono's tyre
+    // model never takes the ground's grip below 0.1, so about a tenth of each
+    // wheel's load can stay; a drop on grippy ground leaves two thirds.
+    for (int axle : {0, 1})
+        for (auto side : {LEFT, RIGHT}) {
+            const auto f = ev1->GetTire(axle, side)->ReportTireForce(terrain.get()).force;
+            INFO("axle " << axle << " side " << side << ": lateral " << f.y() << " N on " << f.z() << " N");
+            CHECK(std::abs(f.y()) < 0.2 * f.z());
+        }
     CHECK(w.reversals == 0);
 }
 

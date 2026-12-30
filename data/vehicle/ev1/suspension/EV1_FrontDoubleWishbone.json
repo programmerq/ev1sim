@@ -14,22 +14,23 @@
     "  rods.' Chrono's DoubleWishbone is that layout.",
     "",
     "HARDPOINTS - from the ev1 repo's suspension baseline, programmerq/ev1 commit",
-    "  a6ab7146d91dcdf4536ec2abfc72f979deb1c7d6 (PR #144),",
+    "  ea37dc29297331673e7bd5ca863848b3f465c11f (PR #339 and #340),",
     "  geometry/suspension/ev1_suspension_hardpoints.csv. The table under",
     "  '//hardpoints_ev1_mm' copies each front point with its tier and source, in the",
     "  body repair manual's datum frame (X rearward, Y to the car's right, Z up).",
-    "  Only the damper top is a printed coordinate (body repair manual p.155). Every",
-    "  arm, ball-joint, tie-rod and yoke point is the baseline's ESTIMATE, sized to",
-    "  the printed envelope and the p.251 figure. None of them is measured. The",
-    "  lower arm pivots sit on the cradle, whose own body mounts are under question",
-    "  in the ev1 repo, so treat them as the least certain points here.",
+    "  None of these points is printed. The damper top is the centre of the three",
+    "  printed tower-cap holes (body repair manual p.155). The lower ball joint, tie",
+    "  rod end and yoke bolt are measured in plan off underside photos (about 5 mm),",
+    "  the lower arm's pivots are read on the bare cradle and its printed bosses, and",
+    "  the upper arm's pivots and ball joint are estimates. Heights are the weakest",
+    "  numbers: 10 to 15 mm.",
     "",
     "FRAME MAP - inferred, not fitted, and kept in '//frame' only. Chrono wants X",
     "  forward, Y left, Z up, origin at the vehicle file's 'Suspension Location'.",
-    "  The map anchors the baseline's front wheel centre (1686, 735, 420.9) on the",
+    "  The map anchors the baseline's front wheel centre (1696, 735, 420.9) on the",
     "  spindle position the sedan-template file used, (0, 0.735, -0.08), so the",
     "  car's ride height in the chassis frame does not move:",
-    "  x = -(X - 1686)/1000, y = Y/1000, z = -0.08 + (Z - 420.9)/1000.",
+    "  x = -(X - 1696)/1000, y = Y/1000, z = -0.08 + (Z - 420.9)/1000.",
     "  '//coordinates' says which table point each Chrono coordinate is.",
     "",
     "COIL-OVER YOKE. The coil-over runs from the damper top down to a fork-shaped",
@@ -52,22 +53,22 @@
   "//track_mm":                 1470,
 
   "//frame": {
-    "ev1_front_wheel_centre_mm": [1686.0, 735.0, 420.9],
+    "ev1_front_wheel_centre_mm": [1696.0, 735.0, 420.9],
     "chrono_spindle_m":          [0.0, 0.735, -0.08],
-    "//": "fr_wheel_centre in the baseline is inferred: X = mean of the damper-top and rear-spring-seat anchors, Y = half printed front track, Z = derived ground + tyre loaded radius"
+    "//": "fr_wheel_centre in the baseline: X measured on 37 underside photos held on 14 printed body holes, within 5 mm, Y = half printed front track, Z = derived ground + tyre loaded radius"
   },
 
   "//hardpoints_ev1_mm": {
-    "upper_ball_joint": {"xyz": [1697.8, 602.8, 780.9], "tier": "estimated", "source": "baseline: 500 mm above the lower ball joint (tall knuckle, figure PSMGCH66740AA); X and Y from printed caster 2.5 deg and an estimated 11 deg KPI"},
-    "lower_ball_joint": {"xyz": [1676.0, 700.0, 280.9], "tier": "estimated", "source": "baseline: inside the 14 in rim, 140 mm below the wheel centre, 10 mm ahead for trail"},
+    "upper_ball_joint": {"xyz": [1719.8, 596.8, 780.9], "tier": "estimated", "source": "baseline: 500 mm above the lower ball joint (tall knuckle, figure PSMGCH66740AA); X and Y from printed caster 2.5 deg and an estimated 11 deg KPI"},
+    "lower_ball_joint": {"xyz": [1698.0, 694.0, 280.9], "tier": "estimated", "source": "baseline: X and Y photo-measured at the ball stud's nut under both arms, raised to curb height; Z 140 mm below the wheel centre, estimated"},
     "uca_pivot_fwd":    {"xyz": [1576.0, 430.0, 750.9], "tier": "estimated", "source": "baseline: upper arm bolts to the body (chassis p.246); legs straddle the coil-over"},
     "uca_pivot_rr":     {"xyz": [1816.0, 430.0, 760.9], "tier": "estimated", "source": "baseline: as uca_pivot_fwd, slight rise rearward for anti-dive"},
-    "lca_pivot_fwd":    {"xyz": [1646.0, 330.0, 300.0], "tier": "estimated", "source": "baseline: on the cradle (camber cam)"},
-    "lca_pivot_rr":     {"xyz": [1936.0, 330.0, 305.0], "tier": "estimated", "source": "baseline: on the cradle (caster cam), 63 mm ahead of the printed rear cradle mount X=1999"},
-    "tie_rod_inner":    {"xyz": [1821.0, 344.7, 369.0], "tier": "estimated", "source": "baseline: computed for zero bump steer from the estimated arms"},
-    "tie_rod_outer":    {"xyz": [1821.0, 640.0, 360.9], "tier": "estimated", "source": "baseline: rearward steering arm (rack behind the axle on the cradle)"},
-    "damper_top":       {"xyz": [1709.0, 438.0, 891.0], "tier": "printed",   "source": "body repair manual p.155, redux datum-b155-06; tower-to-tower span 875 mm body p.160 dim-b160-05"},
-    "yoke_to_lca_bolt": {"xyz": [1699.0, 637.1, 294.1], "tier": "estimated", "source": "baseline: yoke bolts to the top of the lower arm about 83% of the way out, under the damper top (chassis p.228)"}
+    "lca_pivot_fwd":    {"xyz": [1696.0, 334.5, 341.0], "tier": "estimated", "source": "baseline: middle of the bushing eye cast on the cradle, read on the bare casting in two workshop photos"},
+    "lca_pivot_rr":     {"xyz": [1998.1, 345.0, 355.5], "tier": "estimated", "source": "baseline: cam bolt through the cradle's rear bushing boss; X and Y from the printed boss spacing, body p.159"},
+    "tie_rod_inner":    {"xyz": [1818.0, 357.9, 430.0], "tier": "estimated", "source": "baseline: computed for zero bump steer from the arms' points"},
+    "tie_rod_outer":    {"xyz": [1818.0, 690.0, 390.9], "tier": "estimated", "source": "baseline: photo-measured at both ball housings, raised to curb height and turned back straight"},
+    "damper_top":       {"xyz": [1709.0, 489.3, 899.7], "tier": "derived", "source": "baseline: centre of the circle through the three printed tower-cap holes, body repair manual p.155, redux datum-b155-06/-07/-08"},
+    "yoke_to_lca_bolt": {"xyz": [1707.5, 581.0, 305.0], "tier": "estimated", "source": "baseline: photo-measured at the middle of the bolt under both arms, raised to curb height"}
   },
 
   "//coordinates": {
@@ -102,7 +103,7 @@
   {
     "//":                       "COM at the centroid of the two ball joints and the spindle. Mass and inertia from the sedan-template file.",
     "Mass":                     1.2,
-    "COM":                      [-0.0006, 0.6793, -0.0067],
+    "COM":                      [-0.0086, 0.6753, -0.0067],
     "Moments of Inertia":       [0.010, 0.010, 0.002],
     "Products of Inertia":      [0, 0, 0],
     "Radius":                   0.025
@@ -112,50 +113,50 @@
   {
     "//":                       "COM at the centroid of the arm's three points. Mass and inertia from the sedan-template file.",
     "Mass":                     0.9,
-    "COM":                      [-0.0106, 0.4876, 0.2633],
+    "COM":                      [-0.0079, 0.4856, 0.2633],
     "Moments of Inertia":       [0.005, 0.002, 0.006],
     "Products of Inertia":      [0, 0, 0],
     "Radius":                   0.02,
-    "Location Chassis Front":   [0.1100, 0.4300, 0.2500],
-    "Location Chassis Back":    [-0.1300, 0.4300, 0.2600],
-    "Location Upright":         [-0.0118, 0.6028, 0.2800]
+    "Location Chassis Front":   [0.1200, 0.4300, 0.2500],
+    "Location Chassis Back":    [-0.1200, 0.4300, 0.2600],
+    "Location Upright":         [-0.0238, 0.5968, 0.2800]
   },
 
   "Lower Control Arm":
   {
     "//":                       "COM at the centroid of the arm's three points. Mass and inertia from the sedan-template file.",
     "Mass":                     1.4,
-    "COM":                      [-0.0667, 0.4533, -0.2056],
+    "COM":                      [-0.1014, 0.4578, -0.1751],
     "Moments of Inertia":       [0.012, 0.016, 0.028],
     "Products of Inertia":      [0, 0, 0],
     "Radius":                   0.03,
-    "Location Chassis Front":   [0.0400, 0.3300, -0.2009],
-    "Location Chassis Back":    [-0.2500, 0.3300, -0.1959],
-    "Location Upright":         [0.0100, 0.7000, -0.2200]
+    "Location Chassis Front":   [0.0000, 0.3345, -0.1599],
+    "Location Chassis Back":    [-0.3021, 0.3450, -0.1454],
+    "Location Upright":         [-0.0020, 0.6940, -0.2200]
   },
 
   "Tierod":
   {
-    "Location Chassis":         [-0.1350, 0.3447, -0.1319],
-    "Location Upright":         [-0.1350, 0.6400, -0.1400]
+    "Location Chassis":         [-0.1220, 0.3579, -0.0709],
+    "Location Upright":         [-0.1220, 0.6900, -0.1100]
   },
 
   "Spring":
   {
-    "//rate":                   "37826 N/m: the baseline's spring_rate_front estimate (1.35 Hz ride target on its corner mass, through its 0.786 motion ratio). Not printed.",
+    "//rate":                   "51827 N/m: the baseline's spring_rate_front estimate (1.35 Hz ride target on its corner mass, through its 0.672 motion ratio). Not printed.",
     "//free_length":            "Derived: installed length (damper top to yoke bolt) plus the static spring force over the rate. Static force = the chassis body's share of the front axle load per side (EV1_Chassis.json mass and COM, EV1_Vehicle.json axle positions) over this geometry's motion ratio at the tyre; the test recomputes it.",
-    "Location Chassis":         [-0.0230, 0.4380, 0.3901],
-    "Location Arm":             [-0.0130, 0.6371, -0.2068],
-    "Free Length":              0.7418,
-    "Spring Coefficient":       37826.0
+    "Location Chassis":         [-0.0130, 0.4893, 0.3988],
+    "Location Arm":             [-0.0115, 0.5810, -0.1959],
+    "Free Length":              0.7000,
+    "Spring Coefficient":       51827.0
   },
 
   "Shock":
   {
     "//":                       "Derived for a 0.30 ride damping ratio at the wheel: 2 x 0.30 x sqrt(wheel rate x sprung corner mass), over the motion ratio squared. Not printed.",
-    "Location Chassis":         [-0.0230, 0.4380, 0.3901],
-    "Location Arm":             [-0.0130, 0.6371, -0.2068],
-    "Damping Coefficient":      2770.0
+    "Location Chassis":         [-0.0130, 0.4893, 0.3988],
+    "Location Arm":             [-0.0115, 0.5810, -0.1959],
+    "Damping Coefficient":      3880.0
   },
 
   "Axle":
