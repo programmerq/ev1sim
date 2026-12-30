@@ -688,9 +688,8 @@ circle), but that key is metadata for drivers and path followers, not
 kinematics.  The rack's 0.3 m × 10° travel through the
 suspension's steering arms gives more at full lock: in a standalone Chrono
 9.0.1 run the road wheels reach about 27° inside / 28.5° outside on the
-baseline front geometry.  GM's web site gave a 32.5 ft (9.9 m) turning circle
-(http://www.evchargernews.com/CD-A/gm_ev1_web_site/specs/specs_dim_top.htm),
-which needs about 30° on the outside wheel, so the rack travel stays an
+baseline front geometry.  The ev1 baseline's `turning_diameter` row
+records 9.9 m from GM's web site, which needs about 30° on the outside wheel, so the rack travel stays an
 estimate.  Internal pinion parameters
 are tuning surface, not physical specs.  Leave alone.
 
