@@ -586,10 +586,10 @@ pedal.  `docs/vehicle-dynamics.md` has the bias reasoning.
 | Rear camber | -0.50° | -0.50° nominal, chassis p. 61 | ✅ |
 | Front toe | -0.05° | -0.05° per wheel, chassis p. 61 | ✅ |
 | Rear toe | 0° | 0.00° per wheel, chassis p. 61 | ✅ |
-| Front hardpoint coordinates | ev1 suspension baseline (ev1 PR #144) | damper top printed (body p. 155), rest estimated | ⚠️ tiers carried per point in the file |
-| Rear hardpoint coordinates | ev1 suspension baseline (ev1 PR #144) | spring seat and lower link bracket printed (body p. 158), rest estimated | ⚠️ tiers carried per point in the file |
-| Spring rate (front / rear) | 37826 / 25311 N/m | nothing published | ⚠️ the baseline's 1.35 Hz / 1.5 Hz estimates |
-| Damping (front / rear) | 2620 / 1710 N·s/m | nothing published | ⚠️ derived for a 0.30 damping ratio |
+| Front hardpoint coordinates | ev1 suspension baseline (ev1 PRs #339, #340) | damper top from three printed holes (body p. 155), rest read off photos or estimated | ⚠️ tiers carried per point in the file |
+| Rear hardpoint coordinates | ev1 suspension baseline (ev1 PRs #339, #340) | spring seat, lower link bolt and track bar clevis printed (body p. 158), rest read off photos | ⚠️ tiers carried per point in the file |
+| Spring rate (front / rear) | 51827 / 25311 N/m | nothing published | ⚠️ the baseline's 1.35 Hz / 1.5 Hz estimates |
+| Damping (front / rear) | 3880 / 1900 N·s/m | nothing published | ⚠️ derived for a 0.30 damping ratio |
 
 ### What the printed source says, and what this audit got wrong
 
@@ -630,22 +630,22 @@ view without the roll bind two stiff links at their own track would add.  Why:
 **Hardpoints.**  Both axles take their coordinates from the ev1 repo's
 suspension baseline, each file carrying the points it uses with tier and
 source and one frame map anchored on that axle's wheel centre.  On the front
-only the damper top is printed (body p. 155, datum-b155-06); the ball joints,
-arm pivots, tie rods and yoke bolt are the baseline's estimates around it and
-the p. 251 figure.  The lower arm pivots sit on the cradle, and the ev1 repo
-has the cradle's own body mounts under question, so those two are the least
+the damper top is the centre of three printed tower-cap holes (body p. 155,
+datum-b155-06 to -08).  The lower ball joint, tie rod end and yoke bolt are
+measured off underside photos and the lower arm's pivots are read on the bare
+cradle; the upper arm's pivots and ball joint are estimates and the least
 certain points.  The front used to be Chrono's stock `sedan` sample rescaled to
 the printed track.
 
 The rear coordinates come from the ev1 repo's suspension baseline
-(`geometry/suspension/ev1_suspension_hardpoints.csv`, ev1 commit `a6ab714`, PR
-#144), which reads them out of the body repair manual's underbody datums.  Two
-are printed points: the rear spring's body seat (datum-b158-08, its 640 mm
-spacing on body p. 161) and the lower link's body bracket (datum-b158-17, whose
-role is inferred).  The upper link's body pivot is the midpoint of a printed
-two-bolt bracket, also by inferred role.  The axle-side link ends, the damper
-mounts and the track bar are estimates sized to that envelope and the p. 271
-figure.  The suspension file carries the table point by point with its tier,
+(`geometry/suspension/ev1_suspension_hardpoints.csv`, ev1 commit `ea37dc2`,
+PRs #339 and #340).  From the body repair manual's underbody datums come the
+rear spring's body seat (datum-b158-08, its 640 mm spacing on body p. 161), the
+X and Z of the lower link's body bolt (datum-b158-17; the link's eye sits 40 mm
+inboard of the bolt head's printed seat) and the track bar's body eye, midway
+between two printed clevis holes (datum-b158-06/-07).  The links' other ends,
+the shocks and the track bar's axle eye are measured off photos of a car on a
+lift.  The suspension file carries the table point by point with its tier,
 and a frame map that anchors the baseline's rear wheel centre on the spindle
 position the stand-in used, so ride height in the chassis frame did not move.
 The test recomputes every Chrono coordinate from that table.
@@ -654,12 +654,12 @@ The test recomputes every Chrono coordinate from that table.
 25311 N/m (a 1.5 Hz ride target; the spring sits on the axle so its motion
 ratio is about 1).  The free length is derived so the spring carries the
 chassis body's share of the rear axle load at the design position, and the
-test checks that.  The damper is derived for a 0.30 ride damping ratio; the
-stand-in's 7000 N·s/m on this spring would be a ratio of about 1.3.
+test checks that.  The damper is derived for a 0.30 ride damping ratio through
+its 0.92 motion ratio.
 
-**Front spring and damper.**  The rate is the baseline's estimate, 37826 N/m
-(a 1.35 Hz ride target through its 0.786 motion ratio).  On this file's
-geometry the motion ratio at the tyre is about 0.77, from the lower arm's
+**Front spring and damper.**  The rate is the baseline's estimate, 51827 N/m
+(a 1.35 Hz ride target through its 0.672 motion ratio).  On this file's
+geometry the motion ratio at the tyre is about 0.64, from the lower arm's
 lever and the front-view instant centre, and the free length is derived from
 it so the spring carries the chassis body's share of the front load at the
 design position; the test recomputes both.  The damper is derived for a 0.30
@@ -687,9 +687,11 @@ radius on the 2.512 m wheelbase, both estimates: no manual prints a turning
 circle), but that key is metadata for drivers and path followers, not
 kinematics.  The rack's 0.3 m × 10° travel through the
 suspension's steering arms gives more at full lock: in a standalone Chrono
-9.0.1 run the road wheels reach about 24° inside / 20.5° outside on the
-baseline front geometry.  With no printed turning circle, the rack travel
-stays an estimate.  Internal pinion parameters
+9.0.1 run the road wheels reach about 27° inside / 28.5° outside on the
+baseline front geometry.  GM's web site gave a 32.5 ft (9.9 m) turning circle
+(http://www.evchargernews.com/CD-A/gm_ev1_web_site/specs/specs_dim_top.htm),
+which needs about 30° on the outside wheel, so the rack travel stays an
+estimate.  Internal pinion parameters
 are tuning surface, not physical specs.  Leave alone.
 
 ## 9. Aerodynamics

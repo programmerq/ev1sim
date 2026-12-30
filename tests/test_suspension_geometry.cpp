@@ -90,12 +90,12 @@ TEST_CASE("Suspension: the provenance note stays with the numbers", "[Suspension
     const std::string front = Provenance(ReadJson(kFront));
     CHECK(front.find("chassis manual, printed page 251") != std::string::npos);
     CHECK(front.find("ev1_suspension_hardpoints.csv") != std::string::npos);
-    CHECK(front.find("a6ab7146d91dcdf4536ec2abfc72f979deb1c7d6") != std::string::npos);
+    CHECK(front.find("ea37dc29297331673e7bd5ca863848b3f465c11f") != std::string::npos);
 
     const std::string rear = Provenance(ReadJson(kRear));
     CHECK(rear.find("chassis manual, printed page 271") != std::string::npos);
     CHECK(rear.find("ev1_suspension_hardpoints.csv") != std::string::npos);
-    CHECK(rear.find("a6ab7146d91dcdf4536ec2abfc72f979deb1c7d6") != std::string::npos);
+    CHECK(rear.find("ea37dc29297331673e7bd5ca863848b3f465c11f") != std::string::npos);
 }
 
 TEST_CASE("Suspension: camber and toe are present as numbers", "[Suspension]") {
@@ -327,7 +327,7 @@ TEST_CASE("Rear suspension: every coordinate is the baseline table through the f
     CHECK(Dist(wheel, V(r.at("Spindle").at("COM"))) < 1e-9);
 }
 
-TEST_CASE("Rear suspension: upper links lead, lower links trail, the track bar crosses",
+TEST_CASE("Rear suspension: upper links lead, lower links trail, the track bar crosses behind",
           "[Suspension][Rear]") {
     // Chrono X points forward.  A trailing link's body pivot is AHEAD of its
     // axle end; a leading link's is BEHIND it (p.271: "two upper suspension
@@ -349,6 +349,14 @@ TEST_CASE("Rear suspension: upper links lead, lower links trail, the track bar c
     const Vec3 tb = V(Named(J, "Track Bar Body").at("Position"));
     const Vec3 ta = V(Named(J, "Track Bar Axle").at("Position"));
     CHECK(tb.y * ta.y < 0.0);
+
+    // It crosses behind the axle, and the shocks stand ahead of it, as photos
+    // of the car from below show.
+    const double axle_x = V(r.at("Spindle").at("COM")).x;
+    CHECK(tb.x < axle_x);
+    CHECK(ta.x < axle_x);
+    CHECK(V(Named(r.at("TSDAs"), "Shock").at("Point1")).x > axle_x);
+    CHECK(V(Named(r.at("TSDAs"), "Shock").at("Point2")).x > axle_x);
 
     // Springs and dampers act between the chassis and the axle tube.
     for (const char* name : {"Spring", "Shock"}) {

@@ -20,21 +20,22 @@
     "  rod, drag link, bell crank) and has no track bar.",
     "",
     "HARDPOINTS - from the ev1 repo's suspension baseline, programmerq/ev1 commit",
-    "  a6ab7146d91dcdf4536ec2abfc72f979deb1c7d6 (PR #144),",
+    "  ea37dc29297331673e7bd5ca863848b3f465c11f (PR #339 and #340),",
     "  geometry/suspension/ev1_suspension_hardpoints.csv. The table under",
     "  '//hardpoints_ev1_mm' copies each rear point with its tier and source, in the",
     "  body repair manual's datum frame (X rearward, Y to the car's right, Z up).",
-    "  Only the rear spring's body seat and the lower link's body bracket are",
-    "  printed coordinates (body repair manual p.158), and the lower bracket's ROLE",
-    "  is inferred. The upper link body pivot is the midpoint of a printed two-bolt",
-    "  bracket whose role is also inferred. Every other point is an estimate sized",
-    "  to the printed envelope and the p.271 figure. None of them is measured.",
+    "  Only the rear spring's body seat is a printed coordinate (body repair manual",
+    "  p.158). The lower link's body eye takes X and Z from its printed bolt, and the",
+    "  track bar's body eye is the middle of two printed holes; the photos show which",
+    "  part each belongs to. The links' other ends, the shock and the track bar's axle",
+    "  end are measured off photos of a car on a lift and raised to curb height:",
+    "  about 5 mm in plan, 10 to 15 mm in height. The axle's spring pad is estimated.",
     "",
     "FRAME MAP - inferred, not fitted. Chrono wants X forward, Y left, Z up, origin",
     "  at the vehicle file's 'Suspension Location'. The map anchors the baseline's",
-    "  rear wheel centre (4198, 622, 408.2) on the spindle position the stand-in",
+    "  rear wheel centre (4208, 622, 408.2) on the spindle position the stand-in",
     "  file used, (0, 0.622, -0.08), so the car's ride height in the chassis frame",
-    "  does not move: x = -(X - 4198)/1000, z = -0.08 + (Z - 408.2)/1000, and",
+    "  does not move: x = -(X - 4208)/1000, z = -0.08 + (Z - 408.2)/1000, and",
     "  y = +Y/1000 for mirrored parts (Chrono gives the left side, the baseline the",
     "  right) and y = -Y/1000 for the one part that crosses the car, the track bar.",
     "",
@@ -52,22 +53,22 @@
   "//track_mm":                 1244,
 
   "//frame": {
-    "ev1_rear_wheel_centre_mm": [4198.0, 622.0, 408.2],
+    "ev1_rear_wheel_centre_mm": [4208.0, 622.0, 408.2],
     "chrono_spindle_m":         [0.0, 0.622, -0.08],
-    "//": "rr_wheel_centre in the baseline is inferred: X = front wheel centre + printed 2512 wheelbase, Y = half printed rear track, Z = derived ground + tyre loaded radius"
+    "//": "rr_wheel_centre in the baseline: X measured on the same underside photos as the front, 2512 behind it as printed, Y = half printed rear track, Z = derived ground + tyre loaded radius"
   },
 
   "//hardpoints_ev1_mm": {
-    "lower_link_body":  {"xyz": [3920.0, 486.0, 332.0], "tier": "printed point, inferred role", "source": "body repair manual p.158, redux datum-b158-17; baseline reads it as the lower trailing-link bracket (280 mm ahead of the axle)"},
-    "lower_link_axle":  {"xyz": [4178.0, 486.0, 303.2], "tier": "estimated", "source": "baseline: under the axle tube on the end casting, same Y as the body pivot"},
-    "upper_link_body":  {"xyz": [4360.0, 485.0, 370.0], "tier": "inferred",  "source": "baseline: midpoint of printed bracket holes datum-b158-06/07 (body p.158), read as the upper leading-link bracket"},
-    "upper_link_axle":  {"xyz": [4238.0, 485.0, 468.2], "tier": "estimated", "source": "baseline: on top of the end casting, above the lower link"},
+    "lower_link_body":  {"xyz": [3920.0, 446.0, 332.0], "tier": "estimated", "source": "baseline: X and Z of the printed bolt, body repair manual p.158, redux datum-b158-17; Y photo-measured at the link's eye, 40 mm inboard of the bolt head's printed seat"},
+    "lower_link_axle":  {"xyz": [4246.0, 452.0, 316.0], "tier": "estimated", "source": "baseline: photo-measured, under the axle tube on the end casting"},
+    "upper_link_body":  {"xyz": [4602.0, 418.0, 570.0], "tier": "estimated", "source": "baseline: photo-measured, on the rear rail's outer wall behind the axle"},
+    "upper_link_axle":  {"xyz": [4251.0, 488.0, 540.0], "tier": "estimated", "source": "baseline: photo-measured, on the bracket rising from the top of the end casting"},
     "spring_upper":     {"xyz": [4195.0, 320.0, 543.0], "tier": "printed",   "source": "body repair manual p.158, redux datum-b158-08; 640 mm spacing body p.161 dim-b161-06"},
     "spring_lower":     {"xyz": [4195.0, 320.0, 398.2], "tier": "estimated", "source": "baseline: spring pad on the axle straight below the body seat"},
-    "damper_upper":     {"xyz": [4308.0, 470.0, 600.0], "tier": "estimated", "source": "baseline: twin-tube damper beside the spring; body mount not printed"},
-    "damper_lower":     {"xyz": [4268.0, 520.0, 348.2], "tier": "estimated", "source": "baseline: on the end casting behind the axle tube"},
-    "track_bar_body":   {"xyz": [4258.0, -470.0, 470.0], "tier": "estimated", "source": "baseline: single track bar 22145314; which side carries the body bracket is not printed, shown on the LEFT"},
-    "track_bar_axle":   {"xyz": [4258.0, 470.0, 440.0], "tier": "estimated", "source": "baseline: axle end on the RIGHT casting, near level with the body end"}
+    "damper_upper":     {"xyz": [4141.0, 433.0, 642.0], "tier": "estimated", "source": "baseline: photo-measured, the shock housing's shelf ahead of the axle; plan position scaled off body p.158"},
+    "damper_lower":     {"xyz": [4146.0, 547.0, 267.0], "tier": "estimated", "source": "baseline: photo-measured, the shock's lower bushing ahead of the axle, just inboard of the wheel"},
+    "track_bar_body":   {"xyz": [4360.0, -485.0, 370.0], "tier": "inferred", "source": "baseline: midpoint of the printed clevis holes datum-b158-06/-07 (body p.158) on the left"},
+    "track_bar_axle":   {"xyz": [4355.0, 501.0, 350.0], "tier": "estimated", "source": "baseline: photo-measured, on the right end casting behind the axle"}
   },
 
   "Steerable":                  false,
@@ -114,31 +115,31 @@
     },
     {
       "Name":                   "Lower Link",
-      "//":                     "Trailing link, body end ahead of the axle. Position = midpoint of its two joints. Mass 1.0 kg estimated; inertia isotropic m L^2 / 12, L = 0.2596 m.",
+      "//":                     "Trailing link, body end ahead of the axle. Position = midpoint of its two joints. Mass 1.0 kg estimated; inertia isotropic m L^2 / 12, L = 0.3264 m.",
       "Mirrored":               true,
-      "Position":               [0.149, 0.486, -0.1706],
+      "Position":               [0.1250, 0.4490, -0.1642],
       "Rotation":               [1, 0, 0, 0],
       "Mass":                   1.0,
-      "Moments of Inertia":     [0.0056, 0.0056, 0.0056],
+      "Moments of Inertia":     [0.0089, 0.0089, 0.0089],
       "Products of Inertia":    [0, 0, 0],
       "Visualization": {
         "Primitives": [
-          {"Type": "CYLINDER", "Location": [0, 0, 0], "Axis": [0.9938, 0, 0.1110], "Radius": 0.015, "Length": 0.2596}
+          {"Type": "CYLINDER", "Location": [0, 0, 0], "Axis": [0.9986, -0.0184, 0.0490], "Radius": 0.015, "Length": 0.3264}
         ]
       }
     },
     {
       "Name":                   "Track Bar",
-      "//":                     "Single part across the car (not mirrored). Position = midpoint of its two joints. Mass 2.0 kg estimated; inertia isotropic m L^2 / 12, L = 0.9405 m.",
+      "//":                     "Single part across the car (not mirrored). Position = midpoint of its two joints. Mass 2.0 kg estimated; inertia isotropic m L^2 / 12, L = 0.9862 m.",
       "Mirrored":               false,
-      "Position":               [-0.06, 0.0, -0.0332],
+      "Position":               [-0.1495, -0.0080, -0.1282],
       "Rotation":               [1, 0, 0, 0],
       "Mass":                   2.0,
-      "Moments of Inertia":     [0.1474, 0.1474, 0.1474],
+      "Moments of Inertia":     [0.1621, 0.1621, 0.1621],
       "Products of Inertia":    [0, 0, 0],
       "Visualization": {
         "Primitives": [
-          {"Type": "CYLINDER", "Location": [0, 0, 0], "Axis": [0, 0.9995, 0.0319], "Radius": 0.015, "Length": 0.9405}
+          {"Type": "CYLINDER", "Location": [0, 0, 0], "Axis": [-0.0051, 0.9998, 0.0203], "Radius": 0.015, "Length": 0.9862}
         ]
       }
     }
@@ -177,7 +178,7 @@
       "Type":                   "Spherical",
       "Body1":                  "Chassis",
       "Body2":                  "Lower Link",
-      "Position":               [0.278, 0.486, -0.1562],
+      "Position":               [0.2880, 0.4460, -0.1562],
       "Rotation":               [1, 0, 0, 0]
     },
     {
@@ -187,7 +188,7 @@
       "Type":                   "Spherical",
       "Body1":                  "Lower Link",
       "Body2":                  "Axle Tube",
-      "Position":               [0.020, 0.486, -0.1850],
+      "Position":               [-0.0380, 0.4520, -0.1722],
       "Rotation":               [1, 0, 0, 0]
     },
     {
@@ -197,7 +198,7 @@
       "Type":                   "Spherical",
       "Body1":                  "Chassis",
       "Body2":                  "Track Bar",
-      "Position":               [-0.060, 0.470, -0.0182],
+      "Position":               [-0.1520, 0.4850, -0.1182],
       "Rotation":               [1, 0, 0, 0]
     },
     {
@@ -207,7 +208,7 @@
       "Type":                   "Spherical",
       "Body1":                  "Track Bar",
       "Body2":                  "Axle Tube",
-      "Position":               [-0.060, -0.470, -0.0482],
+      "Position":               [-0.1470, -0.5010, -0.1382],
       "Rotation":               [1, 0, 0, 0]
     }
   ],
@@ -216,15 +217,15 @@
     {
       "Name":                   "Upper Links",
       "//hardpoints":           ["upper_link_body", "upper_link_axle"],
-      "//":                     "Leading links: body end behind the axle. X and Z from the hardpoints, Y = 0 per '//links'. Free Length = the 0.1566 m between its points, so it carries no load at the design position. Rates: the two links' together.",
+      "//":                     "Leading links: body end behind the axle. X and Z from the hardpoints, Y = 0 per '//links'. Free Length = the 0.3523 m between its points, so it carries no load at the design position. Rates: the two links' together.",
       "Mirrored":               false,
       "Body1":                  "Chassis",
       "Body2":                  "Axle Tube",
-      "Point1":                 [-0.162, 0.0, -0.1182],
-      "Point2":                 [-0.040, 0.0, -0.0200],
+      "Point1":                 [-0.3940, 0.0000, 0.0818],
+      "Point2":                 [-0.0430, 0.0000, 0.0518],
       "Spring Coefficient":     4.0e6,
       "Damping Coefficient":    4.0e3,
-      "Free Length":            0.1566,
+      "Free Length":            0.3523,
       "Visualization":          {"Type": "SEGMENT"}
     },
     {
@@ -240,9 +241,9 @@
         "",
         "Line of action: Point1 is the chassis seat raised '//line_of_action_m'",
         "along the spring's axis, so the force stays square to the seats. The axle",
-        "pitches with travel on these links (about 8 deg at 40 mm of bump), and a",
+        "pitches with travel on these links (about 3 deg at 40 mm of droop), and a",
         "spring drawn seat to seat would pivot with it: the seat's sway tilts the",
-        "line and the preload then acts against the travel, about halving the rear",
+        "line and the preload then works on the travel, which shifts the rear",
         "wheel rate. A coil sitting in its seats resists that shear. 'Spring Seats'",
         "below draws the spring between the real seats and carries no force."
       ],
@@ -250,8 +251,8 @@
       "Mirrored":               true,
       "Body1":                  "Chassis",
       "Body2":                  "Axle Tube",
-      "Point1":                 [0.003, 0.320, 5.0548],
-      "Point2":                 [0.003, 0.320, -0.0900],
+      "Point1":                 [0.0130, 0.3200, 5.0548],
+      "Point2":                 [0.0130, 0.3200, -0.0900],
       "Spring Coefficient":     25311.0,
       "Free Length":            5.2548
     },
@@ -262,8 +263,8 @@
       "Mirrored":               true,
       "Body1":                  "Chassis",
       "Body2":                  "Axle Tube",
-      "Point1":                 [0.003, 0.320, 0.0548],
-      "Point2":                 [0.003, 0.320, -0.0900],
+      "Point1":                 [0.0130, 0.3200, 0.0548],
+      "Point2":                 [0.0130, 0.3200, -0.0900],
       "Spring Coefficient":     0.0,
       "Free Length":            0.1448,
       "Visualization":          {"Type": "SPRING", "Radius": 0.05, "Turns": 6}
@@ -272,18 +273,17 @@
       "Name":                   "Shock",
       "//hardpoints":           ["damper_upper", "damper_lower"],
       "//": [
-        "1710 N s/m: derived for a ride damping ratio of 0.30 (estimated; passenger cars",
+        "1900 N s/m: derived for a ride damping ratio of 0.30 (estimated; passenger cars",
         "run about 0.2 to 0.4) on the spring above and the same 284 kg sprung corner,",
-        "divided by the square of the damper's 0.969 inclination ratio. The stand-in's",
-        "7000 N s/m was unsourced and would overdamp this spring (ratio ~1.3), leaving",
-        "the bounce test nothing to measure."
+        "divided by the square of the damper's 0.919 motion ratio: it leans outboard",
+        "going down, and the axle turns a little as it rises."
       ],
       "Mirrored":               true,
       "Body1":                  "Chassis",
       "Body2":                  "Axle Tube",
-      "Point1":                 [-0.110, 0.470, 0.1118],
-      "Point2":                 [-0.070, 0.520, -0.1400],
-      "Damping Coefficient":    1710.0,
+      "Point1":                 [0.0670, 0.4330, 0.1538],
+      "Point2":                 [0.0620, 0.5470, -0.2212],
+      "Damping Coefficient":    1900.0,
       "Visualization":          {"Type": "SEGMENT"}
     }
   ],

@@ -245,6 +245,26 @@ void StopEverything(ChSystem& sys) {
     }
 }
 
+// The same ground with next to no grip.  A car dropping onto grippy tyres
+// spreads them sideways as the arms swing, and the grip holds that spread:
+// over 2 kN per front wheel, which props the body up and, through the toe
+// angle, creeps the car forward.
+class SlickGround : public ChTerrain {
+  public:
+    explicit SlickGround(const ChTerrain& ground) : m_ground(ground) {}
+    double GetHeight(const ChVector3d& loc) const override { return m_ground.GetHeight(loc); }
+    ChVector3d GetNormal(const ChVector3d& loc) const override { return m_ground.GetNormal(loc); }
+    float GetCoefficientFriction(const ChVector3d&) const override { return 0.0f; }
+    void GetProperties(const ChVector3d& loc, double& height, ChVector3d& normal,
+                       float& friction) const override {
+        m_ground.GetProperties(loc, height, normal, friction);
+        friction = 0.0f;
+    }
+
+  private:
+    const ChTerrain& m_ground;
+};
+
 }  // namespace
 
 double SettleAtRest(ChWheeledVehicle& vehicle, ChTerrain& terrain,
@@ -252,10 +272,12 @@ double SettleAtRest(ChWheeledVehicle& vehicle, ChTerrain& terrain,
     // Kinetic damping: let the car fall and spring freely, and each time the
     // motion energy passes a peak, stop every part where it is.  Each stop
     // lands nearer the rest pose, so the swings shrink to nothing in a few
-    // cycles.  The car is never braked or pushed, so it ends where it would
-    // sit on its tyres, with nothing wound up.
+    // cycles.  The car is never braked or pushed, and its tyres stand on slick
+    // ground (Chrono's tyre model floors its grip at 0.1), so it ends where it
+    // would sit with little wound up.
     ChSystem& sys = *vehicle.GetSystem();
     const DriverInputs coast{};
+    const SlickGround slick(terrain);
     double prev = 0.0;
     bool rising = false;
     double quiet_since = 0.0;
@@ -263,7 +285,7 @@ double SettleAtRest(ChWheeledVehicle& vehicle, ChTerrain& terrain,
     while (sys.GetChTime() < kSettleMaxS) {
         const double t = sys.GetChTime();
         terrain.Synchronize(t);
-        vehicle.Synchronize(t, coast, terrain);
+        vehicle.Synchronize(t, coast, slick);
         terrain.Advance(step_size_s);
         vehicle.Advance(step_size_s);
 

@@ -1,6 +1,7 @@
 // Ride rates, ride frequency and damping, measured on the plant.
 //
-// The car settles at rest on a flat plane.  A vertical load is held on the
+// The car settles at rest on a flat plane with no grip, as on an alignment
+// rack's slip plates.  A vertical load is held on the
 // chassis directly over one axle, so it all goes into that axle, then
 // released; the front first, then the rear.  For each axle:
 //   * the wheel rate is the spring's rate through its motion ratio, both
@@ -126,7 +127,7 @@ TEST_CASE("Ride: each axle's wheel rate, ride frequency and damping are its file
     auto ev1 = ev1sim::BuildEV1Vehicle(ChCoordsys<>(ChVector3d(0, 0, 0.40), QUNIT), kStep, 0.0);
     RigidTerrain terrain(ev1->GetSystem());
     auto mat = chrono_types::make_shared<ChContactMaterialSMC>();
-    mat->SetFriction(0.9f);
+    mat->SetFriction(0.0f);  // slick pads: tyre grip would carry part of each load sideways
     terrain.AddPatch(mat, ChCoordsys<>(ChVector3d(0, 0, 0), QUNIT), 100.0, 100.0);
     terrain.Initialize();
     auto chassis = ev1->GetChassisBody();

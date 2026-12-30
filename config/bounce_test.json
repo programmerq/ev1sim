@@ -25,7 +25,7 @@
   "//23": "log decrement of successive peaks, zeta = d / sqrt(4 pi^2 + d^2).",
   "//24": "",
   "//25": "What the suspension files predict, to compare against: rear 1.50 Hz,",
-  "//26": "front about 1.38 Hz, both at zeta 0.30 (the ev1 baseline's estimates,",
+  "//26": "front about 1.28 Hz, both at zeta 0.30 (the ev1 baseline's estimates,",
   "//27": "EV1_RearFiveLink.json and EV1_FrontDoubleWishbone.json).",
   "//28": "Heave and pitch couple, so the two traces share some of",
   "//29": "each other's frequency; a clean reading needs both modes to settle,",

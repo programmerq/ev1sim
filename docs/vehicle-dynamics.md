@@ -83,8 +83,8 @@ applies the identical formula at the chassis COM each `Synchronize`.
 ## Suspension geometry: what is printed and what is estimated
 
 Both suspension files are built on the ev1 repo's suspension baseline
-(`geometry/suspension/ev1_suspension_hardpoints.csv`, ev1 commit `a6ab714`,
-PR #144).  Each file carries a `//PROVENANCE` block, the baseline points it
+(`geometry/suspension/ev1_suspension_hardpoints.csv`, ev1 commit `ea37dc2`,
+PRs #339 and #340).  Each file carries a `//PROVENANCE` block, the baseline points it
 uses with their tier and source (`//hardpoints_ev1_mm`), and the one frame map
 that turns them into Chrono coordinates (`//frame`).
 `tests/test_suspension_geometry.cpp` recomputes every Chrono coordinate from
@@ -98,10 +98,14 @@ that table, so the table and the numbers cannot drift apart.
 | Track | 1470 mm (57.9 in) | 1244 mm (49.0 in) | chassis p. 62, "Exterior Dimensions" |
 | Camber | −0.10° | −0.50° | chassis p. 61, "ALIGNMENT SPECIFICATIONS" |
 | Toe (each wheel) | −0.05° | 0.00° | chassis p. 61 |
-| Body-side points | damper top | spring seat, lower link bracket, upper link bracket | body repair manual p. 155 / p. 158 |
+| Body-side points | the three tower-cap holes whose centre is the damper top | spring seat; X and Z of the lower link's bolt; the two holes the track bar's body eye sits between | body repair manual p. 155 / p. 158 |
 
-**Estimated:** every other hardpoint (ball joints, arm pivots, tie rods, the
-yoke bolt, the rear link axle ends, dampers and track bar), the spring rates
+**Measured off photos**, about 5 mm in plan and 10 to 15 mm in height: both
+axles' stations, the lower ball joint, tie rod end and yoke bolt, and on the
+rear the links' other ends, the shocks and the track bar's axle eye.
+
+**Estimated:** the upper arm's pivots and ball joint, the tie rod's inner end,
+the axle's spring pad, the spring rates
 (the baseline's 1.35 Hz front / 1.5 Hz rear ride targets) and all masses.  The
 spring free lengths are derived from the chassis load, and the dampers for a
 0.30 ride damping ratio.
@@ -113,7 +117,8 @@ spring free lengths are derived from the chassis load, and the dampers for a
   the points that hold them.
 * **Layout:** the front upper arm is shorter than the lower in front view and
   the coil-over lands on the lower arm; the rear axle is one rigid body, the
-  upper links lead, the lower links trail and the track bar crosses the car;
+  upper links lead, the lower links trail, the shocks stand ahead of the axle
+  and the track bar crosses the car behind it;
   the upper links are one spring-damper on the centreline with both links'
   rates.
 * **Each spring carries the chassis at the design position:** free length =
