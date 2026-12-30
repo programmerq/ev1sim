@@ -49,7 +49,7 @@ constexpr double kCurbMassKg       = 1350.0;  // chassis manual p. 62
 constexpr double kTireRadiusM      = 0.2915;
 constexpr double kTireMu           = 0.8;
 constexpr double kGravity          = 9.80665;
-constexpr double kFrontMaxTorqueNm = 1120.0;  // EV1_BrakeSimple_Front.json
+constexpr double kFrontMaxTorqueNm = 1120.0;  // EV1_Brake_Front.json
 constexpr double kStep             = 0.002;   // config default step_size_s
 constexpr double kStopThresh       = 0.05;    // m/s
 

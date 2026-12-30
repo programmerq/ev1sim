@@ -36,8 +36,8 @@ Run Drive(ev1sim::MotorDirection dir, double spawn_speed = 0.0, double throttle 
     SetChronoDataPath(CHRONO_DATA_DIR);
     vehicle::SetDataPath(EV1SIM_VEHICLE_DATA_DIR);
 
-    auto ev1 = ev1sim::BuildEV1Vehicle(ChCoordsys<>(ChVector3d(0, 0, 0.5), QUNIT), kStep,
-                                       spawn_speed);
+    auto ev1 = ev1sim::BuildEV1Vehicle(ChCoordsys<>(ChVector3d(0, 0, 0.5), QUNIT), kStep);
+    if (spawn_speed != 0.0) ev1sim::StartRolling(*ev1, spawn_speed);
     ev1sim::SetMotorDirection(*ev1, dir);
 
     RigidTerrain terrain(ev1->GetSystem());

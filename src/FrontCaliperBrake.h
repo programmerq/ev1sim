@@ -13,7 +13,7 @@
 // Torque is proportional to caliper pressure, with one gain shared with the
 // BTCM's front regen blend (electricsim btcm_front_regen_blend.h
 // BTCM_FRONT_AXLE_NM_PER_KPA = 2 x 1120 / 3448): the brake's Maximum Torque
-// (data/vehicle/ev1/brake/EV1_BrakeSimple_Front.json) is reached at the
+// (data/vehicle/ev1/brake/EV1_Brake_Front.json) is reached at the
 // upstream sensors' full scale, which is also the ceiling of the BTCM's
 // caliper model.
 // @inferred: full pedal reaches the upstream sensors' 0-3448 kPa full scale

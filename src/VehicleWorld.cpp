@@ -82,9 +82,11 @@ VehicleWorld::VehicleWorld(const Config& config_in) {
     // Terrain.
     CreateTerrain(config);
 
-    // A car created at rest lands and stops before sim time 0, so nothing
-    // that reads the plant sees the drop.  A rolling spawn is already moving.
-    if (config.spawn.settle && config.spawn.speed_mps == 0.0) {
+    // The car lands and stops before sim time 0, so nothing that reads the
+    // plant sees the drop.  A rolling spawn is settled the same way and then
+    // set moving: dropped at speed, it lands unevenly where the grip differs
+    // side to side and yaws before the driver has done anything.
+    if (config.spawn.settle) {
         const double took = ev1sim::SettleAtRest(*m_vehicle, *m_terrain,
                                                  config.simulation.step_size_s);
         if (took >= 0.0) {
@@ -96,6 +98,8 @@ VehicleWorld::VehicleWorld(const Config& config_in) {
                       << ev1sim::kSettleMaxS << " s of settling\n";
         }
     }
+    if (m_ev1 && config.spawn.speed_mps != 0.0)
+        ev1sim::StartRolling(*m_ev1, config.spawn.speed_mps);
 
     std::cout << "[VehicleWorld] Initialised: model=" << config.vehicle_model
               << "  terrain=" << config.terrain.type;
@@ -117,8 +121,7 @@ void VehicleWorld::CreateEV1(const Config& cfg) {
     // Chassis, driveline, aero, powertrain and tires: one builder shared
     // with the plant tests (EV1Vehicle.cpp), so both run the same car.
     m_ev1 = ev1sim::BuildEV1Vehicle(ChCoordsys<>(m_spawn_pos, m_spawn_rot),
-                                    cfg.simulation.step_size_s,
-                                    cfg.spawn.speed_mps);
+                                    cfg.simulation.step_size_s);
 
     m_vehicle = m_ev1.get();
     m_system  = m_ev1->GetSystem();

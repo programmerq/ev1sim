@@ -18,7 +18,7 @@
 // NOT lose the car's ability to stop.
 //
 // This file builds a Chrono-free longitudinal plant out of the *committed*
-// models (BrakeActuator, BrakeDrum, the EV1_BrakeSimple_* JSON budgets) and
+// models (BrakeActuator, BrakeDrum, the EV1_Brake_* JSON budgets) and
 // integrates it.  Chrono's role in the real run is exactly this point-mass
 // longitudinal integrator plus a tire friction ceiling; we mirror that here
 // so the integrated decel and the BTCM-death property are verifiable in the
@@ -46,12 +46,12 @@ constexpr double kTireRadiusM    = 0.2915;   // P175/65R14 unloaded radius (audi
 constexpr double kTireMu         = 0.8;      // dry-asphalt friction (audit §5)
 constexpr double kGravity        = 9.80665;
 // "Maximum Torque" per wheel from the brake-bias JSON (Round 4, 70/30).
-constexpr double kFrontMaxTorqueNm = 1120.0; // EV1_BrakeSimple_Front.json
-constexpr double kRearMaxTorqueNm  = 513.0;  // EV1_BrakeSimple_Rear.json == kRearBrakeMaxTorqueNm
+constexpr double kFrontMaxTorqueNm = 1120.0; // EV1_Brake_Front.json
+constexpr double kRearMaxTorqueNm  = 513.0;  // EV1_Brake_Rear.json == kRearBrakeMaxTorqueNm
 
 // Total wheel-side braking force the four corners can produce at a given
 // front/rear command ratio [0..1], BEFORE the tire-friction ceiling.  Mirrors
-// how Chrono's BrakeSimple maps a brake-input ratio onto axle torque, and how
+// how Chrono's brake maps a brake-input ratio onto axle torque, and how
 // SimApp applies front (ApplyFrontBrakePerWheel) and rear
 // (ApplyRearBrakePerWheel) per-corner.
 double brake_force_n(double front_ratio, double rear_ratio) {

@@ -15,10 +15,14 @@ namespace ev1sim {
 /// every wheel (tire step = step_size_s).  The one place the plant is put
 /// together, so the sim app (VehicleWorld) and the plant tests run the same
 /// car.  vehicle::SetDataPath() must already point at the EV1 data root.
-/// fwd_speed_mps starts the car rolling along its heading (0 = at rest).
+/// The car is at rest; StartRolling sets it moving.
 std::unique_ptr<chrono::vehicle::WheeledVehicle> BuildEV1Vehicle(
-    const chrono::ChCoordsys<>& pose, double step_size_s,
-    double fwd_speed_mps = 0.0);
+    const chrono::ChCoordsys<>& pose, double step_size_s);
+
+/// Set the car rolling along its heading at fwd_speed_mps, with every wheel
+/// and shaft already turning to match.  The car keeps its pose, so on a
+/// settled car (SettleAtRest) the first contact is a coast on level springs.
+void StartRolling(chrono::vehicle::WheeledVehicle& ev1, double fwd_speed_mps);
 
 /// The drive unit's park pawl locks the final-drive gear (the differential
 /// carrier) to the case.  This returns the carrier's shaft, which the pawl
@@ -98,8 +102,8 @@ inline constexpr double kSettlePitchRadS  = 0.002;
 inline constexpr double kSettleHoldS      = 0.2;
 inline constexpr double kSettleMaxS       = 10.0;
 
-/// Let a car created at rest drop onto its tyres and stop moving before
-/// anything watches it: step it, unbraked, until it is at rest (above), then
+/// Let a newly built car drop onto its tyres and stop moving before anything
+/// watches it: step it, unbraked, until it is at rest (above), then
 /// stop every part and put the system clock back to 0.  A car spawned above its ride
 /// height otherwise lands and pitches fore-aft for ~2 s, turning the motor
 /// shaft back and forth while the electronics are already reading it.

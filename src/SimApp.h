@@ -311,7 +311,7 @@ private:
     // and park latch drives, converts them to a shoe force (RearEmbClamp),
     // computes torque via the
     // BrakeDrum self-energizing model, and applies per-wheel rear brake
-    // ratio against the BrakeSimple max torque.
+    // ratio against the rear brake's Maximum Torque.
     bool m_rear_lr_was_fresh = false;
     bool m_rear_rr_was_fresh = false;
     /// Per-corner clamp state: actuator travel and park latch.
@@ -323,7 +323,7 @@ private:
     /// Rear brake "Maximum Torque" (N·m) — converts the physical drum torque
     /// from the BrakeDrum model into the [0,1] ratio Chrono's brake takes.
     /// Defined in RearEmbClamp.h (Chrono-free, so tests/test_brake_bias.cpp
-    /// can check EV1_BrakeSimple_Rear.json against it).
+    /// can check EV1_Brake_Rear.json against it).
     static constexpr double kRearBrakeMaxTorqueNm = ev1sim::kRearBrakeMaxTorqueNm;
 
     // Throttle authority — when m_driver_mode == "electronics", subscribe

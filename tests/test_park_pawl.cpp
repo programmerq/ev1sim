@@ -25,7 +25,8 @@ std::pair<double, double> Roll(bool pawl_engaged) {
     SetChronoDataPath(CHRONO_DATA_DIR);
     vehicle::SetDataPath(EV1SIM_VEHICLE_DATA_DIR);
 
-    auto ev1 = ev1sim::BuildEV1Vehicle(ChCoordsys<>(ChVector3d(0, 0, 0.5), QUNIT), kStep, 1.0);
+    auto ev1 = ev1sim::BuildEV1Vehicle(ChCoordsys<>(ChVector3d(0, 0, 0.5), QUNIT), kStep);
+    ev1sim::StartRolling(*ev1, 1.0);
     ev1sim::SetParkPawlEngaged(*ev1sim::ParkPawlCarrier(*ev1), pawl_engaged);
 
     RigidTerrain terrain(ev1->GetSystem());

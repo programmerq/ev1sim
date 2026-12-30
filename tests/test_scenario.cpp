@@ -796,6 +796,49 @@ TEST_CASE("Scenario: accel_vert stats field reads the vehicle state",
     std::filesystem::remove(tmp_csv);
 }
 
+TEST_CASE("Scenario: prnd_position stats field reads the lever, locked or free",
+          "[Scenario]") {
+    using ev1sim::PrndSelector;
+    using ev1sim::Scenario;
+    using ev1sim::ScenarioStats;
+
+    auto tmp_csv = std::filesystem::temp_directory_path() /
+                   "ev1sim_scenario_stats_prnd_test.csv";
+    Scenario s;
+    ScenarioStats st{tmp_csv.string(), {"prnd_position"}, 0.10};
+    s.set_stats(st);
+    s.OpenStats();
+
+    ExternalSimConnector bus;
+    ev1sim::PhysicalWorld phys;
+    DriverCommand cmd{};
+    VehicleState state{};
+
+    phys.prnd_selector().set_park_lock(true);
+    phys.prnd_selector().cycle_up();                                  // held in P
+    s.MaybeSampleStats(0.0, state, phys, bus, cmd);
+    phys.prnd_selector().set_park_lock(false);
+    phys.prnd_selector().cycle_up();                                  // R
+    s.MaybeSampleStats(0.2, state, phys, bus, cmd);
+    phys.prnd_selector().set_position(PrndSelector::Position::D);
+    s.MaybeSampleStats(0.4, state, phys, bus, cmd);
+    s.Close();
+
+    std::ifstream f(tmp_csv);
+    REQUIRE(f.is_open());
+    std::string header, p, r, d;
+    std::getline(f, header);
+    std::getline(f, p);
+    std::getline(f, r);
+    std::getline(f, d);
+    CHECK(header == "prnd_position");
+    CHECK(p == "0");
+    CHECK(r == "1");
+    CHECK(d == "3");
+    f.close();
+    std::filesystem::remove(tmp_csv);
+}
+
 TEST_CASE("Scenario: pitch/grade stats fields read the vehicle state",
           "[Scenario]") {
     using ev1sim::Scenario;
