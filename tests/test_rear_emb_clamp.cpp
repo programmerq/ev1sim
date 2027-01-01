@@ -134,6 +134,25 @@ TEST_CASE("RearEmbClamp: full apply from home takes clearance plus rise",
     CHECK(c.TravelS() == travel_at_stall);
 }
 
+TEST_CASE("RearEmbClamp: the release is as fast as the patent's program needs",
+          "[RearEmbClamp][Travel]") {
+    // US5366281: a motor driven in reverse releases faster than the 2,000
+    // ft-lb/s a falling command gets (cols. 13-14).
+    BrakeDrum::Params p;
+    constexpr double kNmPerFtLb = 1.3558;
+    const double full_ftlb = ev1sim::kRearBrakeMaxTorqueNm / kNmPerFtLb;
+    RearEmbClamp motor;
+    motor.Update(+1.0f, 0, true, p);
+    CHECK(drive(motor, -1.0f, full_ftlb / 2000.0, p) == 0.0);
+
+    // A normal release gives the return spring 72 ms alone, then slows it for
+    // 64 ms (rehome Modes 1 and 2); undriven all through, the shoes are off.
+    RearEmbClamp spring;
+    spring.Update(+1.0f, 0, true, p);
+    CHECK(drive(spring, 0.0f, 0.072 + 0.064, p) == 0.0);
+    CHECK_FALSE(spring.InContact());
+}
+
 TEST_CASE("RearEmbClamp: a part command rises at its speed to its clamp",
           "[RearEmbClamp][Travel]") {
     BrakeDrum::Params p;
@@ -214,13 +233,14 @@ TEST_CASE("RearEmbClamp: a broken return spring leaves the shoes dragging",
     f.spring_loss = 1.0;
     broken.SetFaults(f);
     for (RearEmbClamp* c : {&healthy, &weak, &broken}) drive(*c, +1.0f, 1.0, p);
-    // 300 ms undriven: the healthy spring has the shoes off, a weak one only
-    // part way, a broken one not at all.
-    CHECK(drive(healthy, 0.0f, 0.300, p) == 0.0);
-    const double half = drive(weak, 0.0f, 0.300, p);
+    // Undriven a little longer than the healthy spring needs: it has the
+    // shoes off, a weak one only part way, a broken one not at all.
+    const double undriven_s = 1.2 * healthy.TravelParams().rise_s;
+    CHECK(drive(healthy, 0.0f, undriven_s, p) == 0.0);
+    const double half = drive(weak, 0.0f, undriven_s, p);
     CHECK(half > 0.0);
     CHECK(half < p.max_shoe_force_n);
-    CHECK_THAT(drive(broken, 0.0f, 0.300, p), WithinAbs(p.max_shoe_force_n, 1e-9));
+    CHECK_THAT(drive(broken, 0.0f, undriven_s, p), WithinAbs(p.max_shoe_force_n, 1e-9));
     // The motor still drives a broken-spring corner home.
     CHECK(drive(broken, -1.0f, 1.0, p) == 0.0);
     CHECK(broken.AtHome());
