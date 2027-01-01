@@ -56,10 +56,16 @@ inline constexpr double kRearBrakeMaxTorqueNm = 513.0;
 ///
 /// Travel is measured in seconds of full-speed motor drive from home.  The
 /// clearance, rise, spring speed and latch stroke are inferred (the manual
-/// gives none of them), chosen so a full stroke at full drive takes 300 ms;
-/// they are not EV1 facts.  The force rises linearly with travel past contact
-/// (one spring-like compliance for shoes, drum and gear train), also an
-/// inference.
+/// gives none of them).  The rise, 125 ms from the drum to full clamp, is
+/// bounded by two figures in @source:patent US5366281, GM's example program
+/// for this kind of brake: a falling command releases at up to 2,000 ft-lb/s
+/// and a motor driven in reverse releases faster than that (cols. 13-14), and
+/// a normal release leaves the shoes to the return spring for 72 ms, then
+/// slows it for 64 ms (rehome Modes 1 and 2, cols. 18-19), so the shoes are
+/// off the drum within about 136 ms.  Both are upper bounds on the time; the
+/// true speed is not known.  A full stroke at full drive takes 150 ms.  The
+/// force rises linearly with travel past contact (one spring-like compliance
+/// for shoes, drum and gear train), also an inference.
 ///
 /// Mechanism faults (SetFaults, Seize, ShakeLatch) mirror the BTCM's own
 /// travel model, electricsim ev1/btcm/btcm_rear_actuator_travel.h, so the
@@ -81,10 +87,11 @@ public:
     struct Travel {
         /// Full-speed drive time to take up the running clearance from home
         /// to shoe-on-drum contact (s).  Inferred.
-        double clearance_s = 0.050;
+        double clearance_s = 0.025;
         /// Full-speed drive time from contact to the EMB's maximum shoe
-        /// force, where the motor stalls (s).  Inferred.
-        double rise_s = 0.250;
+        /// force, where the motor stalls (s).  Inferred, inside the patent's
+        /// bounds (see the class comment).
+        double rise_s = 0.125;
         /// Speed, as a fraction of full drive, at which the return spring
         /// backdrives an actuator holding more clamp than its current
         /// supports.  Inferred.
