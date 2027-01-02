@@ -7,7 +7,7 @@
   [
    {
      "Centroidal Frame":    {
-                              "Location":    [0.193, 0, 0.4955],
+                              "Location":    [0.193, 0, 0.442],
                               "Orientation": [1, 0, 0, 0]
                             },
      "//":                  "Curb weight 1350 kg: EV1 chassis manual, printed page 62 (Exterior",
@@ -18,12 +18,19 @@
      "//5":                 "@inferred Centroidal Frame: no manual prints the mass centre.  X puts",
      "//6":                 "52.6 % of the whole car on the front axle, the ev1 repo suspension",
      "//7":                 "baseline's front_axle_load_fraction (a weighed 1997 car, not a manual",
-     "//8":                 "figure).  Z is an estimate; the 533 kg battery pack (body p. 94) sits",
-     "//9":                 "low in the floor tunnel.",
-     "//10":                "@inferred Moments of Inertia: radii of gyration 0.33 / 0.72 / 0.76 m",
-     "//11":                "about x / y / z on this mass; not printed.",
+     "//8":                 "figure).  Z puts the whole car's mass centre 0.421 m above the road at",
+     "//9":                 "rest: 0.329 x the 1281 mm roof height (chassis manual, printed page 62),",
+     "//10":                "the fit of 18 measured battery-electric cars in World Electric Vehicle",
+     "//11":                "Journal 2024, 15(6), 266, Figure 2.  The 533 kg battery pack (body",
+     "//12":                "p. 94) sits low in the floor tunnel.",
+     "//13":                "@inferred Moments of Inertia: no manual prints them.  They bring the",
+     "//14":                "whole car to the same paper's fits, equations (1)-(3) and Table 8:",
+     "//15":                "0.719 m(w^2+h^2)/12, 0.743 m(l^2+h^2)/12, 0.769 m(l^2+w^2)/12 = 385 /",
+     "//16":                "1689 / 1876 kg m^2 at 1350 kg and 4309 x 1766 x 1281 mm (chassis manual,",
+     "//17":                "printed page 62), less about 42 / 191 / 224 for the other bodies about",
+     "//18":                "the car's mass centre.  tests/test_mass_properties.cpp checks both.",
      "Mass":                1236,
-     "Moments of Inertia":  [138.0, 635.0, 720.0],
+     "Moments of Inertia":  [344.0, 1500.0, 1650.0],
      "Products of Inertia": [0, 0, 0],
      "Void":                false
    }

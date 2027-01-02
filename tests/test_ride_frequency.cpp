@@ -7,13 +7,12 @@
 //   * the wheel rate is the spring's rate through its motion ratio, both
 //     measured in the run: within 5 % on the front, within 12 % on the rear,
 //     where the upper link carries a share of the load as the axle winds up;
-//   * after release it rings within 10 % of the body's heave-mode frequency,
-//     from the two axles' wheel rates and the chassis file's mass, COM and
-//     pitch inertia;
-//   * and the ring decays at between 0.6 and 1.5 times that mode's damping
+//   * after release it rings within 10 % of the frequency the body alone
+//     would: the chassis file's mass, COM and pitch inertia, bouncing and
+//     pitching on the two axles' wheel rates, let go from the same load;
+//   * and the ring decays at between 0.6 and 1.5 times that body's damping
 //     ratio, from the two dampers' rates through their motion ratios (the
-//     ring carries some of the more damped pitch mode too, and the tyres sit
-//     in series).
+//     tyres sit in series in the plant, and not in the body alone).
 
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/matchers/catch_matchers_floating_point.hpp>
@@ -188,43 +187,52 @@ TEST_CASE("Ride: each axle's wheel rate, ride frequency and damping are its file
         ev1->Advance(kStep);
     }
 
-    // The body's heave mode, bouncing and pitching about its COM on the two
-    // axles' wheel rates as the springs give them; its damping ratio by modal
-    // projection of the dampers' rates.
+    // The body alone, bouncing and pitching about its COM on the two axles'
+    // wheel and damping rates: the same load over the same axle, released.
     std::array<double, 2> k_axle{}, c_axle{}, arm{};
     for (int a = 0; a < 2; ++a) {
         k_axle[a] = 2.0 * k_spring[a] * ride[a].spring_mr() * ride[a].spring_mr();
         c_axle[a] = 2.0 * c_damper[a] * ride[a].damper_mr() * ride[a].damper_mr();
         arm[a] = x_axle[a] - x_com;
     }
-    auto matrix = [&](const std::array<double, 2>& v) {  // [zz, zp, pp]
-        return std::array<double, 3>{v[0] + v[1], -(v[0] * arm[0] + v[1] * arm[1]),
-                                     v[0] * arm[0] * arm[0] + v[1] * arm[1] * arm[1]};
+    auto body_ring = [&](int loaded) {
+        // The load sits over this axle, so only this axle starts compressed.
+        std::array<double, 2> sink{};
+        sink[loaded] = kLoadN / k_axle[loaded];
+        double theta = (sink[1] - sink[0]) / (arm[0] - arm[1]);  // nose up positive
+        double z = -sink[0] - arm[0] * theta, vz = 0.0, w = 0.0;
+        AxleRide r;
+        for (int i = 0; i * kStep < kPhase; ++i) {
+            r.ring.emplace_back(i * kStep, -(z + arm[loaded] * theta));
+            double force = 0.0, moment = 0.0;
+            for (int a = 0; a < 2; ++a) {
+                const double f = -k_axle[a] * (z + arm[a] * theta) - c_axle[a] * (vz + arm[a] * w);
+                force += f;
+                moment += f * arm[a];
+            }
+            vz += force / m_body * kStep;
+            w += moment / i_pitch * kStep;
+            z += vz * kStep;
+            theta += w * kStep;
+        }
+        return r;
     };
-    const auto K = matrix(k_axle), C = matrix(c_axle);
-    const double qa = m_body * i_pitch, qb = -(K[0] * i_pitch + K[2] * m_body),
-                 qc = K[0] * K[2] - K[1] * K[1];
-    const double lambda = (-qb - std::sqrt(qb * qb - 4 * qa * qc)) / (2 * qa);
-    const double phi_z = K[1], phi_p = lambda * m_body - K[0];
-    const double modal_m = m_body * phi_z * phi_z + i_pitch * phi_p * phi_p;
-    const double modal_c = C[0] * phi_z * phi_z + 2 * C[1] * phi_z * phi_p + C[2] * phi_p * phi_p;
-    const double f_heave = std::sqrt(lambda) / (2.0 * kPi);
-    const double zeta_heave = modal_c / (2.0 * std::sqrt(lambda) * modal_m);
 
     const std::array<double, 2> rate_tol = {0.05, 0.12};
     for (int a = 0; a < 2; ++a) {
         const auto& r = ride[a];
-        double f = 0, zeta = 0;
+        double f = 0, zeta = 0, f_body = 0, zeta_body = 0;
         r.FreeRing(f, zeta);
+        body_ring(a).FreeRing(f_body, zeta_body);
         const double from_spring = k_spring[a] * r.spring_mr() * r.spring_mr();
         INFO((a == 0 ? "front" : "rear") << ": travel " << r.travel() * 1000 << " mm, motion ratio "
              << r.spring_mr() << ", wheel rate " << r.wheel_rate() << " N/m vs spring through it "
              << from_spring << "; corner mass " << r.corner_mass() << " kg; ring " << f
-             << " Hz vs heave " << f_heave << "; damping ratio " << zeta << " vs heave "
-             << zeta_heave << "; damper motion ratio " << r.damper_mr());
+             << " Hz vs body alone " << f_body << "; damping ratio " << zeta << " vs "
+             << zeta_body << "; damper motion ratio " << r.damper_mr());
         CHECK_THAT(r.wheel_rate(), WithinRel(from_spring, rate_tol[a]));
-        CHECK_THAT(f, WithinRel(f_heave, 0.10));
-        CHECK(zeta > 0.6 * zeta_heave);
-        CHECK(zeta < 1.5 * zeta_heave);
+        CHECK_THAT(f, WithinRel(f_body, 0.10));
+        CHECK(zeta > 0.6 * zeta_body);
+        CHECK(zeta < 1.5 * zeta_body);
     }
 }

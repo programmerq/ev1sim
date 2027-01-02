@@ -46,8 +46,8 @@ Dimensions"; body repair manual p. 94, "EV1 Specifications", prints the same.
 | Battery pack mass | inside the chassis body | 533 kg, body p. 94 | n/a (not a separate body) |
 | Front axle share | 52.6 % | not printed | ⚠️ the ev1 repo suspension baseline's `front_axle_load_fraction` (a weighed 1997 car) |
 | Centroidal Frame x | +0.193 m | not printed | ⚠️ set to give that axle share |
-| Centroidal Frame z | 0.4955 m | not printed | ⚠️ estimate; the pack sits low in the floor tunnel |
-| Ixx / Iyy / Izz | 138 / 635 / 720 kg·m² | not printed | ⚠️ radii of gyration 0.33 / 0.72 / 0.76 m |
+| Centroidal Frame z | 0.442 m | not printed | ⚠️ estimate, set so the whole car's mass centre is as high as measured electric cars' (below) |
+| Ixx / Iyy / Izz, chassis body | 344 / 1500 / 1650 kg·m² | not printed | ⚠️ estimate, set so the whole car matches measured electric cars (below) |
 
 **Curb-weight breakdown (Chrono adds these to the chassis body)**, all
 estimated:
@@ -58,6 +58,26 @@ estimated:
   track bar 2.0) = 41.0 kg; see `EV1_RearFiveLink.json`
 - Steering link = 1.6 kg
 - Total = 113.6 kg, so the chassis body is 1350 − 113.6 = **1236 kg**
+
+**Mass centre height and moments of inertia.** No manual prints either. Both
+are set to fits of 18 measured battery-electric cars in [World Electric
+Vehicle Journal 2024, 15(6), 266](https://www.mdpi.com/2032-6653/15/6/266),
+from the printed mass and outside dimensions. Figure 2 puts the mass centre at
+0.329 of the roof height, 0.421 m above the road. Equations (1)-(3) with Table
+8 give 385 / 1689 / 1876 kg·m² in roll / pitch / turning. Those cars weigh
+1644 kg or more, so this is an extrapolation; the same paper's fits to
+combustion cars, which start at 858 kg, give 0.480 m and 5 to 11 % more
+inertia.
+
+The bodies listed above account for about 42 / 191 / 224 kg·m² of the inertia,
+and the chassis body carries the rest. `tests/test_mass_properties.cpp` adds
+up every body of the assembled car. It holds the height within 20 mm of the
+fit, the error 70 % of the measured cars had, and the inertias within 15 %,
+the largest error.
+
+These three decide how the car behaves in a hard straight stop: a low turning
+inertia turns it faster when the front brakes pull unevenly, and a high mass
+centre takes load off the rear tyres, so a small turn grows.
 
 The front spring's free length and damper follow from the chassis body's front
 load; `tests/test_suspension_geometry.cpp` recomputes both springs from this
