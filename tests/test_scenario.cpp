@@ -447,7 +447,7 @@ TEST_CASE("Scenario: lane_hold value2 1 hands the wheel to the split-stop "
     };
 
     // 0.3 m left of the line, settled: both steer right, the test driver
-    // harder (6 m look-ahead and doubled course gain against 15 m / 1x).
+    // harder (6 m look-ahead and three times the course gain against 15 m / 1x).
     const double settle = drive(*fresh(0.0), 1.0, 0.3, 2.0);
     const double test   = drive(*fresh(1.0), 1.0, 0.3, 2.0);
     CHECK(settle < 0.0);

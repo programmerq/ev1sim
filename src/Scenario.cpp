@@ -312,9 +312,11 @@ void Scenario::Tick(double sim_time, const VehicleState& state,
 // @design 2026-10-04 claude
 //   kLookAheadM  6 m     ≈ 0.3 s at the stop's entry speed: answers the
 //                        offset before it reaches the half-track.
-//   kCourseGain  4.0     twice the settle driver's.
-//   kYawRateGain 0.6     twice the settle driver's, to damp the ~1 Hz
-//                        split-stop yaw mode.
+//   kCourseGain  6.0     three times the settle driver's.
+//   kYawRateGain 0.9     three times the settle driver's, to damp the ~1 Hz
+//                        split-stop yaw mode.  With both at twice, the car
+//                        is already 0.5 m across when the limit is reached
+//                        and a front and a rear tyre cross the seam.
 //   kSteerLimit  0.275   120 deg of steering-wheel ROTATION from the wheel
 //                        position at handover
 //                        (kHandwheelDegPerSteeringUnit, SteeringRack.h).
@@ -328,8 +330,8 @@ void Scenario::Tick(double sim_time, const VehicleState& state,
 double Scenario::LaneHoldSteering(const VehicleState& state, double sim_time) {
     const bool test = (m_lane_profile == 1);
     const double kLookAheadM  = test ? 6.0 : 15.0;
-    const double kCourseGain  = test ? 4.0 : 2.0;
-    const double kYawRateGain = test ? 0.6 : 0.3;
+    const double kCourseGain  = test ? 6.0 : 2.0;
+    const double kYawRateGain = test ? 0.9 : 0.3;
     const double kSteerLimit  = test ? 120.0 / kHandwheelDegPerSteeringUnit : 0.3;
     constexpr double kMinStepM    = 1e-3;
     constexpr double kDegToRad    = M_PI / 180.0;

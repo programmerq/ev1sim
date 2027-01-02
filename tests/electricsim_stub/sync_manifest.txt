@@ -10,11 +10,11 @@
 # an opaque identifier, recorded so a reader can tell WHICH upstream state
 # this copy reflects — without it the manifest says the copy is consistent
 # but not what it is consistent with.
-provenance 0c41f552cab27174a9dc5270d6148ae4271eb620
+provenance 1c5eb19b4cc521144413d0fcafaf4abee25f779d
 count 19
-554febc3405bead97105b9d53fb0edcd0c9a436edc3d48727b97e26b4ae7b2ec  src/io/ev1_chassis_signals.hpp
+1c77dcf5f6e69c19b6391e19d88e2e865204eb8eed8462469bf55c25a0ac55cd  src/io/ev1_chassis_signals.hpp
 43f11cacc108aba17425ce315b20200755871045bcc92a98aecf19106fce498c  src/io/gm8192/gm8192_frame.c
-07417f47c96a1d38cf187920610c293522c105b8620de6f85fccee10aee1f359  src/io/gm8192/gm8192_frame.h
+d7c50931288f3de7bb4a5ce2cad80fea2484e18664a81cb74a7747eca6e9b0c4  src/io/gm8192/gm8192_frame.h
 634b74671ab20526222fd93c256bc0957695645c0ffb67299ba35d1af07cac60  src/io/gm8192/gm8192_rx_framer.cpp
 86431c2cad1c3e7c23241c575ebaa8eec5f02a5ab145f0ffa44ff24b10006d10  src/io/gm8192/gm8192_rx_framer.hpp
 d24d694d050610443cc3cecc989178bc6e8c5be472f724d700f01f5f528ae42e  src/io/topology/env_open.cpp
