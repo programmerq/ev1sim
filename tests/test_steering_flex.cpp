@@ -3,9 +3,9 @@
 // nothing but the test turns the wheels.
 //
 // With the steering wheel held still, a torque on the two front wheels turns
-// them by the give of the steering.  A measured rack-and-pinion car gives
-// 1.18 Nm per degree at the steering wheel (source: the rack file's "Flex").
-// Seen from the road wheels that is the overall ratio squared times as stiff.
+// them by the give of the steering.  A measured car with a hydraulic rack
+// twists 1 degree at the steering wheel per 1.18 Nm of the driver's own effort,
+// and its assist adds as much again at 3 Nm (source: the rack file's "Flex").
 
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/matchers/catch_matchers_floating_point.hpp>
@@ -75,11 +75,12 @@ TEST_CASE("Steering: the wheels follow the input and give under road load",
     constexpr double kTorqueNm = 100.0;
     const double left = hold(0.0, kTorqueNm) - straight;
     const double right = hold(0.0, -kTorqueNm) - straight;
-    const double per_deg_at_steering_wheel =
-        2.0 * kTorqueNm / (0.5 * (left - right)) /
-        (ev1sim::kOverallSteeringRatio * ev1sim::kOverallSteeringRatio);
-    INFO("left " << left << " deg, right " << right << " deg");
+    // What the turn says the driver's hands hold, and with the assist that
+    // effort calls up, the torque on the road wheels.
+    const double hands_nm = 1.18 * 0.5 * (left - right) * ev1sim::kOverallSteeringRatio;
+    const double held_nm = hands_nm * (1.0 + hands_nm / 3.0) * ev1sim::kOverallSteeringRatio;
+    INFO("left " << left << " deg, right " << right << " deg, hands " << hands_nm << " Nm");
     CHECK(left > 0.0);
     CHECK(right < 0.0);
-    CHECK_THAT(per_deg_at_steering_wheel, WithinRel(1.18, 0.10));
+    CHECK_THAT(held_nm, WithinRel(2.0 * kTorqueNm, 0.10));
 }

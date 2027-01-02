@@ -76,25 +76,35 @@ DrivelineShafts FindDrivelineShafts(WheeledVehicle& ev1, const std::string& driv
 }
 
 // The force that holds the rack where the steering wheel asks for it: a spring
-// on how far the rack is from there, and a damper on the rack's own speed.
+// on how far the rack is from there (the torsion bar and column), the power
+// assist that the torsion bar's twist calls up, and a damper on the rack's own
+// speed.  The assist grows with the square of the spring's force, equals it at
+// `assist_equal_n` and stops at the pump's relief pressure.
 class RackHoldForce : public ChLinkTSDA::ForceFunctor {
 public:
-    RackHoldForce(std::shared_ptr<ChFunction> asked, double stiffness, double damping)
-        : m_asked(std::move(asked)), m_k(stiffness), m_c(damping) {}
+    RackHoldForce(std::shared_ptr<ChFunction> asked, double stiffness, double damping,
+                  double assist_equal_n, double assist_limit_n)
+        : m_asked(std::move(asked)), m_k(stiffness), m_c(damping),
+          m_assist_equal_n(assist_equal_n), m_assist_limit_n(assist_limit_n) {}
     double evaluate(double time, double rest_length, double length, double vel,
                     const ChLinkTSDA&) override {
         const double off = length - rest_length - m_asked->GetVal(time);
-        return -m_k * off - m_c * vel;
+        const double column = -m_k * off;
+        const double assist =
+            std::copysign(std::min(column * column / m_assist_equal_n, m_assist_limit_n), column);
+        return column + assist - m_c * vel;
     }
 
 private:
     std::shared_ptr<ChFunction> m_asked;  // the rack travel the steering input asks for
     double m_k;
     double m_c;
+    double m_assist_equal_n;
+    double m_assist_limit_n;
 };
 
 // Chrono's rack is driven by a rigid actuator: no road load can move it.  Hold
-// it with the rack file's "Flex" spring and damper instead.  The actuator is
+// it with the rack file's "Flex" spring, assist and damper instead.  The actuator is
 // switched off but stays in place, because Chrono writes the steering input
 // into its function every step and the spring reads it back from there.
 void AddSteeringFlex(WheeledVehicle& ev1, const std::string& steering_json) {
@@ -121,7 +131,8 @@ void AddSteeringFlex(WheeledVehicle& ev1, const std::string& steering_json) {
     spring->SetRestLength(kReachM);
     spring->RegisterForceFunctor(chrono_types::make_shared<RackHoldForce>(
         actuator->GetActuatorFunction(), flex.at("Stiffness").get<double>(),
-        flex.at("Damping").get<double>()));
+        flex.at("Damping").get<double>(), flex.at("Assist Equal Force").get<double>(),
+        flex.at("Assist Limit").get<double>()));
     sys->AddLink(spring);
     actuator->SetDisabled(true);
 }

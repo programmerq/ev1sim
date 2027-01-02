@@ -701,7 +701,7 @@ nominals and all four match.  They are now pinned to the printed values.
 | Pinion radius | 0.3 m | n/a (Chrono effective parameter) | ⚠️ |
 | Max pinion angle | 10° | not printed | ⚠️ |
 | Steering link length | 0.46 m | not printed | ⚠️ |
-| Steering flex at the rack | 1.43 MN/m, 4 kN·s/m (100 N·m on each front wheel turns them about 0.6°) | not printed | ⚠️ estimate from a measured car, derivation in the rack file |
+| Steering flex at the rack | torsion bar and column 1.43 MN/m, plus the power assist their twist calls up (100 N·m on each front wheel turns them about 0.25°) | not printed | ⚠️ estimate from a measured car, derivation in the rack file |
 
 `EV1_Vehicle.json` declares a 13.5° maximum steering angle (≈ 11 m turning
 radius on the 2.512 m wheelbase, both estimates: no manual prints a turning
