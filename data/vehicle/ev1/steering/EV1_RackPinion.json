@@ -16,5 +16,29 @@
   {
     "Radius":                   0.3,
     "Maximum Angle (deg)":      10.0
+  },
+
+  "Flex":
+  {
+    "//": [
+      "The give between a steering wheel held still and the rack. Estimates: no EV1 manual prints",
+      "any of it. Stiffness and assist are those measured on a 1998-2007 passenger car with a",
+      "hydraulic rack (P. Pfeffer, PhD thesis, University of Bath,",
+      "https://researchportal.bath.ac.uk/files/349843354/240191630_Redacted.pdf), moved to the EV1's",
+      "rack: its 16.38:1 ratio (chassis manual p. 63) and the front suspension's 113 mm of rack per",
+      "radian of road wheel make one radian of steering wheel 6.88 mm of rack.",
+      "Stiffness (N/m), torsion bar and column without assist: 1.18 Nm per degree at the steering",
+      "wheel (Table 6-1) is 67.6 Nm/rad; 67.6 / 0.00688^2.",
+      "Assist Equal Force (N): the assist matches the driver's own effort at 3 Nm of steering-wheel",
+      "torque (the thesis, at Figure 4-17); 3 / 0.00688.",
+      "Assist Limit (N): the pump's 5900 kPa maximum (chassis manual p. 63) on electricsim's 8.5 cm^2",
+      "piston estimate (kGearPistonAreaM2).",
+      "Damping (N per m/s): about a seventh of critical against the two front wheels' turning",
+      "inertia, for the rubber, seals and fluid."
+    ],
+    "Stiffness":                1430000.0,
+    "Assist Equal Force":       436.0,
+    "Assist Limit":             5015.0,
+    "Damping":                  4000.0
   }
 }

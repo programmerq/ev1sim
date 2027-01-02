@@ -401,6 +401,27 @@ TEST_CASE("Scenario: lane_hold wins over a held set_steering while engaged",
     CHECK(cmd.steering < 0.0);
 }
 
+TEST_CASE("Scenario: a scripted set_steering turns the wheel at the speed of hands",
+          "[Scenario]") {
+    ev1sim::Scenario s;
+    s.set_events({{1.00, "set_steering", 0.4, 0.0},
+                  {3.00, "set_steering", -0.1, 0.0}});
+    CountingHooks hooks;
+    VehicleState st{};
+    DriverCommand cmd{};
+    double last = 0.0, fastest = 0.0, reached = 0.0;
+    for (int i = 0; i <= 400; ++i) {
+        const double t = 0.01 * i;
+        s.Tick(t, st, hooks, cmd);
+        fastest = std::max(fastest, std::abs(cmd.steering - last) / 0.01);
+        last = cmd.steering;
+        if (reached == 0.0 && cmd.steering == 0.4) reached = t;
+    }
+    CHECK(fastest == Catch::Approx(ev1sim::Scenario::kHandSpeedPerS));
+    CHECK(reached == Catch::Approx(1.0 + 0.4 / ev1sim::Scenario::kHandSpeedPerS).margin(0.011));
+    CHECK(cmd.steering == -0.1);
+}
+
 TEST_CASE("Scenario: lane_hold value2 1 hands the wheel to the split-stop "
           "test driver: sharper, lagged like hands, clamped at the R13-H "
           "120 deg budget", "[Scenario][LaneHold]") {
@@ -426,7 +447,7 @@ TEST_CASE("Scenario: lane_hold value2 1 hands the wheel to the split-stop "
     };
 
     // 0.3 m left of the line, settled: both steer right, the test driver
-    // harder (6 m look-ahead and doubled course gain against 15 m / 1x).
+    // harder (6 m look-ahead and three times the course gain against 15 m / 1x).
     const double settle = drive(*fresh(0.0), 1.0, 0.3, 2.0);
     const double test   = drive(*fresh(1.0), 1.0, 0.3, 2.0);
     CHECK(settle < 0.0);
@@ -441,31 +462,30 @@ TEST_CASE("Scenario: lane_hold value2 1 hands the wheel to the split-stop "
     CHECK(std::abs(test_1tick) < 0.1 * std::abs(test));
 
     // A gross error clamps each driver at its own limit once settled: the
-    // settle driver at 0.3, the test driver at 0.727 = 7.27 deg road-wheel
-    // = 120 deg of steering wheel at the EV1's 16.5:1.
+    // settle driver at 0.3, the test driver at 120 deg of steering wheel.
+    const double budget = 120.0 / ev1sim::kHandwheelDegPerSteeringUnit;
     CHECK(drive(*fresh(0.0), 1.0, 100.0, 2.0) == Catch::Approx(-0.3));
-    CHECK(drive(*fresh(1.0), 1.0, 100.0, 3.0) == Catch::Approx(-0.727).margin(1e-3));
+    CHECK(drive(*fresh(1.0), 1.0, 100.0, 3.0) == Catch::Approx(-budget).margin(1e-3));
 
     // The 120 deg is ROTATION from where the test driver takes the wheel:
     // handed over at the settle driver's -0.3, a demand the other way stops
-    // at -0.3 + 0.727.
+    // at -0.3 + the budget.
     Scenario h;
     h.set_events({
         {1.00, "lane_hold", 0.0, 0.0},
         {3.00, "lane_hold", 0.0, 1.0},
     });
     CHECK(drive(h, 1.0, 100.0, 1.5) == Catch::Approx(-0.3));
-    CHECK(drive(h, 3.0, -100.0, 3.0) == Catch::Approx(-0.3 + 0.727).margin(1e-3));
+    CHECK(drive(h, 3.0, -100.0, 3.0) == Catch::Approx(-0.3 + budget).margin(1e-3));
 
-    // ...and a demand the same way stops at the -1.0 end of the command
-    // range, not at -0.3 - 0.727 = -1.027.
+    // ...and a demand the same way at -0.3 - the budget.
     Scenario hs;
     hs.set_events({
         {1.00, "lane_hold", 0.0, 0.0},
         {3.00, "lane_hold", 0.0, 1.0},
     });
     CHECK(drive(hs, 1.0, 100.0, 1.5) == Catch::Approx(-0.3));
-    CHECK(drive(hs, 3.0, 100.0, 3.0) == Catch::Approx(-1.0).margin(1e-3));
+    CHECK(drive(hs, 3.0, 100.0, 3.0) == Catch::Approx(-0.3 - budget).margin(1e-3));
 
     // lane_release centres the wheel and drops the profile: a later plain
     // lane_hold is the unlagged settle driver again.
@@ -475,7 +495,7 @@ TEST_CASE("Scenario: lane_hold value2 1 hands the wheel to the split-stop "
         {5.00, "lane_release", 0.0, 0.0},
         {6.00, "lane_hold",    0.0, 0.0},
     });
-    CHECK(drive(s, 1.0, 100.0, 3.0) == Catch::Approx(-0.727).margin(1e-3));
+    CHECK(drive(s, 1.0, 100.0, 3.0) == Catch::Approx(-budget).margin(1e-3));
     CHECK(drive(s, 5.0, 100.0, 0.5) == 0.0);
     CHECK(drive(s, 6.0, 100.0, 0.02) == Catch::Approx(-0.3));
 }

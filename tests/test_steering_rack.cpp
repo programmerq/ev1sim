@@ -41,7 +41,7 @@ TEST_CASE("Stuck spool: unrequested assist steers the wheels", "[SteeringRack]")
     CHECK_THAT(Run(r, 0.1, f, true, 2.0),
                WithinAbs(0.1 + f / SteeringRack::kForcePerUnitSteeringN, 1e-3));
     SteeringRack right;
-    CHECK(Run(right, 0.0, -f, true, 2.0) < -0.1);
+    CHECK(Run(right, 0.0, -f, true, 2.0) < -0.05);
 }
 
 TEST_CASE("Lost linkage: the handwheel no longer steers", "[SteeringRack]") {

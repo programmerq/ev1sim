@@ -4,6 +4,9 @@
 #include "EV1DriveMotor.h"
 #include "EV1TMeasyTire.h"
 
+#include "chrono/functions/ChFunction.h"
+#include "chrono/physics/ChLinkLockLinActuator.h"
+#include "chrono/physics/ChLinkTSDA.h"
 #include "chrono/physics/ChShaft.h"
 #include "chrono_vehicle/ChDriver.h"
 #include "chrono_vehicle/ChPowertrainAssembly.h"
@@ -72,6 +75,68 @@ DrivelineShafts FindDrivelineShafts(WheeledVehicle& ev1, const std::string& driv
     return d;
 }
 
+// The force that holds the rack where the steering wheel asks for it: a spring
+// on how far the rack is from there (the torsion bar and column), the power
+// assist that the torsion bar's twist calls up, and a damper on the rack's own
+// speed.  The assist grows with the square of the spring's force, equals it at
+// `assist_equal_n` and stops at the pump's relief pressure.
+class RackHoldForce : public ChLinkTSDA::ForceFunctor {
+public:
+    RackHoldForce(std::shared_ptr<ChFunction> asked, double stiffness, double damping,
+                  double assist_equal_n, double assist_limit_n)
+        : m_asked(std::move(asked)), m_k(stiffness), m_c(damping),
+          m_assist_equal_n(assist_equal_n), m_assist_limit_n(assist_limit_n) {}
+    double evaluate(double time, double rest_length, double length, double vel,
+                    const ChLinkTSDA&) override {
+        const double off = length - rest_length - m_asked->GetVal(time);
+        const double column = -m_k * off;
+        const double assist =
+            std::copysign(std::min(column * column / m_assist_equal_n, m_assist_limit_n), column);
+        return column + assist - m_c * vel;
+    }
+
+private:
+    std::shared_ptr<ChFunction> m_asked;  // the rack travel the steering input asks for
+    double m_k;
+    double m_c;
+    double m_assist_equal_n;
+    double m_assist_limit_n;
+};
+
+// Chrono's rack is driven by a rigid actuator: no road load can move it.  Hold
+// it with the rack file's "Flex" spring, assist and damper instead.  The actuator is
+// switched off but stays in place, because Chrono writes the steering input
+// into its function every step and the spring reads it back from there.
+void AddSteeringFlex(WheeledVehicle& ev1, const std::string& steering_json) {
+    std::ifstream f(steering_json);
+    const auto j = nlohmann::json::parse(f, nullptr, true, true);
+    const auto& flex = j.at("Flex");
+    const std::string name = j.at("Name").get<std::string>();
+    auto* sys = ev1.GetSystem();
+    auto actuator = std::dynamic_pointer_cast<ChLinkLockLinActuator>(
+        sys->SearchLink(name + "_actuator"));
+    auto rack = ev1.GetSteering(0)->GetSteeringLink();
+    if (!actuator)
+        throw std::runtime_error("steering: no rack actuator named " + name + "_actuator");
+
+    // Chrono moves the rack toward -Y for a positive (left) input, so the
+    // spring stands on the +Y side and lengthens with it.  The reach keeps its
+    // ends apart at any rack travel.
+    constexpr double kReachM = 2.0;
+    const ChVector3d on_rack = rack->GetPos();
+    const ChVector3d on_body = on_rack + rack->GetRot().GetAxisY() * kReachM;
+    auto spring = chrono_types::make_shared<ChLinkTSDA>();
+    spring->SetName(name + "_flex");
+    spring->Initialize(ev1.GetChassisBody(), rack, false, on_body, on_rack);
+    spring->SetRestLength(kReachM);
+    spring->RegisterForceFunctor(chrono_types::make_shared<RackHoldForce>(
+        actuator->GetActuatorFunction(), flex.at("Stiffness").get<double>(),
+        flex.at("Damping").get<double>(), flex.at("Assist Equal Force").get<double>(),
+        flex.at("Assist Limit").get<double>()));
+    sys->AddLink(spring);
+    actuator->SetDisabled(true);
+}
+
 }  // namespace
 
 std::unique_ptr<WheeledVehicle> BuildEV1Vehicle(const ChCoordsys<>& pose,
@@ -86,6 +151,7 @@ std::unique_ptr<WheeledVehicle> BuildEV1Vehicle(const ChCoordsys<>& pose,
     auto ev1 = std::make_unique<WheeledVehicle>(vehicle_json, ChContactMethod::SMC, false, false);
     ev1->SetCollisionSystemType(ChCollisionSystem::Type::BULLET);
     ev1->Initialize(pose);
+    AddSteeringFlex(*ev1, GetDataFile("ev1/steering/EV1_RackPinion.json"));
 
     // --- Body aerodynamics (Round 4) -------------------------------------
     // The EV1's signature 0.19 Cd was previously lumped into tire dissipation;

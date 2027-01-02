@@ -543,19 +543,16 @@ inline constexpr std::uint32_t kSigChassisIpcCheckTirePressTelltale = 4145U;
 //     pin state (1 = solenoid energized = iso valve closed, isolating the
 //     caliper from the master cylinder so the front-modulator motor controls
 //     per-wheel pressure).
-//   - Cylinder pressure floats are the BTCM's view (i.e. echoed sensor value)
-//     of LF/RF wheel cylinder pressure in kPa.  ev1sim uses these to drive
-//     per-corner caliper torque under ABS modulation.  Source: the
-//     `kSigPressLF` / `kSigPressRF` main-bus signals (MPa) the BTCM receives
-//     from `vehicle_sim` / ev1sim, converted to kPa for chassis-side
-//     consumption.  Stale-after threshold (ev1sim side): 200 ms (matches
-//     the rest of the brake chain).
+//   - Cylinder pressure floats are each front caliper's clamp pressure in
+//     kPa, the output of the BTCM's wheel-hydraulics model
+//     (ev1/btcm/wheel_hydraulics_model.hpp).  ev1sim brakes each front wheel
+//     on it.  Stale-after threshold (ev1sim side): 200 ms.
 //
-// Publish cadence: on change.  Epsilon thresholds:
-//   - iso bools: exact change (no epsilon).
-//   - Cylinder pressure: ±1.0 kPa (≈ 0.001 MPa, well below the resolution
-//     of the firmware's Q-format scratch, but enough to keep an ABS dump
-//     cycle visible as discrete steps).
+// Publish cadence: iso bools on change; cylinder pressures every BTCM pass,
+// so their write count is the hydraulics pass's heartbeat.  A dead BTCM
+// leaves its last pressure in the cell, and ev1sim treats a pressure not
+// rewritten within the 200 ms as gone (its iso solenoids are then unpowered
+// and open, so the master cylinder feeds the calipers).
 // ---------------------------------------------------------------------------
 inline constexpr std::uint32_t kSigChassisBtcmIsoCloseFL          = 4147U;
 inline constexpr std::uint32_t kSigChassisBtcmIsoCloseFR          = 4148U;

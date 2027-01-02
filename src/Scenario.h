@@ -11,6 +11,7 @@
 #include <vector>
 
 #include "DriverCommand.h"
+#include "SteeringRack.h"
 #include "VehicleState.h"
 
 class ExternalSimConnector;
@@ -42,7 +43,8 @@ class PhysicalWorld;
 // Action semantics:
 //   set_throttle / set_brake / set_steering:  override the corresponding
 //       DriverCommand field for every subsequent tick until another set_*
-//       overrides it.  Use value = 0 to release.  Steering value is in [-1, 1].
+//       overrides it.  Use value = 0 to release.  Steering value is in
+//       [-1, 1], and the wheel turns to it at kHandSpeedPerS, not in one tick.
 //   key_on_cycle:  cycle the RSA key one detent (OFF → ACC → RUN → OFF, …).
 //       After two cycles from cold the vehicle is in RUN; a cycle never
 //       downgrades RUN→ACC.  The first cycle enters the keypad code (opening
@@ -249,6 +251,12 @@ public:
 
 class Scenario {
 public:
+    // How fast a scripted set_steering turns the wheel, in DriverCommand
+    // steering units per second: 963 deg/s of steering wheel, the fastest a
+    // test driver kept up for one second in NHTSA's emergency manoeuvres
+    // (DOT HS 809 875, Table 5.3).
+    static constexpr double kHandSpeedPerS = 963.0 / kHandwheelDegPerSteeringUnit;
+
     // Load a scenario from the given JSON file.  Returns std::nullopt on
     // parse / IO failure (with a [Scenario] error logged to stderr).
     static std::optional<Scenario> LoadFromFile(const std::string& path);
@@ -342,6 +350,10 @@ private:
     std::optional<double>      m_held_throttle;
     std::optional<double>      m_held_brake;
     std::optional<double>      m_held_steering;
+    // Where the steering command stood at the last tick, and when: a scripted
+    // set_steering turns on from here at kHandSpeedPerS.
+    double                     m_hand = 0.0;
+    std::optional<double>      m_hand_t;
     // lane_hold target (world y, metres); disengaged when empty.
     std::optional<double>      m_lane_hold_y;
     // Which lane-hold driver: 0 the coast-settle driver, 1 the split-stop

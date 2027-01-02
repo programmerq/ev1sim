@@ -149,41 +149,40 @@ extern "C" {
 /* ALDL ID block                                                              */
 /* ------------------------------------------------------------------------- */
 
-/* All ALDL (scan-tool session) traffic lives on the 0xF0–0xF7 ID block plus
- * the SDM's $FA, so consumers can distinguish it from mode-less periodic
- * traffic by ID alone (gm8192_is_aldl_id below).
- * The EV1 frame spec defines $F0 (master presence check) and $F1 (tester
- * data response); @source:redux bus/messages/uart/f0_aldl_presence_check.yaml,
- * f1_aldl_data_response.yaml.
- *
- * The per-slave session IDs 0xF2-0xF7 are ours: how a real tester addressed an
- * individual EV1 ECU is not documented in the spec material we have.
- * @design 2026-06-09 claude — one ID per slave (request and response share
- * the ID; direction is implied by bus mastership). Revisit if a better
- * reference surfaces — the open questions are catalogued in
- * notes/manual_supplements.yaml#2026-06-09-aldl-id-block-f2-f7. */
+/* Scan-tool (ALDL) session ids. $F0 is the BPM's presence check. Every other
+ * id below is the one GM's Tech 2 card addresses that module by in its EV1
+ * application; request and reply share the id. The BPM's $F1 doubles as the
+ * spec's "ALDL data response": the tester's mastership frames ($F1 mode $08
+ * stop / $09 resume / $00 end) go to the bus master's own id.
+ * @source:GM Tech 2 NAO card, EV1 application: the frames it sends to each
+ * module (each id confirmed by the DTC list the card shows for it) + redux
+ * bus/messages/uart/f0_aldl_presence_check.yaml, f1_aldl_data_response.yaml */
 #define GM8192_ALDL_ID_PRESENCE      0xF0u  /* master presence check (spec) */
-#define GM8192_ALDL_ID_DATA_RESPONSE 0xF1u  /* tester data response (spec) */
-#define GM8192_ALDL_ID_BPM           0xF2u  /* reserved; no responder yet */
-#define GM8192_ALDL_ID_BTCM          0xF3u
+#define GM8192_ALDL_ID_BPM           0xF1u
+#define GM8192_ALDL_ID_DATA_RESPONSE GM8192_ALDL_ID_BPM /* spec's name for $F1 */
+#define GM8192_ALDL_ID_IPC           0xF2u  /* DSCM in the 5191 bus manual */
+#define GM8192_ALDL_ID_RSA           0xF3u  /* CCU in the 5191 bus manual */
 #define GM8192_ALDL_ID_PCM           0xF4u  /* PIM in this codebase */
-#define GM8192_ALDL_ID_CCU           0xF5u  /* RSA in this codebase */
-#define GM8192_ALDL_ID_HTCM          0xF6u
-#define GM8192_ALDL_ID_DSCM          0xF7u  /* IPC in this codebase */
-/* SDM (SIR/airbag): $FA, the ALDL id of every Delco SIR module in GM's own
- * datastream specs (A242/A252/A295/A296/A300: "FA 57 01 00 AE" = mode $01
- * message $00). A '97 Delco SDM on the bench answers that exact request, and
- * the EV1 SIR manual puts the SDM's serial data on DLC terminal 9 (SIR
- * md:474), the Delco SIR serial line. Request and response share the ID.
- * @source:manual SIR md:474 + GM Delco SIR datastream specs;
- * notes/manual_supplements.yaml#2026-06-20-sdm-aldl-id-and-responder */
-#define GM8192_ALDL_ID_SDM           0xFAu  /* SDM (SIR/airbag), Delco SIR id */
+#define GM8192_ALDL_ID_BTCM          0xF9u
+#define GM8192_ALDL_ID_SDM           0xFAu  /* also every Delco SIR module's id */
+#define GM8192_ALDL_ID_HTCM          0xEAu
 
-/* True for every ID in the ALDL session space: the 0xF0-0xF7 block plus the
- * SDM's $FA. 0xF8/0xF9 are NOT ALDL ids. */
+/* True for every id in the ALDL session space: the presence check and the
+ * seven module ids above. Every other id is periodic scheduler traffic. */
 static inline bool gm8192_is_aldl_id(uint8_t id) {
-  return (id >= GM8192_ALDL_ID_PRESENCE && id <= GM8192_ALDL_ID_DSCM) ||
-         id == GM8192_ALDL_ID_SDM;
+  switch (id) {
+    case GM8192_ALDL_ID_PRESENCE:
+    case GM8192_ALDL_ID_BPM:
+    case GM8192_ALDL_ID_IPC:
+    case GM8192_ALDL_ID_RSA:
+    case GM8192_ALDL_ID_PCM:
+    case GM8192_ALDL_ID_BTCM:
+    case GM8192_ALDL_ID_SDM:
+    case GM8192_ALDL_ID_HTCM:
+      return true;
+    default:
+      return false;
+  }
 }
 
 /* ------------------------------------------------------------------------- */
@@ -219,8 +218,8 @@ static inline bool gm8192_is_aldl_id(uint8_t id) {
  *        120/960 ms; $F0/$F1 ALDL presence + mastership handover),
  *        decodable by period-correct tools (Peter Ohler's Palm EV1
  *        Dash). The v3 broadcasts and Mode 0x10/0x11 markers are gone;
- *        ALDL sessions ride per-slave IDs 0xF2-0xF7 + $FA with the Mode
- *        number as payload[0]. See docs/gm8192_protocol.md.
+ *        ALDL sessions ride each module's Tech 2 card id (above) with
+ *        the Mode number as payload[0]. See docs/gm8192_protocol.md.
  * The envelope itself is mode-less; ALDL frames spend payload[0] on
  * their Mode number, which is byte-identical on the wire to the old
  * [ID][L][Mode][Data] formulation (L arithmetic unchanged: 85 == 0x55). */
