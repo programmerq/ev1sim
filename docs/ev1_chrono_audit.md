@@ -697,10 +697,11 @@ nominals and all four match.  They are now pinned to the printed values.
 | Parameter | Current | EV1 manual | Status |
 |---|---|---|---|
 | Template | RackPinion | rack-and-pinion with electrohydraulic assist (chassis p. 63) | ✅ |
-| Steering ratio | not modelled: the driver input is a normalised [−1, 1] road-wheel command | 16.38:1 (chassis p. 63) | n/a until a steering-wheel angle input exists |
+| Steering ratio | as a normalised command: the driver input is a normalised [−1, 1] road-wheel command; one unit is 436° of steering wheel at the printed ratio (`src/SteeringRack.h`) | 16.38:1 (chassis p. 63) | ✅ |
 | Pinion radius | 0.3 m | n/a (Chrono effective parameter) | ⚠️ |
 | Max pinion angle | 10° | not printed | ⚠️ |
 | Steering link length | 0.46 m | not printed | ⚠️ |
+| Steering flex at the rack | 1.43 MN/m, 4 kN·s/m (100 N·m on each front wheel turns them about 0.6°) | not printed | ⚠️ estimate from a measured car, derivation in the rack file |
 
 `EV1_Vehicle.json` declares a 13.5° maximum steering angle (≈ 11 m turning
 radius on the 2.512 m wheelbase, both estimates: no manual prints a turning

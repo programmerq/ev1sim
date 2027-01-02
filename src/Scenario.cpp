@@ -142,6 +142,7 @@ void Scenario::Tick(double sim_time, const VehicleState& state,
             m_decel_target.reset();
         } else if (e.action == "set_steering") {
             m_held_steering = e.value;
+            if (!m_hand_t) m_hand_t = e.at_time_s;
         } else if (e.action == "assert_speed_within") {
             const double err = state.speed_mps - e.value;
             const double abs_err = err < 0.0 ? -err : err;
@@ -243,8 +244,15 @@ void Scenario::Tick(double sim_time, const VehicleState& state,
 
     if (m_held_throttle) cmd.throttle    = *m_held_throttle;
     if (m_held_brake)    cmd.front_brake = cmd.rear_brake = *m_held_brake;
-    if (m_held_steering) cmd.steering    = *m_held_steering;
+    if (m_held_steering) {
+        // Turn toward the scripted angle no faster than hands can.
+        const double dt   = m_hand_t ? std::max(0.0, sim_time - *m_hand_t) : 0.0;
+        const double step = kHandSpeedPerS * dt;
+        cmd.steering = std::clamp(*m_held_steering, m_hand - step, m_hand + step);
+    }
     if (m_lane_hold_y)   cmd.steering    = LaneHoldSteering(state, sim_time);
+    m_hand   = cmd.steering;
+    m_hand_t = sim_time;
     if (m_decel_target)  cmd.front_brake = cmd.rear_brake = DecelHoldPedal(state, sim_time);
     // One physical horn contact (circuit 28); SimApp ORs low||high into
     // HornButton::set_held, so driving both mirrors a closed contact.
@@ -277,17 +285,17 @@ void Scenario::Tick(double sim_time, const VehicleState& state,
 // command.  Verified against abs_brake_and_steer: set_steering +0.4 yaws
 // +139 deg in the recorded baseline.
 //
-// @design 2026-09-08 claude — gains sized on the EV1 rack (10 deg road-wheel
-// at steering 1.0, data/vehicle/ev1/steering/EV1_RackPinion.json) at the
+// @design 2026-09-08 claude — gains sized on the EV1 rack
+// (kRoadWheelDegPerSteeringUnit, SteeringRack.h) at the
 // ~20 m/s the ABS scenarios settle at:
 //   kLookAheadM  15 m   ≈ 0.75 s of travel; lateral loop ≈ V / L_look
 //                       ≈ 1.3 rad/s, well below the yaw dynamics.
-//   kCourseGain  2.0    per rad of course error → 0.35 rad road-wheel per
-//                       rad, i.e. 1 deg of error asks for 0.35 deg at the
-//                       wheels.  Loop gain ≈ V/L * 0.35 ≈ 2.8 rad/s on the
+//   kCourseGain  2.0    per rad of course error → 0.93 rad road-wheel per
+//                       rad, i.e. 1 deg of error asks for 0.93 deg at the
+//                       wheels.  Loop gain ≈ V/L * 0.93 ≈ 7.4 rad/s on the
 //                       2.5 m wheelbase.
 //   kYawRateGain 0.3    per rad/s, damps the loop.
-//   kSteerLimit  0.3    3 deg road-wheel — a settle correction, not a swerve;
+//   kSteerLimit  0.3    8 deg road-wheel — a settle correction, not a swerve;
 //                       the lane-keeping driver must never be the thing that
 //                       writes a yaw story into a directional-stability test.
 // Measured on abs_split_mu: see config/scenarios/abs_split_mu.json's header
@@ -296,7 +304,7 @@ void Scenario::Tick(double sim_time, const VehicleState& state,
 // THE SPLIT-STOP TEST DRIVER (lane_hold value2 = 1).  The settle driver above
 // is deliberately gentle, and on the driver-corrected split stop that is the
 // wrong driver: measured 2026-10-04 (electricsim abs_split_mu_hands_on), it
-// used 31 deg of steering wheel and let the car drift 0.74 m onto the
+// let the car drift 0.74 m onto the
 // asphalt, so the ice-side wheels crossed the seam.  A proving-ground driver
 // on that test (UN ECE R13-H Annex 6 sec. 5.3.7) may use 120 deg of steering
 // wheel in the first 2 s and must keep every tyre on its own side.  Same law,
@@ -307,10 +315,9 @@ void Scenario::Tick(double sim_time, const VehicleState& state,
 //   kCourseGain  4.0     twice the settle driver's.
 //   kYawRateGain 0.6     twice the settle driver's, to damp the ~1 Hz
 //                        split-stop yaw mode.
-//   kSteerLimit  0.727   120 deg of steering-wheel ROTATION from the wheel
-//                        position at handover: 7.27 deg road-wheel on
-//                        this rack x the EV1's 16.5:1 overall ratio (GM's
-//                        published EV1 specification).
+//   kSteerLimit  0.275   120 deg of steering-wheel ROTATION from the wheel
+//                        position at handover
+//                        (kHandwheelDegPerSteeringUnit, SteeringRack.h).
 //   kHandLagS    0.2 s   a first-order lag on the command: hands, not a
 //                        servo.  Without it the yaw-rate term answers every
 //                        anti-lock pressure cycle and the wheel saws +-10 deg
@@ -323,7 +330,7 @@ double Scenario::LaneHoldSteering(const VehicleState& state, double sim_time) {
     const double kLookAheadM  = test ? 6.0 : 15.0;
     const double kCourseGain  = test ? 4.0 : 2.0;
     const double kYawRateGain = test ? 0.6 : 0.3;
-    const double kSteerLimit  = test ? 0.727 : 0.3;
+    const double kSteerLimit  = test ? 120.0 / kHandwheelDegPerSteeringUnit : 0.3;
     constexpr double kMinStepM    = 1e-3;
     constexpr double kDegToRad    = M_PI / 180.0;
 
@@ -340,8 +347,7 @@ double Scenario::LaneHoldSteering(const VehicleState& state, double sim_time) {
     const double steer   = kCourseGain * (psi_des - course) - kYawRateGain * state.yaw_rate;
     const double base    = test ? m_lane_base : 0.0;
     // The budget is rotation from the handover position, but the command
-    // itself never leaves the -1..1 range DriverCommand.steering promises
-    // (a handover at the settle driver's -0.3 would otherwise reach -1.027).
+    // itself never leaves the -1..1 range DriverCommand.steering promises.
     const double demand  = std::clamp(steer, std::max(base - kSteerLimit, -1.0),
                                              std::min(base + kSteerLimit,  1.0));
 

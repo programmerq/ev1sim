@@ -16,5 +16,24 @@
   {
     "Radius":                   0.3,
     "Maximum Angle (deg)":      10.0
+  },
+
+  "Flex":
+  {
+    "//": [
+      "The give between the steering wheel, held still, and the rack: N per m of rack travel,",
+      "and N per m/s of rack speed. Both are estimates; no EV1 manual prints either.",
+      "Stiffness: 1.18 Nm per degree at the steering wheel, measured with the wheel clamped on a",
+      "1998-2007 rack-and-pinion passenger car (P. Pfeffer, PhD thesis, University of Bath, Table 6-1,",
+      "https://researchportal.bath.ac.uk/files/349843354/240191630_Redacted.pdf). That is 67.6 Nm/rad.",
+      "With the EV1's 16.38:1 ratio (chassis manual p. 63) and 113 mm of rack per radian of road wheel",
+      "on this front suspension, one radian of steering wheel is 6.88 mm of rack: 67.6 / 0.00688^2.",
+      "It is the give of the torsion bar and column alone. Power assist pushing back against a road",
+      "load makes the real car stiffer than this, by up to about 3.5 times.",
+      "Damping: about a seventh of critical against the two front wheels' turning inertia, for the",
+      "rubber, seals and fluid."
+    ],
+    "Stiffness":                1430000.0,
+    "Damping":                  4000.0
   }
 }

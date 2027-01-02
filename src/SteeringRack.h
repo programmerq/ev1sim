@@ -2,8 +2,9 @@
 // SteeringRack.h — the road-wheel steering command from the driver's hands and
 // electricsim's PSCM steering gear.
 //
-// The Chrono rack is kinematic: DriverCommand.steering (-1..1, positive left)
-// sets the road-wheel angle through a fixed ratio. electricsim's PSCM host
+// DriverCommand.steering (-1..1, positive left) asks the Chrono rack for a
+// road-wheel angle through a fixed ratio; the rack file's "Flex" spring lets
+// road load push the wheels off it. electricsim's PSCM host
 // solves the hydraulic gear and publishes two chassis cells:
 //   CHASSIS_PSCM_RACK_ASSIST_FORCE_N      (4206, float32 N, positive left)
 //   CHASSIS_PSCM_STEERING_LINKAGE_INTACT  (4207, bit)
@@ -15,7 +16,7 @@
 // alone leaves them (centre, when it is zero).
 //
 // Until either cell is first seen the output is the driver's command exactly,
-// the fixed-ratio rack.
+// through the fixed ratio.
 
 #include <algorithm>
 #include <cmath>
@@ -23,15 +24,26 @@
 
 namespace ev1sim {
 
+// Road-wheel angle per unit of DriverCommand.steering, near centre, with no
+// load on the wheels: what the front suspension makes of the rack's travel.
+// tests/test_steering_flex.cpp holds the plant to it.
+inline constexpr double kRoadWheelDegPerSteeringUnit = 26.6;
+// Overall steering ratio, chassis manual p. 63: "16.38:1".
+inline constexpr double kOverallSteeringRatio = 16.38;
+// Steering-wheel rotation per unit of DriverCommand.steering.
+inline constexpr double kHandwheelDegPerSteeringUnit =
+    kRoadWheelDegPerSteeringUnit * kOverallSteeringRatio;
+
 class SteeringRack {
 public:
     // @inferred — the rack force per unit of DriverCommand.steering that the
     // road's self-aligning load and the driver's held hands resist: a highway
-    // corner loads the rack ~800 N (electricsim kRackLoadHighwayN) at ~0.2 of
-    // this rack's 10 deg road-wheel range.
-    static constexpr double kForcePerUnitSteeringN = 4000.0;
+    // corner loads the rack ~800 N (electricsim kRackLoadHighwayN) at ~2 deg
+    // of road wheel.
+    static constexpr double kForcePerUnitSteeringN =
+        800.0 / 2.0 * kRoadWheelDegPerSteeringUnit;
     // @inferred — the rack's settling time constant under a step of force:
-    // tyre relaxation plus the column's compliance, a few tenths of a second.
+    // tyre relaxation plus the car answering the turn, a few tenths of a second.
     static constexpr double kSettleTauS = 0.2;
 
     // `driver_steering` is the driver's command, `assist_force_n` and

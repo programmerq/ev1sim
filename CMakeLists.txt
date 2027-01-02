@@ -624,6 +624,7 @@ if(BUILD_TESTS)
             tests/test_spawn_settle.cpp
             tests/test_reverse_drive.cpp
             tests/test_mass_properties.cpp
+            tests/test_steering_flex.cpp
             tests/test_ride_frequency.cpp
             tests/test_coast_drag.cpp
             tests/test_park_pawl.cpp
